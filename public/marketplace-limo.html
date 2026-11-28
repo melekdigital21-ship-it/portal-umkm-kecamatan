@@ -478,7 +478,7 @@
       const STORAGE_KERANJANG = "marketplace_limo_keranjang_v1";
 async function muatProdukDariServer() {
   try {
-    const res = await fetch("/api/marketplace-produk", { cache: "no-store" });
+    const res = await fetch("https://aistudio-umkm.wuaze.com/api-marketplace.php", { cache: "no-store" });
     if (!res.ok) throw new Error("Gagal mengambil data produk");
     const json = await res.json();
     const list = Array.isArray(json) ? json : (json.produk || json.data || []);
