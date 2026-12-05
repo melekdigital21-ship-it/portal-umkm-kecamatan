@@ -299,6 +299,103 @@ app.get("/api/pengumuman", (req, res) => {
     res.json([]);
   }
 });
+app.post('/api/arsitek-keajaiban/ide', async (req, res) => {
+  try {
+    const {
+      benda = '',
+      kelurahan = 'Kecamatan Limo',
+      keahlian = '',
+      tujuan = 'Kolaborasi produk & peluang usaha lokal'
+    } = req.body || {};
+
+    if (!benda.trim()) {
+      return res.status(400).json({
+        ok: false,
+        error: 'Mohon isi nama benda, bahan, atau potensi awal terlebih dahulu.'
+      });
+    }
+
+    const apiKey = process.env.GEMINI_API_KEY;
+    if (!apiKey) {
+      return res.status(500).json({
+        ok: false,
+        error: 'GEMINI_API_KEY belum terpasang di server (.env / Railway).'
+      });
+    }
+
+    const prompt = `Kamu adalah fasilitator inovasi UMKM Kecamatan Limo (Kelurahan Limo, Meruyung, Grogol, dan Krukut), Kota Depok dengan prinsip "Satu Benda. Banyak Kemampuan. Keajaiban Bersama."
+Rancang gagasan kolaborasi konkret dan membumi untuk pelaku UMKM pemula berdasarkan data berikut:
+- Benda / Bahan / Potensi Utama: ${benda}
+- Kelurahan: ${kelurahan}
+- Keahlian / Aset yang Dimiliki: ${keahlian || 'Belum disebutkan'}
+- Tujuan Kolaborasi: ${tujuan}
+
+Susun jawaban dalam Bahasa Indonesia yang hangat, praktis, dan langsung bisa dipraktikkan dengan format rapi:
+1. **3 Gagasan Produk / Layanan Turunan** (nama ide, cara mengolah/menggabungkan, dan nilai jualnya)
+2. **Mitra Kolaborasi yang Dibutuhkan di Limo** (jenis pelaku usaha/tetangga yang bisa diajak bergabung & pembagian perannya)
+3. **Langkah Aksi 7 Hari Pertama** (3 langkah sederhana untuk mulai uji coba dari rumah tanpa modal besar)
+4. **Ide Kalimat Promosi Singkat (Hook & CTA)** untuk status WhatsApp atau konten Kreasi AI Studio.`;
+
+    const modelList = [
+      'gemini-2.5-flash',
+      'gemini-3.8-flash',
+      'gemini-3.1-flash-lite'
+    ];
+
+    let hasilTeks = '';
+    let errorTerakhir = null;
+
+    for (const modelName of modelList) {
+      try {
+        const response = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }],
+              generationConfig: {
+                temperature: 0.75,
+                maxOutputTokens: 1200
+              }
+            })
+          }
+        );
+
+        const data = await response.json();
+        if (!response.ok) {
+          throw new Error(data?.error?.message || `HTTP ${response.status}`);
+        }
+
+        hasilTeks = data?.candidates?.[0]?.content?.parts
+          ?.map((p) => p.text || '')
+          .join('\n')
+          .trim();
+
+        if (hasilTeks) break;
+      } catch (err) {
+        errorTerakhir = err;
+      }
+    }
+
+    if (!hasilTeks) {
+      return res.status(502).json({
+        ok: false,
+        error: `Gagal terhubung ke Gemini AI: ${errorTerakhir?.message || 'Tidak ada respons'}`
+      });
+    }
+
+    return res.json({
+      ok: true,
+      hasil: hasilTeks
+    });
+  } catch (err) {
+    return res.status(500).json({
+      ok: false,
+      error: err.message || 'Terjadi kesalahan pada server Arsitek Keajaiban.'
+    });
+  }
+});
 app.listen(PORT, () => {
   console.log(`Server berjalan di http://localhost:${PORT}`);
 });
