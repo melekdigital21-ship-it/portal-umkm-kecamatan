@@ -323,7 +323,7 @@
 </script>
     </button>
     <a href="https://flow.google.com/project/d22a5074-173a-43f5-941d-d3483b4e3b6d" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;padding:10px 16px;border-radius:10px;background:#d97706;color:#ffffff;font-weight:600;text-decoration:none;">
-      Buka Proyek di Google Flow
+      
     </a>
   </div>
 </div>
@@ -443,7 +443,12 @@
 
   <script src="studio-nav.js"></script>
   <script>
-
+(function () {
+  // 1. Salin prompt Studio Video (Google Flow)
+  const tombolSalin = document.getElementById("salin-prompt-flow");
+  const areaPrompt = document.getElementById("prompt-video-flow");
+  if (tombolSalin && areaPrompt) {
+    tombolSalin.addEventListener("click", function () {
       const teksPrompt = areaPrompt.value;
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(teksPrompt).then(function () {
