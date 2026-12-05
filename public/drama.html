@@ -321,6 +321,37 @@
       border-top: 3px solid var(--biru);
     }
   </style>
+  <style>
+  /* Perbaikan kontras kolom input & textarea di Studio Drama */
+  input[type="text"],
+  input[type="number"],
+  input[type="search"],
+  textarea,
+  select,
+  [contenteditable="true"] {
+    color: #111827 !important;
+    -webkit-text-fill-color: #111827 !important;
+    background-color: #ffffff !important;
+    caret-color: #b45309 !important;
+    border: 1.5px solid #cbd5e1 !important;
+    opacity: 1 !important;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: #6b7280 !important;
+    -webkit-text-fill-color: #6b7280 !important;
+    opacity: 1 !important;
+  }
+
+  input:focus,
+  textarea:focus,
+  select:focus {
+    outline: none !important;
+    border-color: #d97706 !important;
+    box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.2) !important;
+  }
+</style>
 </head>
 <body>
   <div class="app-wrap">

@@ -291,6 +291,14 @@ app.post("/api/marketplace-produk", (req, res) => {
     data: daftar
   });
 });
+app.get("/api/pengumuman", (req, res) => {
+  try {
+    const f = path.join(DATA_DIR, "pengumuman.json");
+    res.json(JSON.parse(fs.readFileSync(f, "utf8")));
+  } catch (e) {
+    res.json([]);
+  }
+});
 app.listen(PORT, () => {
   console.log(`Server berjalan di http://localhost:${PORT}`);
 });
