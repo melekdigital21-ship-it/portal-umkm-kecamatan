@@ -443,12 +443,7 @@
 
   <script src="studio-nav.js"></script>
   <script>
-(function () {
-  // 1. Salin prompt Studio Video (Google Flow)
-  const tombolSalin = document.getElementById("salin-prompt-flow");
-  const areaPrompt = document.getElementById("prompt-video-flow");
-  if (tombolSalin && areaPrompt) {
-    tombolSalin.addEventListener("click", function () {
+
       const teksPrompt = areaPrompt.value;
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(teksPrompt).then(function () {
