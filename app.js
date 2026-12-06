@@ -15,8 +15,8 @@ const TEXT_MODELS = [
   "gemini-2.5-flash",
 ];
 
-app.use(express.json({ limit: "2mb" }));
-app.use(express.static(path.join(__dirname, "public")));
+app.use(express.json({ limit: '10mb' }));
+app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
 function resolveApiKey(req) {
   const headerKey = req.headers["x-goog-api-key"] || req.headers["x-api-key"] || "";
@@ -398,7 +398,7 @@ Susun jawaban dalam Bahasa Indonesia yang hangat, praktis, dan langsung bisa dip
 });
 // === ENDPOINT LIMOSTORE (TANPA BENTROK VARIABEL LAMA) ===
 const LIMOSTORE_FILE = path.join(DATA_DIR, 'limostore-data.json');
-
+fs.mkdirSync(path.dirname(LIMOSTORE_FILE), { recursive: true });
 function bacaDataLimostore() {
   try {
     if (!fs.existsSync(LIMOSTORE_FILE)) {
