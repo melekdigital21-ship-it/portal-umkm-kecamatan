@@ -475,11 +475,18 @@ app.post('/api/marketplace/simpan', (req, res) => {
   }
 });
 // === ENDPOINT LIMOSTORE DENGAN UPLOAD FOTO & KUNCI TOKO ===
-
+const nodeCrypto = require('crypto');
 
 function hashKunciToko(kunci) {
   const bersih = String(kunci || '').trim();
   if (!bersih) return '';
+  return nodeCrypto.createHash('sha256').update(bersih).digest('hex');
+}
+
+function hashKunciToko(kunci) {
+  const bersih = String(kunci || '').trim();
+  if (!bersih) return '';
+
   return crypto.createHash('sha256').update(bersih).digest('hex');
 }
 
