@@ -46,16 +46,8 @@
       gap: 10px;
       flex-wrap: wrap;
     }
-    .brand-title {
-      font-size: 20px;
-      font-weight: 800;
-      margin: 0;
-    }
-    .brand-sub {
-      font-size: 13px;
-      opacity: 0.9;
-      margin: 2px 0 0;
-    }
+    .brand-title { font-size: 20px; font-weight: 800; margin: 0; }
+    .brand-sub { font-size: 13px; opacity: 0.9; margin: 2px 0 0; }
     .btn-back {
       display: inline-flex;
       align-items: center;
@@ -78,11 +70,7 @@
       font-size: 16px;
       color: var(--text);
     }
-    main {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 16px;
-    }
+    main { max-width: 960px; margin: 0 auto; padding: 16px; }
     .status-bar {
       background: #ecfdf5;
       border: 1px solid #a7f3d0;
@@ -116,11 +104,7 @@
       cursor: pointer;
       white-space: nowrap;
     }
-    .chip.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-    }
+    .chip.active { background: var(--accent); border-color: var(--accent); color: #ffffff; }
     .grid-produk {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -139,7 +123,7 @@
     }
     .thumb {
       width: 100%;
-      height: 150px;
+      height: 155px;
       border-radius: 12px;
       background: #fef3c7;
       display: flex;
@@ -148,11 +132,7 @@
       font-size: 40px;
       overflow: hidden;
     }
-    .thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; }
     .badge {
       display: inline-block;
       padding: 4px 10px;
@@ -162,17 +142,8 @@
       background: #fef3c7;
       color: #92400e;
     }
-    .price {
-      font-size: 19px;
-      font-weight: 800;
-      color: var(--primary);
-      margin: 4px 0;
-    }
-    .meta {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.45;
-    }
+    .price { font-size: 19px; font-weight: 800; color: var(--primary); margin: 4px 0; }
+    .meta { font-size: 13px; color: var(--muted); line-height: 1.45; }
     .btn {
       min-height: 44px;
       padding: 10px 14px;
@@ -187,24 +158,10 @@
       gap: 6px;
       text-decoration: none;
     }
-    .btn-primary {
-      background: var(--accent);
-      color: #ffffff;
-      width: 100%;
-    }
-    .btn-primary:disabled {
-      background: #9ca3af;
-      cursor: not-allowed;
-    }
-    .btn-outline {
-      background: var(--accent-soft);
-      border: 1.5px solid var(--accent);
-      color: #92400e;
-    }
-    .btn-danger {
-      background: #fee2e2;
-      color: #991b1b;
-    }
+    .btn-primary { background: var(--accent); color: #ffffff; width: 100%; }
+    .btn-primary:disabled { background: #9ca3af; cursor: not-allowed; }
+    .btn-outline { background: var(--accent-soft); border: 1.5px solid var(--accent); color: #92400e; }
+    .btn-danger { background: #fee2e2; color: #991b1b; }
     .section { display: none; }
     .section.active { display: block; }
     .form-box {
@@ -219,12 +176,7 @@
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 12px;
     }
-    label {
-      display: block;
-      font-weight: 700;
-      font-size: 14px;
-      margin-bottom: 5px;
-    }
+    label { display: block; font-weight: 700; font-size: 14px; margin-bottom: 5px; }
     input, select, textarea {
       width: 100%;
       min-height: 44px;
@@ -234,6 +186,21 @@
       font-size: 15px;
       font-family: inherit;
     }
+    .preview-foto {
+      margin-top: 8px;
+      width: 120px;
+      height: 120px;
+      border-radius: 12px;
+      border: 1.5px dashed #d1d5db;
+      background: #fefce8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .preview-foto img { width: 100%; height: 100%; object-fit: cover; }
     .cart-item {
       background: #ffffff;
       border: 1px solid var(--border);
@@ -246,11 +213,7 @@
       gap: 10px;
       flex-wrap: wrap;
     }
-    .qty-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .qty-controls { display: flex; align-items: center; gap: 8px; }
     .qty-btn {
       width: 38px;
       height: 38px;
@@ -286,9 +249,7 @@
       align-items: center;
       gap: 2px;
     }
-    .nav-btn.active {
-      color: var(--accent);
-    }
+    .nav-btn.active { color: var(--accent); }
   </style>
 </head>
 <body>
@@ -323,7 +284,7 @@
       <div class="grid-produk" id="daftarProduk"></div>
     </section>
 
-    <!-- TAB 2: KELOLA TOKO (TAMBAH / EDIT PRODUK & STOK) -->
+    <!-- TAB 2: KELOLA TOKO -->
     <section id="tab-kelola" class="section">
       <div class="form-box">
         <h2 style="margin-top:0;" id="judulFormProduk">Tambah Produk UMKM Baru</h2>
@@ -369,10 +330,18 @@
             <input type="tel" id="fWa" placeholder="6281234567890" />
           </div>
           <div>
-            <label for="fFoto">Link Foto Produk (Opsional)</label>
-            <input type="url" id="fFoto" placeholder="https://..." />
+            <label for="fKunciToko">Kunci Khusus Toko (Min. 4 karakter) *</label>
+            <input type="password" id="fKunciToko" placeholder="PIN/sandi toko Anda" autocomplete="new-password" />
+            <small class="meta">Dipakai untuk mengunci produk agar toko lain tidak salah edit/hapus.</small>
           </div>
         </div>
+
+        <div style="margin-top:12px;">
+          <label for="fFotoFile">Upload Foto Produk dari Galeri / Kamera</label>
+          <input type="file" id="fFotoFile" accept="image/*" onchange="tanganiUploadFoto(event)" />
+          <div class="preview-foto" id="previewFoto">Belum ada foto</div>
+        </div>
+
         <div style="margin-top:12px;">
           <label for="fDeskripsi">Deskripsi Singkat Produk</label>
           <textarea id="fDeskripsi" rows="2" placeholder="Keunggulan produk, ukuran kemasan, atau info pemesanan..."></textarea>
@@ -383,7 +352,7 @@
         </div>
       </div>
 
-      <h3>Daftar Produk &amp; Pengaturan Stok</h3>
+      <h3>Daftar Produk &amp; Pengaturan Stok (Terkunci per Toko)</h3>
       <div id="daftarKelolaProduk"></div>
     </section>
 
@@ -438,11 +407,15 @@
   </nav>
 
   <script>
-    const STORAGE_KEY = 'limostore_data_v1';
-    const CART_KEY = 'limostore_cart_v1';
+    const STORAGE_KEY = 'limostore_data_v2';
+    const CART_KEY = 'limostore_cart_v2';
+    const KUNCI_SIMPAN_KEY = 'limostore_kunci_toko_v1';
+
     let stateData = { produk: [], pesanan: [] };
     let keranjang = [];
     let filterKel = 'Semua';
+    let fotoBase64Aktif = '';
+    let kunciIngatanToko = {};
 
     function formatRupiah(angka) {
       return 'Rp' + Number(angka || 0).toLocaleString('id-ID');
@@ -453,6 +426,76 @@
       if (bersih.startsWith('0')) bersih = '62' + bersih.slice(1);
       if (!bersih) bersih = '6281200000000';
       return bersih;
+    }
+
+    function muatKunciIngatan() {
+      try {
+        kunciIngatanToko = JSON.parse(localStorage.getItem(KUNCI_SIMPAN_KEY) || '{}') || {};
+      } catch (e) {
+        kunciIngatanToko = {};
+      }
+    }
+
+    function simpanKunciIngatan(idProduk, kunci) {
+      if (!idProduk || !kunci) return;
+      kunciIngatanToko[idProduk] = kunci;
+      try {
+        localStorage.setItem(KUNCI_SIMPAN_KEY, JSON.stringify(kunciIngatanToko));
+      } catch (e) {}
+    }
+
+    function mintaKunciToko(idProduk, namaProduk) {
+      const tersimpan = kunciIngatanToko[idProduk];
+      if (tersimpan) return tersimpan;
+      const input = prompt(`Masukkan Kunci Khusus Toko untuk produk "${namaProduk}" (agar tidak salah edit/hapus produk toko lain):`);
+      if (input === null) return null;
+      return input.trim();
+    }
+
+    function tanganiUploadFoto(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        alert('Pilih file gambar (JPG, PNG, WEBP).');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          const maksSisi = 640;
+          let lebar = img.width;
+          let tinggi = img.height;
+          if (lebar > maksSisi || tinggi > maksSisi) {
+            if (lebar >= tinggi) {
+              tinggi = Math.round((tinggi * maksSisi) / lebar);
+              lebar = maksSisi;
+            } else {
+              lebar = Math.round((lebar * maksSisi) / tinggi);
+              tinggi = maksSisi;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = lebar;
+          canvas.height = tinggi;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, lebar, tinggi);
+          fotoBase64Aktif = canvas.toDataURL('image/jpeg', 0.78);
+          tampilkanPreviewFoto(fotoBase64Aktif);
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function tampilkanPreviewFoto(src) {
+      const box = document.getElementById('previewFoto');
+      if (src) {
+        box.innerHTML = `<img src="${src}" alt="Preview Produk" />`;
+      } else {
+        box.innerHTML = 'Belum ada foto';
+      }
     }
 
     function bukaTab(namaTab) {
@@ -475,6 +518,7 @@
     }
 
     async function muatDariServer() {
+      muatKunciIngatan();
       const statusEl = document.getElementById('statusKoneksi');
       try {
         const rawCart = localStorage.getItem(CART_KEY);
@@ -502,17 +546,6 @@
       renderKatalog();
       renderKelola();
       renderPesanan();
-    }
-
-    async function simpanKeServer() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(stateData));
-      try {
-        await fetch('/api/marketplace/simpan', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(stateData)
-        });
-      } catch (e) {}
     }
 
     function renderKatalog() {
@@ -615,11 +648,8 @@
       if (idx === -1) return;
       const prod = stateData.produk.find(p => p.id === idProduk);
       const baru = keranjang[idx].qty + delta;
-      if (baru <= 0) {
-        keranjang.splice(idx, 1);
-      } else if (!prod || baru <= Number(prod.stok)) {
-        keranjang[idx].qty = baru;
-      }
+      if (baru <= 0) keranjang.splice(idx, 1);
+      else if (!prod || baru <= Number(prod.stok)) keranjang[idx].qty = baru;
       localStorage.setItem(CART_KEY, JSON.stringify(keranjang));
       perbaruiBadgeKeranjang();
       renderKeranjang();
@@ -644,22 +674,22 @@
         const sub = Number(prod.harga) * Number(item.qty);
         total += sub;
         waTujuan = normalisasiWa(prod.wa);
-        prod.stok = Math.max(0, Number(prod.stok) - Number(item.qty));
         barisItem.push(`- ${prod.nama} (${item.qty}x) = ${formatRupiah(sub)}`);
       });
 
-      const pesananBaru = {
-        id: 'ORD-' + Date.now(),
-        tanggal: new Date().toLocaleString('id-ID'),
-        pembeli: nama,
-        alamat,
-        catatan,
-        total,
-        ringkasan: barisItem.join('; ')
-      };
-
-      stateData.pesanan.unshift(pesananBaru);
-      await simpanKeServer();
+      try {
+        const res = await fetch('/api/marketplace/pesanan', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ itemKeranjang: keranjang, pembeli: nama, alamat, catatan })
+        });
+        const hasil = await res.json();
+        if (hasil.ok) {
+          stateData.produk = hasil.produk || stateData.produk;
+          stateData.pesanan = hasil.pesanan || stateData.pesanan;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(stateData));
+        }
+      } catch (e) {}
 
       const pesanWa =
         `Halo UMKM LimoStore, saya ingin memesan:\n` +
@@ -688,7 +718,7 @@
       const kategori = document.getElementById('fKategori').value;
       const penjual = document.getElementById('fPenjual').value.trim();
       const wa = normalisasiWa(document.getElementById('fWa').value.trim());
-      const foto = document.getElementById('fFoto').value.trim();
+      const kunciToko = document.getElementById('fKunciToko').value.trim();
       const deskripsi = document.getElementById('fDeskripsi').value.trim();
 
       if (!nama || harga <= 0 || !penjual) {
@@ -697,27 +727,60 @@
       }
 
       if (idEdit) {
-        const idx = stateData.produk.findIndex(p => p.id === idEdit);
-        if (idx !== -1) {
-          stateData.produk[idx] = { id: idEdit, nama, harga, stok, kelurahan, kategori, penjual, wa, foto, deskripsi };
-        }
-      } else {
-        stateData.produk.unshift({
-          id: 'prd-' + Date.now(),
-          nama, harga, stok, kelurahan, kategori, penjual, wa, foto, deskripsi
+        const kunciPakai = kunciToko || kunciIngatanToko[idEdit] || '';
+        const res = await fetch('/api/marketplace/produk/aksi', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            id: idEdit,
+            aksi: 'edit',
+            kunciToko: kunciPakai,
+            dataUpdate: { nama, harga, stok, kelurahan, kategori, penjual, wa, foto: fotoBase64Aktif, deskripsi }
+          })
         });
+        const hasil = await res.json();
+        if (!hasil.ok) {
+          alert(hasil.error || 'Gagal mengedit produk.');
+          return;
+        }
+        if (kunciToko) simpanKunciIngatan(idEdit, kunciToko);
+        stateData.produk = hasil.produk;
+      } else {
+        if (kunciToko.length < 4) {
+          alert('Buat Kunci Khusus Toko minimal 4 karakter agar produk tidak bisa sembarangan diedit/dihapus toko lain.');
+          return;
+        }
+        const res = await fetch('/api/marketplace/produk', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            nama, harga, stok, kelurahan, kategori, penjual, wa, foto: fotoBase64Aktif, deskripsi, kunciToko
+          })
+        });
+        const hasil = await res.json();
+        if (!hasil.ok) {
+          alert(hasil.error || 'Gagal menyimpan produk.');
+          return;
+        }
+        stateData.produk = hasil.produk;
+        if (stateData.produk[0]) {
+          simpanKunciIngatan(stateData.produk[0].id, kunciToko);
+        }
       }
 
-      await simpanKeServer();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(stateData));
       resetFormProduk();
       renderKatalog();
       renderKelola();
-      alert('Produk berhasil disimpan ke etalase LimoStore!');
+      alert('Produk berhasil disimpan dengan kunci khusus toko!');
     }
 
     function editProduk(idProduk) {
       const p = stateData.produk.find(item => item.id === idProduk);
       if (!p) return;
+      const kunci = mintaKunciToko(p.id, p.nama);
+      if (kunci === null) return;
+
       document.getElementById('judulFormProduk').textContent = 'Edit Produk: ' + p.nama;
       document.getElementById('editProdukId').value = p.id;
       document.getElementById('fNama').value = p.nama;
@@ -727,32 +790,67 @@
       document.getElementById('fKategori').value = p.kategori || 'Kebutuhan Rumah Tangga';
       document.getElementById('fPenjual').value = p.penjual || '';
       document.getElementById('fWa').value = p.wa || '';
-      document.getElementById('fFoto').value = p.foto || '';
+      document.getElementById('fKunciToko').value = kunci;
       document.getElementById('fDeskripsi').value = p.deskripsi || '';
+      fotoBase64Aktif = p.foto || '';
+      tampilkanPreviewFoto(fotoBase64Aktif);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function resetFormProduk() {
       document.getElementById('judulFormProduk').textContent = 'Tambah Produk UMKM Baru';
       document.getElementById('editProdukId').value = '';
-      ['fNama', 'fHarga', 'fStok', 'fPenjual', 'fWa', 'fFoto', 'fDeskripsi'].forEach(id => {
+      document.getElementById('fFotoFile').value = '';
+      ['fNama', 'fHarga', 'fStok', 'fPenjual', 'fWa', 'fKunciToko', 'fDeskripsi'].forEach(id => {
         document.getElementById(id).value = '';
       });
+      fotoBase64Aktif = '';
+      tampilkanPreviewFoto('');
     }
 
     async function ubahStokCepat(idProduk, delta) {
       const p = stateData.produk.find(item => item.id === idProduk);
       if (!p) return;
-      p.stok = Math.max(0, Number(p.stok || 0) + delta);
-      await simpanKeServer();
+      const kunci = mintaKunciToko(p.id, p.nama);
+      if (kunci === null) return;
+
+      const res = await fetch('/api/marketplace/produk/aksi', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: idProduk, aksi: 'stok', kunciToko: kunci, ubahStok: delta })
+      });
+      const hasil = await res.json();
+      if (!hasil.ok) {
+        alert(hasil.error || 'Kunci khusus toko tidak sesuai.');
+        return;
+      }
+      simpanKunciIngatan(idProduk, kunci);
+      stateData.produk = hasil.produk;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(stateData));
       renderKatalog();
       renderKelola();
     }
 
     async function hapusProduk(idProduk) {
-      if (!confirm('Hapus produk ini dari etalase LimoStore?')) return;
-      stateData.produk = stateData.produk.filter(p => p.id !== idProduk);
-      await simpanKeServer();
+      const p = stateData.produk.find(item => item.id === idProduk);
+      if (!p) return;
+      const kunci = mintaKunciToko(p.id, p.nama);
+      if (kunci === null) return;
+      if (!confirm(`Yakin ingin menghapus "${p.nama}" milik ${p.penjual}?`)) return;
+
+      const res = await fetch('/api/marketplace/produk/aksi', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: idProduk, aksi: 'hapus', kunciToko: kunci })
+      });
+      const hasil = await res.json();
+      if (!hasil.ok) {
+        alert(hasil.error || 'Kunci khusus toko tidak sesuai.');
+        return;
+      }
+      simpanKunciIngatan(idProduk, kunci);
+      stateData.produk = hasil.produk;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(stateData));
       renderKatalog();
       renderKelola();
     }
@@ -766,7 +864,7 @@
       wadah.innerHTML = stateData.produk.map(p => `
         <div class="cart-item">
           <div>
-            <strong>${p.nama}</strong>
+            <strong>${p.nama}</strong> <span class="badge">🔒 Terkunci per Toko</span>
             <div class="meta">${formatRupiah(p.harga)} • Stok: <b>${p.stok}</b> • Kel. ${p.kelurahan}</div>
             <div class="meta">${p.penjual} (WA: ${p.wa})</div>
           </div>
