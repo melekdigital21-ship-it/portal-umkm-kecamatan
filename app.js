@@ -111,7 +111,7 @@ const produkBawaan = [
     namaProduk: "Sabun Cuci Piring Lerak Segar",
     namaToko: "UMKM Limo Bersih",
     harga: 15000,
-    wa: "6281200000001",
+    wa: "6283811782111",
     deskripsi: "Bersih kesat angkat minyak harian, aroma segar, ramah untuk keluarga sekitar Kelurahan Limo.",
     foto: ""
   },
@@ -394,6 +394,84 @@ Susun jawaban dalam Bahasa Indonesia yang hangat, praktis, dan langsung bisa dip
       ok: false,
       error: err.message || 'Terjadi kesalahan pada server Arsitek Keajaiban.'
     });
+  }
+});
+// === ENDPOINT LIMOSTORE (TANPA BENTROK VARIABEL LAMA) ===
+const LIMOSTORE_FILE = path.join(DATA_DIR, 'limostore-data.json');
+
+function bacaDataLimostore() {
+  try {
+    if (!fs.existsSync(LIMOSTORE_FILE)) {
+      const awal = {
+        produk: [
+          {
+            id: 'sapircling-1l',
+            nama: 'SAPIRCling Sabun Cuci Piring Lerak Nanas (1 Liter)',
+            harga: 20000,
+            stok: 25,
+            kelurahan: 'Limo',
+            kategori: 'Kebutuhan Rumah Tangga',
+            penjual: 'SAPIRCling / Sahabat Pembersih Rumah Tangga',
+            wa: '6281200000000',
+            foto: '',
+            deskripsi: 'Sabun cuci piring ekstrak lerak alami aroma nanas, kesat dan lembut di tangan.'
+          },
+          {
+            id: 'limo-klin-1l',
+            nama: 'Limo Klin Sabun Cuci Piring',
+            harga: 18000,
+            stok: 30,
+            kelurahan: 'Limo',
+            kategori: 'Kebutuhan Rumah Tangga',
+            penjual: 'Grup UMKM Limo-Depok',
+            wa: '6281200000000',
+            foto: '',
+            deskripsi: 'Sabun cuci piring produksi lokal Grup UMKM Limo-Depok (SP-PKRT 523276P08332).'
+          },
+          {
+            id: 'kembang-turi-naz',
+            nama: 'Galantin & Kembang Turi by Naz',
+            harga: 25000,
+            stok: 15,
+            kelurahan: 'Meruyung',
+            kategori: 'Kuliner & Snack',
+            penjual: 'Dapur Nazla Haevina Fitri',
+            wa: '6281200000000',
+            foto: '',
+            deskripsi: 'Kudapan tradisional buatan rumahan warga Meruyung, Kecamatan Limo.'
+          }
+        ],
+        pesanan: []
+      };
+      fs.writeFileSync(LIMOSTORE_FILE, JSON.stringify(awal, null, 2), 'utf8');
+      return awal;
+    }
+    const parsed = JSON.parse(fs.readFileSync(LIMOSTORE_FILE, 'utf8'));
+    return {
+      produk: Array.isArray(parsed.produk) ? parsed.produk : [],
+      pesanan: Array.isArray(parsed.pesanan) ? parsed.pesanan : []
+    };
+  } catch (err) {
+    return { produk: [], pesanan: [] };
+  }
+}
+
+app.get('/api/marketplace/data', (req, res) => {
+  res.json({ ok: true, ...bacaDataLimostore() });
+});
+
+app.post('/api/marketplace/simpan', (req, res) => {
+  try {
+    const sekarang = bacaDataLimostore();
+    const { produk, pesanan } = req.body || {};
+    const terbaru = {
+      produk: Array.isArray(produk) ? produk : sekarang.produk,
+      pesanan: Array.isArray(pesanan) ? pesanan : sekarang.pesanan
+    };
+    fs.writeFileSync(LIMOSTORE_FILE, JSON.stringify(terbaru, null, 2), 'utf8');
+    res.json({ ok: true, ...terbaru });
+  } catch (err) {
+    res.status(500).json({ ok: false, error: err.message });
   }
 });
 app.listen(PORT, () => {
