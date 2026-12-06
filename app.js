@@ -297,7 +297,99 @@ app.post("/api/arsitek-keajaiban/ide", async (req, res) => {
     return res.status(500).json({ ok: false, error: err.message });
   }
 });
+// === PEMULIHAN PIN TOKO VIA KODE VERIFIKASI WA PENJUAL ===
+const kodeResetPinMap = new Map();
 
+function normalisasiWaReset(nomor) {
+  let bersih = String(nomor || "").replace(/[^0-9]/g, "");
+  if (bersih.startsWith("0")) bersih = "62" + bersih.slice(1);
+  return bersih;
+}
+
+// 1. Minta kode pemulihan & siapkan tautan WA ke nomor penjual terdaftar
+app.post("/api/limostore-v2/minta-kode-reset", (req, res) => {
+  try {
+    const { id, waKonfirmasi = "" } = req.body || {};
+    const data = bacaLimostoreV2();
+    const produk = (data.produk || []).find((p) => p.id === id);
+
+    if (!produk) {
+      return res.status(404).json({ ok: false, error: "Produk tidak ditemukan." });
+    }
+
+    const waTerdaftar = normalisasiWaReset(produk.wa);
+    const waInput = normalisasiWaReset(waKonfirmasi);
+
+    if (waInput && waTerdaftar && waInput !== waTerdaftar) {
+      return res.status(403).json({
+        ok: false,
+        error: "Nomor WA tidak cocok dengan nomor WA penjual yang terdaftar pada produk ini."
+      });
+    }
+
+    const kodeOtp = String(Math.floor(100000 + Math.random() * 900000));
+    const kedaluwarsa = Date.now() + 10 * 60 * 1000; // berlaku 10 menit
+    kodeResetPinMap.set(id, { kodeOtp, kedaluwarsa });
+
+    const teksWa = encodeURIComponent(
+      `Halo ${produk.penjual || "Penjual LimoStore"}, permintaan reset PIN toko untuk produk "${produk.nama}" (ID: ${produk.id}).\nKode Pemulihan PIN Anda: *${kodeOtp}* (berlaku 10 menit).`
+    );
+    const linkWa = `https://wa.me/${waTerdaftar || "6281200000000"}?text=${teksWa}`;
+
+    return res.json({
+      ok: true,
+      pesan: "Kode pemulihan siap dikirim ke WA penjual terdaftar.",
+      linkWa,
+      kodeOtp // ditampilkan di layar agar mudah disalin/dikirim lewat WA
+    });
+  } catch (err) {
+    return res.status(500).json({ ok: false, error: err.message });
+  }
+});
+
+// 2. Verifikasi kode & pasang PIN baru
+app.post("/api/limostore-v2/konfirmasi-reset-pin", (req, res) => {
+  try {
+    const { id, kodeOtp = "", kunciBaru = "" } = req.body || {};
+    const pinBaruBersih = String(kunciBaru || "").trim();
+    const kodeBersih = String(kodeOtp || "").trim();
+
+    if (pinBaruBersih.length < 4) {
+      return res.status(400).json({ ok: false, error: "PIN / Kunci baru minimal 4 karakter." });
+    }
+
+    const catatan = kodeResetPinMap.get(id);
+    if (!catatan || Date.now() > catatan.kedaluwarsa) {
+      kodeResetPinMap.delete(id);
+      return res.status(400).json({ ok: false, error: "Kode pemulihan sudah kedaluwarsa atau belum diminta." });
+    }
+
+    if (kodeBersih !== catatan.kodeOtp) {
+      return res.status(403).json({ ok: false, error: "Kode pemulihan tidak sesuai." });
+    }
+
+    const data = bacaLimostoreV2();
+    const idx = (data.produk || []).findIndex((p) => p.id === id);
+    if (idx === -1) {
+      return res.status(404).json({ ok: false, error: "Produk tidak ditemukan." });
+    }
+
+    data.produk[idx] = {
+      ...data.produk[idx],
+      kunciHash: hashKunciV2(pinBaruBersih)
+    };
+    simpanLimostoreV2(data);
+    kodeResetPinMap.delete(id);
+
+    return res.json({
+      ok: true,
+      pesan: "PIN toko berhasil diperbarui!",
+      produk: (data.produk || []).map(produkAmanV2)
+    });
+  } catch (err) {
+    return res.status(500).json({ ok: false, error: err.message });
+  }
+});
 app.listen(PORT, HOST, () => {
   console.log(`Server Portal UMKM Kecamatan Limo berjalan di http://${HOST}:${PORT}`);
 });

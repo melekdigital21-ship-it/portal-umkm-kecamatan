@@ -821,7 +821,6 @@
       renderKatalog();
       renderKelola();
     }
-
     async function hapusProduk(idProduk) {
       const p = stateData.produk.find(item => item.id === idProduk);
       if (!p) return;
@@ -839,6 +838,61 @@
         alert(hasil.error || 'Kunci khusus toko tidak sesuai.');
         return;
       }
+      async function lupaPinToko(idProduk) {
+   const p = stateData.produk.find(item => item.id === idProduk);
+   if (!p) return;
+
+   const waKonfirmasi = prompt(
+     `Pulihkan PIN untuk "${p.nama}" (${p.penjual}).\nKetik ulang nomor WA penjual terdaftar (contoh: 62812...):`,
+     p.wa || ""
+   );
+   if (waKonfirmasi === null) return;
+
+   const resMinta = await fetch("/api/limostore-v2/minta-kode-reset", {
+     method: "POST",
+     headers: { "Content-Type": "application/json" },
+     body: JSON.stringify({ id: idProduk, waKonfirmasi: waKonfirmasi.trim() })
+   });
+   const dataMinta = await resMinta.json().catch(() => ({}));
+   if (!resMinta.ok || !dataMinta.ok) {
+     alert(dataMinta.error || "Gagal meminta kode pemulihan.");
+     return;
+   }
+
+   if (dataMinta.linkWa) {
+     window.open(dataMinta.linkWa, "_blank", "noopener");
+   }
+
+   const kodeInput = prompt(
+     `Kode pemulihan telah disiapkan (Kode: ${dataMinta.kodeOtp}).\nMasukkan kode 6 digit tersebut:`
+   );
+   if (kodeInput === null) return;
+
+   const pinBaru = prompt("Masukkan PIN / Kunci Khusus Toko yang baru (minimal 4 karakter):");
+   if (pinBaru === null) return;
+
+   const resKonfirm = await fetch("/api/limostore-v2/konfirmasi-reset-pin", {
+     method: "POST",
+     headers: { "Content-Type": "application/json" },
+     body: JSON.stringify({
+       id: idProduk,
+       kodeOtp: kodeInput.trim(),
+       kunciBaru: pinBaru.trim()
+     })
+   });
+   const dataKonfirm = await resKonfirm.json().catch(() => ({}));
+   if (!resKonfirm.ok || !dataKonfirm.ok) {
+     alert(dataKonfirm.error || "Gagal memperbarui PIN toko.");
+     return;
+   }
+
+   simpanKunciIngatan(idProduk, pinBaru.trim());
+   stateData.produk = dataKonfirm.produk || stateData.produk;
+   localStorage.setItem(STORAGE_KEY, JSON.stringify(stateData));
+   renderKatalog();
+   renderKelola();
+   alert("PIN toko berhasil direset! Silakan gunakan PIN baru Anda.");
+ }
       simpanKunciIngatan(idProduk, kunci);
       stateData.produk = hasil.produk;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(stateData));
@@ -863,6 +917,7 @@
             <button type="button" class="qty-btn" title="Kurangi Stok" onclick="ubahStokCepat('${p.id}', -1)">-</button>
             <button type="button" class="qty-btn" title="Tambah Stok" onclick="ubahStokCepat('${p.id}', 1)">+</button>
             <button type="button" class="btn btn-outline" onclick="editProduk('${p.id}')">Edit</button>
+            <button type="button" class="btn btn-outline" onclick="lupaPinToko('${p.id}')">Lupa PIN</button>
             <button type="button" class="btn btn-danger" onclick="hapusProduk('${p.id}')">Hapus</button>
           </div>
         </div>
