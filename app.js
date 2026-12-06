@@ -645,6 +645,230 @@ app.post('/api/marketplace/pesanan', (req, res) => {
     return res.status(500).json({ ok: false, error: err.message });
   }
 });
+// === RUTE UTUH LIMOSTORE V2 (UPLOAD FOTO + KUNCI TOKO) ===
+const cryptoV2 = require('crypto');
+const LIMOSTORE_V2_FILE = path.join(DATA_DIR || path.resolve('data'), 'limostore-v2.json');
+
+function hashKunciV2(kunci) {
+  const bersih = String(kunci || '').trim();
+  if (!bersih) return '';
+  return cryptoV2.createHash('sha256').update(bersih).digest('hex');
+}
+
+function bacaLimostoreV2() {
+  try {
+    fs.mkdirSync(path.dirname(LIMOSTORE_V2_FILE), { recursive: true });
+    if (!fs.existsSync(LIMOSTORE_V2_FILE)) {
+      const awal = {
+        produk: [
+          {
+            id: 'sapircling-1l',
+            nama: 'SAPIRCling Sabun Cuci Piring Lerak Nanas (1 Liter)',
+            harga: 20000,
+            stok: 25,
+            kelurahan: 'Limo',
+            kategori: 'Kebutuhan Rumah Tangga',
+            penjual: 'SAPIRCling / Sahabat Pembersih Rumah Tangga',
+            wa: '6281200000000',
+            foto: '',
+            deskripsi: 'Sabun cuci piring ekstrak lerak alami aroma nanas, kesat dan lembut di tangan.'
+          },
+          {
+            id: 'limo-klin-1l',
+            nama: 'Limo Klin Sabun Cuci Piring',
+            harga: 18000,
+            stok: 30,
+            kelurahan: 'Limo',
+            kategori: 'Kebutuhan Rumah Tangga',
+            penjual: 'Grup UMKM Limo-Depok',
+            wa: '6281200000000',
+            foto: '',
+            deskripsi: 'Sabun cuci piring produksi lokal Grup UMKM Limo-Depok (SP-PKRT 523276P08332).'
+          },
+          {
+            id: 'kembang-turi-naz',
+            nama: 'Galantin & Kembang Turi by Naz',
+            harga: 25000,
+            stok: 15,
+            kelurahan: 'Meruyung',
+            kategori: 'Kuliner & Snack',
+            penjual: 'Dapur Nazla Haevina Fitri',
+            wa: '6281200000000',
+            foto: '',
+            deskripsi: 'Kudapan tradisional buatan rumahan warga Meruyung, Kecamatan Limo.'
+          }
+        ],
+        pesanan: []
+      };
+      fs.writeFileSync(LIMOSTORE_V2_FILE, JSON.stringify(awal, null, 2), 'utf8');
+      return awal;
+    }
+    const parsed = JSON.parse(fs.readFileSync(LIMOSTORE_V2_FILE, 'utf8'));
+    return {
+      produk: Array.isArray(parsed.produk) ? parsed.produk : [],
+      pesanan: Array.isArray(parsed.pesanan) ? parsed.pesanan : []
+    };
+  } catch (err) {
+    return { produk: [], pesanan: [] };
+  }
+}
+
+function simpanLimostoreV2(dataObj) {
+  fs.mkdirSync(path.dirname(LIMOSTORE_V2_FILE), { recursive: true });
+  fs.writeFileSync(LIMOSTORE_V2_FILE, JSON.stringify(dataObj, null, 2), 'utf8');
+}
+
+function produkAmanV2(item) {
+  const { kunciHash, ...aman } = item || {};
+  return { ...aman, terkunci: Boolean(kunciHash) };
+}
+
+app.get('/api/limostore-v2/data', (req, res) => {
+  const data = bacaLimostoreV2();
+  res.json({
+    ok: true,
+    produk: (data.produk || []).map(produkAmanV2),
+    pesanan: data.pesanan || []
+  });
+});
+
+app.post('/api/limostore-v2/produk', (req, res) => {
+  try {
+    const data = bacaLimostoreV2();
+    const {
+      nama,
+      harga,
+      stok,
+      kelurahan = 'Limo',
+      kategori = 'Kebutuhan Rumah Tangga',
+      penjual,
+      wa,
+      foto = '',
+      deskripsi = '',
+      kunciToko = ''
+    } = req.body || {};
+
+    if (!String(nama || '').trim() || Number(harga) <= 0 || !String(penjual || '').trim()) {
+      return res.status(400).json({ ok: false, error: 'Nama produk, harga, dan nama penjual wajib diisi.' });
+    }
+    if (String(kunciToko || '').trim().length < 4) {
+      return res.status(400).json({ ok: false, error: 'Kunci khusus toko minimal 4 karakter.' });
+    }
+
+    const produkBaru = {
+      id: 'prd-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+      nama: String(nama).trim(),
+      harga: Number(harga),
+      stok: Math.max(0, Number(stok || 0)),
+      kelurahan,
+      kategori,
+      penjual: String(penjual).trim(),
+      wa: String(wa || '6281200000000').replace(/[^0-9]/g, '') || '6281200000000',
+      foto: typeof foto === 'string' ? foto : '',
+      deskripsi: String(deskripsi || '').trim(),
+      kunciHash: hashKunciV2(kunciToko)
+    };
+
+    data.produk = [produkBaru, ...(data.produk || [])];
+    simpanLimostoreV2(data);
+
+    return res.status(201).json({
+      ok: true,
+      produk: data.produk.map(produkAmanV2)
+    });
+  } catch (err) {
+    return res.status(500).json({ ok: false, error: err.message });
+  }
+});
+
+app.post('/api/limostore-v2/aksi', (req, res) => {
+  try {
+    const { id, aksi, kunciToko = '', ubahStok = 0, dataUpdate = {} } = req.body || {};
+    const data = bacaLimostoreV2();
+    const idx = (data.produk || []).findIndex((p) => p.id === id);
+    if (idx === -1) {
+      return res.status(404).json({ ok: false, error: 'Produk tidak ditemukan.' });
+    }
+
+    const target = data.produk[idx];
+    if (target.kunciHash && target.kunciHash !== hashKunciV2(kunciToko)) {
+      return res.status(403).json({
+        ok: false,
+        error: 'Kunci khusus toko salah! Produk toko lain terlindungi.'
+      });
+    }
+
+    if (aksi === 'hapus') {
+      data.produk.splice(idx, 1);
+    } else if (aksi === 'stok') {
+      target.stok = Math.max(0, Number(target.stok || 0) + Number(ubahStok || 0));
+    } else if (aksi === 'edit') {
+      data.produk[idx] = {
+        ...target,
+        nama: String(dataUpdate.nama || target.nama).trim(),
+        harga: Number(dataUpdate.harga ?? target.harga),
+        stok: Math.max(0, Number(dataUpdate.stok ?? target.stok)),
+        kelurahan: dataUpdate.kelurahan || target.kelurahan,
+        kategori: dataUpdate.kategori || target.kategori,
+        penjual: String(dataUpdate.penjual || target.penjual).trim(),
+        wa: String(dataUpdate.wa || target.wa).replace(/[^0-9]/g, '') || target.wa,
+        foto: typeof dataUpdate.foto === 'string' && dataUpdate.foto ? dataUpdate.foto : target.foto,
+        deskripsi: String(dataUpdate.deskripsi ?? target.deskripsi).trim()
+      };
+    } else {
+      return res.status(400).json({ ok: false, error: 'Aksi tidak dikenali.' });
+    }
+
+    simpanLimostoreV2(data);
+    return res.json({
+      ok: true,
+      produk: data.produk.map(produkAmanV2)
+    });
+  } catch (err) {
+    return res.status(500).json({ ok: false, error: err.message });
+  }
+});
+
+app.post('/api/limostore-v2/pesanan', (req, res) => {
+  try {
+    const { itemKeranjang = [], pembeli, alamat, catatan = '' } = req.body || {};
+    const data = bacaLimostoreV2();
+    let total = 0;
+    const baris = [];
+
+    for (const item of itemKeranjang) {
+      const prod = (data.produk || []).find((p) => p.id === item.id);
+      if (!prod) continue;
+      const qty = Math.min(Number(prod.stok || 0), Math.max(1, Number(item.qty || 1)));
+      if (qty <= 0) continue;
+      prod.stok = Math.max(0, Number(prod.stok || 0) - qty);
+      const sub = Number(prod.harga || 0) * qty;
+      total += sub;
+      baris.push(`- ${prod.nama} (${qty}x) = Rp${sub.toLocaleString('id-ID')}`);
+    }
+
+    const pesananBaru = {
+      id: 'ORD-' + Date.now(),
+      tanggal: new Date().toLocaleString('id-ID'),
+      pembeli,
+      alamat,
+      catatan,
+      total,
+      ringkasan: baris.join('; ')
+    };
+
+    data.pesanan = [pesananBaru, ...(data.pesanan || [])];
+    simpanLimostoreV2(data);
+
+    return res.json({
+      ok: true,
+      produk: (data.produk || []).map(produkAmanV2),
+      pesanan: data.pesanan
+    });
+  } catch (err) {
+    return res.status(500).json({ ok: false, error: err.message });
+  }
+});
 app.listen(PORT, () => {
   console.log(`Server berjalan di http://localhost:${PORT}`);
 });

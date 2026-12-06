@@ -272,7 +272,6 @@
       <button type="button" class="chip" onclick="muatDariServer()">Muat Ulang Data</button>
     </div>
 
-    <!-- TAB 1: BERANDA KATALOG -->
     <section id="tab-beranda" class="section active">
       <div class="filter-row" id="filterKelurahan">
         <button type="button" class="chip active" data-kel="Semua" onclick="pilihKelurahan(this)">Semua Kelurahan</button>
@@ -284,7 +283,6 @@
       <div class="grid-produk" id="daftarProduk"></div>
     </section>
 
-    <!-- TAB 2: KELOLA TOKO -->
     <section id="tab-kelola" class="section">
       <div class="form-box">
         <h2 style="margin-top:0;" id="judulFormProduk">Tambah Produk UMKM Baru</h2>
@@ -332,7 +330,7 @@
           <div>
             <label for="fKunciToko">Kunci Khusus Toko (Min. 4 karakter) *</label>
             <input type="password" id="fKunciToko" placeholder="PIN/sandi toko Anda" autocomplete="new-password" />
-            <small class="meta">Dipakai untuk mengunci produk agar toko lain tidak salah edit/hapus.</small>
+            <small class="meta">Melindungi produk agar toko lain tidak salah edit/hapus.</small>
           </div>
         </div>
 
@@ -356,7 +354,6 @@
       <div id="daftarKelolaProduk"></div>
     </section>
 
-    <!-- TAB 3: KERANJANG & CHECKOUT WA -->
     <section id="tab-keranjang" class="section">
       <h2 style="margin-top:0;">Keranjang Belanja</h2>
       <div id="daftarKeranjang"></div>
@@ -384,7 +381,6 @@
       </div>
     </section>
 
-    <!-- TAB 4: RIWAYAT PESANAN -->
     <section id="tab-pesanan" class="section">
       <h2 style="margin-top:0;">Riwayat Pesanan Tercatat</h2>
       <div id="daftarPesanan"></div>
@@ -407,9 +403,9 @@
   </nav>
 
   <script>
-    const STORAGE_KEY = 'limostore_data_v2';
-    const CART_KEY = 'limostore_cart_v2';
-    const KUNCI_SIMPAN_KEY = 'limostore_kunci_toko_v1';
+    const STORAGE_KEY = 'limostore_data_v3';
+    const CART_KEY = 'limostore_cart_v3';
+    const KUNCI_SIMPAN_KEY = 'limostore_kunci_toko_v3';
 
     let stateData = { produk: [], pesanan: [] };
     let keranjang = [];
@@ -447,7 +443,7 @@
     function mintaKunciToko(idProduk, namaProduk) {
       const tersimpan = kunciIngatanToko[idProduk];
       if (tersimpan) return tersimpan;
-      const input = prompt(`Masukkan Kunci Khusus Toko untuk produk "${namaProduk}" (agar tidak salah edit/hapus produk toko lain):`);
+      const input = prompt(`Masukkan Kunci Khusus Toko untuk "${namaProduk}":`);
       if (input === null) return null;
       return input.trim();
     }
@@ -464,7 +460,7 @@
       reader.onload = function (e) {
         const img = new Image();
         img.onload = function () {
-          const maksSisi = 640;
+          const maksSisi = 480;
           let lebar = img.width;
           let tinggi = img.height;
           if (lebar > maksSisi || tinggi > maksSisi) {
@@ -481,7 +477,7 @@
           canvas.height = tinggi;
           const ctx = canvas.getContext('2d');
           ctx.drawImage(img, 0, 0, lebar, tinggi);
-          fotoBase64Aktif = canvas.toDataURL('image/jpeg', 0.78);
+          fotoBase64Aktif = canvas.toDataURL('image/jpeg', 0.65);
           tampilkanPreviewFoto(fotoBase64Aktif);
         };
         img.src = e.target.result;
@@ -526,7 +522,7 @@
       } catch (e) { keranjang = []; }
 
       try {
-        const res = await fetch('/api/marketplace/data', { cache: 'no-store' });
+        const res = await fetch('/api/limostore-v2/data', { cache: 'no-store' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
         stateData = {
@@ -678,7 +674,7 @@
       });
 
       try {
-        const res = await fetch('/api/marketplace/pesanan', {
+        const res = await fetch('/api/limostore-v2/pesanan', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ itemKeranjang: keranjang, pembeli: nama, alamat, catatan })
@@ -726,53 +722,48 @@
         return;
       }
 
-      if (idEdit) {
-        const kunciPakai = kunciToko || kunciIngatanToko[idEdit] || '';
-        const res = await fetch('/api/marketplace/produk/aksi', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            id: idEdit,
-            aksi: 'edit',
-            kunciToko: kunciPakai,
-            dataUpdate: { nama, harga, stok, kelurahan, kategori, penjual, wa, foto: fotoBase64Aktif, deskripsi }
-          })
-        });
-        const hasil = await res.json();
-        if (!hasil.ok) {
-          alert(hasil.error || 'Gagal mengedit produk.');
-          return;
-        }
-        if (kunciToko) simpanKunciIngatan(idEdit, kunciToko);
-        stateData.produk = hasil.produk;
-      } else {
-        if (kunciToko.length < 4) {
-          alert('Buat Kunci Khusus Toko minimal 4 karakter agar produk tidak bisa sembarangan diedit/dihapus toko lain.');
-          return;
-        }
-        const res = await fetch('/api/marketplace/produk', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            nama, harga, stok, kelurahan, kategori, penjual, wa, foto: fotoBase64Aktif, deskripsi, kunciToko
-          })
-        });
-        const hasil = await res.json();
-        if (!hasil.ok) {
-          alert(hasil.error || 'Gagal menyimpan produk.');
-          return;
-        }
-        stateData.produk = hasil.produk;
-        if (stateData.produk[0]) {
-          simpanKunciIngatan(stateData.produk[0].id, kunciToko);
-        }
+      const url = idEdit ? '/api/limostore-v2/aksi' : '/api/limostore-v2/produk';
+      const kunciPakai = idEdit ? (kunciToko || kunciIngatanToko[idEdit] || '') : kunciToko;
+
+      if (!idEdit && kunciToko.length < 4) {
+        alert('Buat Kunci Khusus Toko minimal 4 karakter.');
+        return;
       }
 
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(stateData));
-      resetFormProduk();
-      renderKatalog();
-      renderKelola();
-      alert('Produk berhasil disimpan dengan kunci khusus toko!');
+      const payload = idEdit
+        ? { id: idEdit, aksi: 'edit', kunciToko: kunciPakai, dataUpdate: { nama, harga, stok, kelurahan, kategori, penjual, wa, foto: fotoBase64Aktif, deskripsi } }
+        : { nama, harga, stok, kelurahan, kategori, penjual, wa, foto: fotoBase64Aktif, deskripsi, kunciToko };
+
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const teks = await res.text();
+        let hasil = {};
+        try { hasil = JSON.parse(teks); } catch (e) {}
+
+        if (!res.ok || !hasil.ok) {
+          alert(`Gagal menyimpan produk (HTTP ${res.status}): ${hasil.error || teks.slice(0, 120)}`);
+          return;
+        }
+
+        stateData.produk = hasil.produk || stateData.produk;
+        if (!idEdit && stateData.produk[0]) {
+          simpanKunciIngatan(stateData.produk[0].id, kunciToko);
+        } else if (idEdit && kunciToko) {
+          simpanKunciIngatan(idEdit, kunciToko);
+        }
+
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(stateData));
+        resetFormProduk();
+        renderKatalog();
+        renderKelola();
+        alert('Produk berhasil disimpan dengan kunci khusus toko!');
+      } catch (err) {
+        alert('Gagal terhubung ke server: ' + err.message);
+      }
     }
 
     function editProduk(idProduk) {
@@ -814,13 +805,13 @@
       const kunci = mintaKunciToko(p.id, p.nama);
       if (kunci === null) return;
 
-      const res = await fetch('/api/marketplace/produk/aksi', {
+      const res = await fetch('/api/limostore-v2/aksi', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id: idProduk, aksi: 'stok', kunciToko: kunci, ubahStok: delta })
       });
-      const hasil = await res.json();
-      if (!hasil.ok) {
+      const hasil = await res.json().catch(() => ({}));
+      if (!res.ok || !hasil.ok) {
         alert(hasil.error || 'Kunci khusus toko tidak sesuai.');
         return;
       }
@@ -838,13 +829,13 @@
       if (kunci === null) return;
       if (!confirm(`Yakin ingin menghapus "${p.nama}" milik ${p.penjual}?`)) return;
 
-      const res = await fetch('/api/marketplace/produk/aksi', {
+      const res = await fetch('/api/limostore-v2/aksi', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id: idProduk, aksi: 'hapus', kunciToko: kunci })
       });
-      const hasil = await res.json();
-      if (!hasil.ok) {
+      const hasil = await res.json().catch(() => ({}));
+      if (!res.ok || !hasil.ok) {
         alert(hasil.error || 'Kunci khusus toko tidak sesuai.');
         return;
       }
