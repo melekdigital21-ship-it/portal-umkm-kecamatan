@@ -501,7 +501,8 @@
       color: var(--biru);
       border-top: 3px solid var(--biru);
     }
-  </style>
+  #btnStatusApi.online { background-color: #16a34a !important; color: #ffffff !important; border-color: #16a34a !important; }
+</style>
 </head>
 <body>
   <div class="app-wrap">
@@ -841,24 +842,33 @@
 
       async function cekStatusApi() {
         const lokalKey = (localStorage.getItem(STORAGE_KEY) || "").trim();
+        let serverActive = false;
         try {
           const res = await fetch("/api/status");
-          const data = await res.json();
-          if (data && (data.serverApiKeyActive || lokalKey)) {
-            btnStatusApi.textContent = "● ✓ API Aktif";
-            btnStatusApi.classList.remove("offline");
-            return;
+          if (res.ok) {
+            const data = await res.json();
+            serverActive = Boolean(data && (data.serverApiKeyActive || data.hasServerKey || data.serverApiKeyConfigured));
           }
         } catch (_) {}
-        if (lokalKey) {
-          btnStatusApi.textContent = "● ✓ API Lokal";
+
+        if (!btnStatusApi) return;
+
+        if (lokalKey || serverActive) {
+          btnStatusApi.textContent = serverActive && !lokalKey ? "API Server Aktif" : "API Aktif";
           btnStatusApi.classList.remove("offline");
+          btnStatusApi.classList.add("online");
+          btnStatusApi.style.setProperty("background-color", "#16a34a", "important");
+          btnStatusApi.style.setProperty("color", "#ffffff", "important");
+          btnStatusApi.style.setProperty("border-color", "#16a34a", "important");
         } else {
-          btnStatusApi.textContent = "● Atur API Key";
-          btnStatusApi.classList.add("offline");`n      btnStatusApi.classList.remove("online");`n      btnStatusApi.style.backgroundColor = "";`n      btnStatusApi.style.color = "";`n      btnStatusApi.style.borderColor = "";
+          btnStatusApi.textContent = "Atur API Key";
+          btnStatusApi.classList.remove("online");
+          btnStatusApi.classList.add("offline");
+          btnStatusApi.style.removeProperty("background-color");
+          btnStatusApi.style.removeProperty("color");
+          btnStatusApi.style.removeProperty("border-color");
         }
       }
-
       btnStatusApi?.addEventListener("click", () => bukaTab("profil"));
       document.getElementById("btnCekUlangApi")?.addEventListener("click", cekStatusApi);
 
