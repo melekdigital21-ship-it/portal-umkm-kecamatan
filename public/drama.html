@@ -704,5 +704,64 @@
 })();
 </script>
 <!-- /AUTO_BTN_STATUS_API_GREEN -->
+<!-- AUTO_DRAMA_CLICK_HANDLERS -->
+<script>
+(function () {
+  if (window.__dramaClickHandlersInstalled) return;
+  window.__dramaClickHandlersInstalled = true;
+
+  function focusTargetSection(keywords, sampleFill) {
+    const allEls = [...document.querySelectorAll("section, [id], [class]")];
+    const target = allEls.find((el) => {
+      if (el.tagName === "SCRIPT" || el.tagName === "STYLE" || el.tagName === "HTML" || el.tagName === "BODY") return false;
+      const idClass = ((el.id || "") + " " + (typeof el.className === "string" ? el.className : "")).toLowerCase();
+      return keywords.some((k) => idClass.includes(k));
+    });
+
+    if (target) {
+      target.classList.remove("hidden", "d-none", "hide");
+      if (target.style && target.style.display === "none") {
+        target.style.display = "";
+      }
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    if (sampleFill) {
+      const inputs = [...document.querySelectorAll("input[type='text'], textarea")];
+      const produkField = inputs.find((inp) => /produk|judul|topik|ide|usaha/i.test((inp.id || "") + " " + (inp.name || "") + " " + (inp.placeholder || "")));
+      if (produkField && !produkField.value.trim()) {
+        produkField.value = sampleFill.produk;
+        produkField.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+      const tokohField = inputs.find((inp) => /tokoh|karakter|pemeran|gaya/i.test((inp.id || "") + " " + (inp.name || "") + " " + (inp.placeholder || "")));
+      if (tokohField && !tokohField.value.trim()) {
+        tokohField.value = sampleFill.tokoh;
+        tokohField.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+    }
+  }
+
+  document.addEventListener("click", function (ev) {
+    const clickable = ev.target.closest("button, a, [role='button'], .card, .menu-card, .feature-card, [onclick]");
+    if (!clickable) return;
+
+    const label = (clickable.textContent || "").replace(/s+/g, " ").trim().toLowerCase();
+    if (!label) return;
+
+    if (label.includes("mulai buat iklan") || label.includes("naskah drama")) {
+      focusTargetSection(["naskah", "drama", "iklan", "form", "editor", "studio", "generator"], {
+        produk: "Sabun Cuci Piring Lerak SAPIRCling",
+        tokoh: "Maya & Adit"
+      });
+    } else if (label.includes("contoh umkm")) {
+      focusTargetSection(["contoh", "template", "rekomendasi", "umkm", "naskah", "form"], {
+        produk: "Sabun Cuci Piring Lerak SAPIRCling",
+        tokoh: "Maya & Adit"
+      });
+    }
+  });
+})();
+</script>
+<!-- /AUTO_DRAMA_CLICK_HANDLERS -->
 </body>
 </html>
