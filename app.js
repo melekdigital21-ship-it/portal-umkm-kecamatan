@@ -390,6 +390,308 @@ app.post("/api/limostore-v2/konfirmasi-reset-pin", (req, res) => {
     return res.status(500).json({ ok: false, error: err.message });
   }
 });
+const PHP_LIMOSTORE_API_URL = String(process.env.PHP_LIMOSTORE_API_URL || "").trim();
+const PHP_LIMOSTORE_BRIDGE_TOKEN = String(process.env.PHP_LIMOSTORE_BRIDGE_TOKEN || "LIMO-BRIDGE-2026").trim();
+
+async function panggilPhpLimostore(payload = null) {
+  if (!PHP_LIMOSTORE_API_URL) return null;
+  const opsi = payload
+    ? {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-Bridge-Token": PHP_LIMOSTORE_BRIDGE_TOKEN
+        },
+        body: JSON.stringify(payload)
+      }
+    : {
+        method: "GET",
+        headers: {
+          "X-Bridge-Token": PHP_LIMOSTORE_BRIDGE_TOKEN
+        }
+      };
+
+  const resp = await fetch(PHP_LIMOSTORE_API_URL, opsi);
+  const json = await resp.json().catch(() => ({}));
+  if (!resp.ok || !json.ok || !json.data) {
+    throw new Error(json.error || "Gagal sinkronisasi ke PHP/MySQL.");
+  }
+  return json.data;
+}
+
+async function muatDataLimostore() {
+  if (PHP_LIMOSTORE_API_URL) {
+    return await panggilPhpLimostore(null);
+  }
+  return bacaLimostoreV2();
+}
+app.get("/api/limostore-v2/data", async (req, res) => {
+  try {
+    const data = await muatDataLimostore();
+    return res.json({
+      ok: true,
+      produk: (data.produk || []).map(produkAmanV2),
+      pesanan: data.pesanan || []
+    });
+  } catch (err) {
+    return res.status(500).json({ ok: false, error: err.message });
+  }
+});
+
+app.post("/api/limostore-v2/produk", async (req, res) => {
+  try {
+    const {
+      nama,
+      harga,
+      stok,
+      kelurahan = "Limo",
+      kategori = "Kebutuhan Rumah Tangga",
+      penjual,
+      wa = "6281200000000",
+      foto = "",
+      deskripsi = "",
+      kunciToko = ""
+    } = req.body || {};
+
+    if (!String(nama || "").trim() || !String(penjual || "").trim()) {
+      return res.status(400).json({ ok: false, error: "Nama produk dan nama penjual wajib diisi." });
+    }
+
+    const pinBersih = String(kunciToko || "").trim();
+    const produkBaru = {
+      id: `${slugifyV2(nama)}-${Date.now().toString(36)}`,
+      nama: String(nama).trim(),
+      harga: Math.max(0, Number(harga) || 0),
+      stok: Math.max(0, Number(stok) || 0),
+      kelurahan: String(kelurahan).trim() || "Limo",
+      kategori: String(kategori).trim() || "Kebutuhan Rumah Tangga",
+      penjual: String(penjual).trim(),
+      wa: String(wa).trim() || "6281200000000",
+      foto: String(foto || "").trim(),
+      deskripsi: String(deskripsi || "").trim(),
+      kunciHash: pinBersih ? hashKunciV2(pinBersih) : ""
+    };
+
+    if (PHP_LIMOSTORE_API_URL) {
+      const dataBaru = await panggilPhpLimostore({ aksi: "tambah_produk", produk: produkBaru });
+      return res.json({
+        ok: true,
+        produk: (dataBaru.produk || []).map(produkAmanV2),
+        pesanan: dataBaru.pesanan || []
+      });
+    }
+
+    const data = bacaLimostoreV2();
+    data.produk = [produkBaru, ...(data.produk || [])];
+    simpanLimostoreV2(data);
+    return res.json({
+      ok: true,
+      produk: data.produk.map(produkAmanV2),
+      pesanan: data.pesanan || []
+    });
+  } catch (err) {
+    return res.status(500).json({ ok: false, error: err.message });
+  }
+});
+
+app.put("/api/limostore-v2/produk/:id", async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { kunciToko = "", ...patch } = req.body || {};
+    const data = await muatDataLimostore();
+    const idx = (data.produk || []).findIndex((p) => p.id === id);
+    if (idx === -1) {
+      return res.status(404).json({ ok: false, error: "Produk tidak ditemukan." });
+    }
+
+    const existing = data.produk[idx];
+    if (!cocokkanKunciV2(existing, kunciToko)) {
+      return res.status(403).json({
+        ok: false,
+        error: "PIN / Kunci Khusus Toko salah. Produk ini terkunci oleh pemilik toko."
+      });
+    }
+
+    const updated = {
+      ...existing,
+      ...(patch.nama !== undefined ? { nama: String(patch.nama).trim() } : {}),
+      ...(patch.harga !== undefined ? { harga: Math.max(0, Number(patch.harga) || 0) } : {}),
+      ...(patch.stok !== undefined ? { stok: Math.max(0, Number(patch.stok) || 0) } : {}),
+      ...(patch.kelurahan !== undefined ? { kelurahan: String(patch.kelurahan).trim() } : {}),
+      ...(patch.kategori !== undefined ? { kategori: String(patch.kategori).trim() } : {}),
+      ...(patch.penjual !== undefined ? { penjual: String(patch.penjual).trim() } : {}),
+      ...(patch.wa !== undefined ? { wa: String(patch.wa).trim() } : {}),
+      ...(patch.foto !== undefined ? { foto: String(patch.foto).trim() } : {}),
+      ...(patch.deskripsi !== undefined ? { deskripsi: String(patch.deskripsi).trim() } : {})
+    };
+
+    if (PHP_LIMOSTORE_API_URL) {
+      const dataBaru = await panggilPhpLimostore({ aksi: "update_produk", produk: updated });
+      return res.json({
+        ok: true,
+        produk: (dataBaru.produk || []).map(produkAmanV2),
+        pesanan: dataBaru.pesanan || []
+      });
+    }
+
+    data.produk[idx] = updated;
+    simpanLimostoreV2(data);
+    return res.json({
+      ok: true,
+      produk: data.produk.map(produkAmanV2),
+      pesanan: data.pesanan || []
+    });
+  } catch (err) {
+    return res.status(500).json({ ok: false, error: err.message });
+  }
+});
+
+app.delete("/api/limostore-v2/produk/:id", async (req, res) => {
+  try {
+    const { id } = req.params;
+    const kunciToko = req.body?.kunciToko ?? req.headers["x-kunci-toko"] ?? "";
+    const data = await muatDataLimostore();
+    const target = (data.produk || []).find((p) => p.id === id);
+    if (!target) {
+      return res.status(404).json({ ok: false, error: "Produk tidak ditemukan." });
+    }
+
+    if (!cocokkanKunciV2(target, kunciToko)) {
+      return res.status(403).json({
+        ok: false,
+        error: "PIN / Kunci Khusus Toko salah. Produk tidak bisa dihapus."
+      });
+    }
+
+    if (PHP_LIMOSTORE_API_URL) {
+      const dataBaru = await panggilPhpLimostore({ aksi: "hapus_produk", id });
+      return res.json({
+        ok: true,
+        produk: (dataBaru.produk || []).map(produkAmanV2),
+        pesanan: dataBaru.pesanan || []
+      });
+    }
+
+    data.produk = (data.produk || []).filter((p) => p.id !== id);
+    simpanLimostoreV2(data);
+    return res.json({
+      ok: true,
+      produk: data.produk.map(produkAmanV2),
+      pesanan: data.pesanan || []
+    });
+  } catch (err) {
+    return res.status(500).json({ ok: false, error: err.message });
+  }
+});
+
+app.post("/api/limostore-v2/pesanan", async (req, res) => {
+  try {
+    const { pembeli, alamat, catatan = "", items = [], total = 0, ringkasan = "" } = req.body || {};
+    if (!String(pembeli || "").trim() || !String(alamat || "").trim()) {
+      return res.status(400).json({ ok: false, error: "Nama pembeli dan alamat wajib diisi." });
+    }
+
+    const data = await muatDataLimostore();
+    const stokUpdate = [];
+
+    for (const item of items) {
+      const idx = (data.produk || []).findIndex((p) => p.id === item.id);
+      if (idx !== -1) {
+        const sisa = Math.max(0, (Number(data.produk[idx].stok) || 0) - (Number(item.qty) || 0));
+        data.produk[idx].stok = sisa;
+        stokUpdate.push({ id: data.produk[idx].id, stok: sisa });
+      }
+    }
+
+    const pesananBaru = {
+      id: `ORD-${Date.now().toString().slice(-6)}`,
+      tanggal: new Date().toLocaleString("id-ID", { timeZone: "Asia/Jakarta" }),
+      pembeli: String(pembeli).trim(),
+      alamat: String(alamat).trim(),
+      catatan: String(catatan || "").trim(),
+      total: Math.max(0, Number(total) || 0),
+      ringkasan: String(ringkasan || "").trim()
+    };
+
+    if (PHP_LIMOSTORE_API_URL) {
+      const dataBaru = await panggilPhpLimostore({
+        aksi: "simpan_pesanan",
+        pesanan: pesananBaru,
+        stokUpdate
+      });
+      return res.json({
+        ok: true,
+        pesananItem: pesananBaru,
+        produk: (dataBaru.produk || []).map(produkAmanV2),
+        pesanan: dataBaru.pesanan || []
+      });
+    }
+
+    data.pesanan = [pesananBaru, ...(data.pesanan || [])];
+    simpanLimostoreV2(data);
+    return res.json({
+      ok: true,
+      pesananItem: pesananBaru,
+      produk: data.produk.map(produkAmanV2),
+      pesanan: data.pesanan
+    });
+  } catch (err) {
+    return res.status(500).json({ ok: false, error: err.message });
+  }
+});
+
+app.post("/api/limostore-v2/konfirmasi-reset-pin", async (req, res) => {
+  try {
+    const { id, kodeOtp = "", kunciBaru = "" } = req.body || {};
+    const pinBaruBersih = String(kunciBaru || "").trim();
+    const kodeBersih = String(kodeOtp || "").trim();
+
+    if (pinBaruBersih.length < 4) {
+      return res.status(400).json({ ok: false, error: "PIN / Kunci baru minimal 4 karakter." });
+    }
+
+    const catatan = kodeResetPinMap.get(id);
+    if (!catatan || Date.now() > catatan.kedaluwarsa) {
+      kodeResetPinMap.delete(id);
+      return res.status(400).json({ ok: false, error: "Kode pemulihan sudah kedaluwarsa atau belum diminta." });
+    }
+
+    if (kodeBersih !== catatan.kodeOtp) {
+      return res.status(403).json({ ok: false, error: "Kode pemulihan tidak sesuai." });
+    }
+
+    const data = await muatDataLimostore();
+    const idx = (data.produk || []).findIndex((p) => p.id === id);
+    if (idx === -1) {
+      return res.status(404).json({ ok: false, error: "Produk tidak ditemukan." });
+    }
+
+    const produkDiperbarui = {
+      ...data.produk[idx],
+      kunciHash: hashKunciV2(pinBaruBersih)
+    };
+    kodeResetPinMap.delete(id);
+
+    if (PHP_LIMOSTORE_API_URL) {
+      const dataBaru = await panggilPhpLimostore({ aksi: "update_produk", produk: produkDiperbarui });
+      return res.json({
+        ok: true,
+        pesan: "PIN toko berhasil diperbarui!",
+        produk: (dataBaru.produk || []).map(produkAmanV2)
+      });
+    }
+
+    data.produk[idx] = produkDiperbarui;
+    simpanLimostoreV2(data);
+    return res.json({
+      ok: true,
+      pesan: "PIN toko berhasil diperbarui!",
+      produk: (data.produk || []).map(produkAmanV2)
+    });
+  } catch (err) {
+    return res.status(500).json({ ok: false, error: err.message });
+  }
+});
 app.listen(PORT, HOST, () => {
   console.log(`Server Portal UMKM Kecamatan Limo berjalan di http://${HOST}:${PORT}`);
 });
