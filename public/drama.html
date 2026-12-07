@@ -320,7 +320,8 @@
       color: var(--biru);
       border-top: 3px solid var(--biru);
     }
-  </style>
+  #btnStatusApi.online { background-color: #16a34a !important; color: #ffffff !important; border-color: #16a34a !important; }
+</style>
   <style>
   /* Perbaikan kontras kolom input & textarea di Studio Drama */
   input[type="text"],
@@ -528,15 +529,38 @@
       });
 
       async function cekStatusApi() {
-        const lokalKey = (localStorage.getItem(STORAGE_KEY) || "").trim();
+        const storageKeyName = (typeof STORAGE_KEY !== "undefined") ? STORAGE_KEY : "GEMINI_API_KEY";
+        const lokalKey = (localStorage.getItem(storageKeyName) || "").trim();
+        let serverActive = false;
         try {
           const res = await fetch("/api/status");
-          const data = await res.json();
-          if (data && (data.serverApiKeyActive || lokalKey)) {
-            btnStatusApi.textContent = "● ✓ API Aktif";
-            btnStatusApi.classList.remove("offline");
-            return;
+          if (res.ok) {
+            const data = await res.json();
+            serverActive = Boolean(data && (data.serverApiKeyActive || data.hasServerKey || data.serverApiKeyConfigured));
           }
+        } catch (_) {}
+
+        const btn = (typeof btnStatusApi !== "undefined" && btnStatusApi)
+          ? btnStatusApi
+          : document.getElementById("btnStatusApi");
+        if (!btn) return;
+
+        if (lokalKey || serverActive) {
+          btn.textContent = serverActive && !lokalKey ? "API Server Aktif" : "API Aktif";
+          btn.classList.remove("offline");
+          btn.classList.add("online");
+          btn.style.setProperty("background-color", "#16a34a", "important");
+          btn.style.setProperty("color", "#ffffff", "important");
+          btn.style.setProperty("border-color", "#16a34a", "important");
+        } else {
+          btn.textContent = "Atur API Key";
+          btn.classList.remove("online");
+          btn.classList.add("offline");
+          btn.style.removeProperty("background-color");
+          btn.style.removeProperty("color");
+          btn.style.removeProperty("border-color");
+        }
+      }
         } catch (_) {}
         if (lokalKey) {
           btnStatusApi.textContent = "● ✓ API Lokal";
