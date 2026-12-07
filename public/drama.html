@@ -708,57 +708,90 @@
 <!-- AUTO_DRAMA_CLICK_HANDLERS -->
 <script>
 (function () {
-  if (window.__dramaClickHandlersInstalled) return;
-  window.__dramaClickHandlersInstalled = true;
+  if (window.__dramaTileTabFixInstalled) return;
+  window.__dramaTileTabFixInstalled = true;
 
-  function revealAndFocusForm(sampleText) {
-    const inputs = [...document.querySelectorAll("input[type='text'], input:not([type]), textarea, select")];
-    const firstText = inputs.find((el) => {
-      if (!el || el.id === "inputApiKey" || el.id === "namaUsahaProfil") return false;
-      const r = el.getBoundingClientRect();
-      return r.width > 0 || r.height > 0 || el.closest("form, section, main, .card, .panel, [class*='drama'], [class*='iklan']");
-    });
-
-    if (firstText) {
-      let cur = firstText;
-      while (cur && cur !== document.body) {
-        cur.classList.remove("hidden", "d-none", "hide", "invisible");
-        if (cur.style && cur.style.display === "none") cur.style.display = "";
-        cur = cur.parentElement;
-      }
-      if (sampleText && (firstText.tagName === "TEXTAREA" || !firstText.value.trim())) {
-        firstText.value = sampleText;
-        firstText.dispatchEvent(new Event("input", { bubbles: true }));
-        firstText.dispatchEvent(new Event("change", { bubbles: true }));
-      }
-      firstText.scrollIntoView({ behavior: "smooth", block: "center" });
-      try { firstText.focus({ preventScroll: true }); } catch (_) {}
-      return;
-    }
-
-    const fallback = document.querySelector("main, form, section, .container, .hasil-box");
-    if (fallback) {
-      fallback.scrollIntoView({ behavior: "smooth", block: "start" });
+  function unhideChain(el) {
+    let cur = el;
+    while (cur && cur !== document.body && cur !== document.documentElement) {
+      cur.classList.remove("hidden", "d-none", "hide", "invisible");
+      if (cur.hasAttribute && cur.hasAttribute("hidden")) cur.removeAttribute("hidden");
+      if (cur.style && cur.style.display === "none") cur.style.display = "";
+      cur = cur.parentElement;
     }
   }
 
-  document.addEventListener("click", function (ev) {
-    const clickable = ev.target.closest("button, a, [role='button'], .card, .menu-card, .feature-card, [onclick]");
-    if (!clickable) return;
-
-    const label = (clickable.textContent || "").replace(/s+/g, " ").trim().toLowerCase();
-    if (!label) return;
-
-    if (label.includes("mulai buat iklan") || label.includes("naskah drama")) {
-      revealAndFocusForm(
-        "Naskah Drama Iklan SAPIRCling (30 Detik) - Tokoh: Maya & Adit. Hook: Piring berminyak dan tangan terasa kering. Isi: Adit membantu mencuci piring memakai sabun cuci piring ekstrak lerak dan aroma nanas yang lembut di tangan serta kesat bersih. CTA: Pakai SAPIRCling untuk dapur bersih dan tangan tetap nyaman."
-      );
-    } else if (label.includes("contoh umkm")) {
-      revealAndFocusForm(
-        "Contoh UMKM Kecamatan Limo: SAPIRCling (Sabun Cuci Piring Lerak & Aroma Nanas) | Tokoh: Maya & Adit | Pesan utama: Angkat lemak membandel dengan lembut tanpa membuat kulit tangan terasa kering."
-      );
+  function findSectionByTextOrId(phrases, ids) {
+    for (const id of ids) {
+      const byId = document.getElementById(id);
+      if (byId) return byId;
     }
-  });
+    const candidates = [...document.querySelectorAll("section, div, aside, form, article")];
+    return candidates.find((el) => {
+      if (el === document.body || el.tagName === "SCRIPT" || el.tagName === "STYLE") return false;
+      if (el.children.length > 25) return false;
+      const txt = (el.textContent || "").toLowerCase();
+      return phrases.some((ph) => txt.includes(ph));
+    }) || null;
+  }
+
+  function handleAction(mode) {
+    const sampleText =
+      mode === "contoh"
+        ? "Contoh UMKM Kecamatan Limo: SAPIRCling (Sabun Cuci Piring Lerak & Aroma Nanas) | Tokoh: Maya & Adit | Pesan utama: Angkat lemak membandel dengan lembut tanpa membuat kulit tangan terasa kering."
+        : "Naskah Drama Iklan SAPIRCling (30 Detik) - Tokoh: Maya & Adit. Hook: Piring berminyak dan tangan terasa kering. Isi: Adit membantu mencuci piring memakai sabun cuci piring ekstrak lerak dan aroma nanas yang lembut di tangan serta kesat bersih. CTA: Pakai SAPIRCling untuk dapur bersih dan tangan tetap nyaman.";
+
+    const target =
+      mode === "contoh"
+        ? findSectionByTextOrId(["contoh umkm", "tab 3"], ["hasilNaskah", "daftarScene", "infoProfil"])
+        : findSectionByTextOrId(["naskah drama", "daftar klip", "mulai buat iklan"], ["btnBuatNaskah", "daftarScene", "hasilNaskah"]);
+
+    if (target) {
+      unhideChain(target);
+      target.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    const fields = [...document.querySelectorAll("textarea, input[type='text'], input:not([type])")].filter(
+      (f) => f.id !== "inputApiKey" && f.id !== "namaUsahaProfil"
+    );
+    if (fields.length > 0) {
+      const f = fields[0];
+      unhideChain(f);
+      if (!f.value || !f.value.trim()) {
+        f.value = sampleText;
+        f.dispatchEvent(new Event("input", { bubbles: true }));
+        f.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+      if (!target) {
+        f.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      try { f.focus({ preventScroll: true }); } catch (_) {}
+    }
+  }
+
+  document.addEventListener(
+    "click",
+    function (ev) {
+      const el = ev.target.closest(
+        "button, a, [role='button'], .tile, .card, .tab-btn, [class*='tile'], [class*='tab'], [onclick]"
+      );
+      if (!el) return;
+
+      const label = (el.textContent || "").replace(/s+/g, " ").trim().toLowerCase();
+      if (!label) return;
+
+      if (label.includes("contoh umkm")) {
+        handleAction("contoh");
+      } else if (
+        label.includes("naskah drama") ||
+        label.includes("mulai buat iklan") ||
+        label.includes("buat naskah")
+      ) {
+        handleAction("drama");
+      }
+    },
+    true
+  );
 })();
 </script>
 <!-- /AUTO_DRAMA_CLICK_HANDLERS -->
