@@ -55,50 +55,7 @@ function produkAmanV2(p = {}) {
 
 function dataAwalLimostoreV2() {
   return {
-    produk: [
-      {
-        id: "sapircling-1l",
-        nama: "SAPIRCling Sabun Cuci Piring Lerak Nanas (1 Liter)",
-        harga: 20000,
-        stok: 25,
-        kelurahan: "Limo",
-        kategori: "Kebutuhan Rumah Tangga",
-        penjual: "SAPIRCling / Sahabat Pembersih Rumah Tangga",
-        wa: "6281200000000",
-        foto: "",
-        deskripsi:
-          "Sabun cuci piring ekstrak lerak alami aroma nanas, kesat dan lembut di tangan.",
-        kunciHash: ""
-      },
-      {
-        id: "limo-klin-1l",
-        nama: "Limo Klin Sabun Cuci Piring",
-        harga: 18000,
-        stok: 30,
-        kelurahan: "Limo",
-        kategori: "Kebutuhan Rumah Tangga",
-        penjual: "Grup UMKM Limo-Depok",
-        wa: "6281200000000",
-        foto: "",
-        deskripsi:
-          "Sabun cuci piring produksi lokal Grup UMKM Limo-Depok (SP-PKRT 523276P08332).",
-        kunciHash: ""
-      },
-      {
-        id: "kembang-turi-naz",
-        nama: "Galantin & Kembang Turi by Naz",
-        harga: 25000,
-        stok: 15,
-        kelurahan: "Meruyung",
-        kategori: "Kuliner & Snack",
-        penjual: "Dapur Nazla Haevina Fitri",
-        wa: "6281200000000",
-        foto: "",
-        deskripsi:
-          "Kudapan tradisional buatan rumahan warga Meruyung, Kecamatan Limo.",
-        kunciHash: ""
-      }
-    ],
+    produk: [],
     pesanan: []
   };
 }
