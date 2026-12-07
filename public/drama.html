@@ -321,6 +321,7 @@
       border-top: 3px solid var(--biru);
     }
   #btnStatusApi.online { background-color: #16a34a !important; color: #ffffff !important; border-color: #16a34a !important; }
+.api-status-online { background-color: #16a34a !important; color: #ffffff !important; border-color: #16a34a !important; }
 </style>
   <style>
   /* Perbaikan kontras kolom input & textarea di Studio Drama */
@@ -529,8 +530,8 @@
       });
 
       async function cekStatusApi() {
-        const storageKeyName = (typeof STORAGE_KEY !== "undefined") ? STORAGE_KEY : "GEMINI_API_KEY";
-        const lokalKey = (localStorage.getItem(storageKeyName) || "").trim();
+        const storageName = (typeof STORAGE_KEY !== "undefined") ? STORAGE_KEY : "GEMINI_API_KEY";
+        const lokalKey = (localStorage.getItem(storageName) || "").trim();
         let serverActive = false;
         try {
           const res = await fetch("/api/status");
@@ -538,6 +539,31 @@
             const data = await res.json();
             serverActive = Boolean(data && (data.serverApiKeyActive || data.hasServerKey || data.serverApiKeyConfigured));
           }
+        } catch (_) {}
+
+        const btn =
+          (typeof btnStatusApi !== "undefined" && btnStatusApi) ||
+          document.getElementById("btnStatusApi") ||
+          [...document.querySelectorAll("button, a")].find((el) => /apis*key|ceks*api|statuss*api/i.test(el.textContent || ""));
+
+        if (!btn) return;
+
+        if (lokalKey || serverActive) {
+          btn.textContent = serverActive && !lokalKey ? "API Server Aktif" : "API Aktif";
+          btn.classList.remove("offline");
+          btn.classList.add("online", "api-status-online");
+          btn.style.setProperty("background-color", "#16a34a", "important");
+          btn.style.setProperty("color", "#ffffff", "important");
+          btn.style.setProperty("border-color", "#16a34a", "important");
+        } else {
+          btn.textContent = "Atur API Key";
+          btn.classList.remove("online", "api-status-online");
+          btn.classList.add("offline");
+          btn.style.removeProperty("background-color");
+          btn.style.removeProperty("color");
+          btn.style.removeProperty("border-color");
+        }
+      }
         } catch (_) {}
 
         const btn = (typeof btnStatusApi !== "undefined" && btnStatusApi)
@@ -644,5 +670,55 @@
       cekStatusApi();
     })();
   </script>
+<!-- AUTO_BTN_STATUS_API_GREEN -->
+<script>
+(function () {
+  const storageKeyName = (typeof STORAGE_KEY !== "undefined") ? STORAGE_KEY : "GEMINI_API_KEY";
+  async function sinkronTombolApiDrama() {
+    const btn = document.getElementById("btnStatusApi");
+    if (!btn) return;
+
+    const lokalKey = (localStorage.getItem(storageKeyName) || "").trim();
+    let serverActive = false;
+
+    try {
+      const res = await fetch("/api/status", { cache: "no-store" });
+      if (res.ok) {
+        const data = await res.json();
+        serverActive = Boolean(
+          data && (data.serverApiKeyActive || data.hasServerKey || data.serverApiKeyConfigured)
+        );
+      }
+    } catch (_) {}
+
+    if (lokalKey || serverActive) {
+      btn.textContent = serverActive && !lokalKey ? "API Server Aktif" : "API Aktif";
+      btn.classList.remove("offline");
+      btn.classList.add("online");
+      btn.style.setProperty("background-color", "#16a34a", "important");
+      btn.style.setProperty("color", "#ffffff", "important");
+      btn.style.setProperty("border-color", "#16a34a", "important");
+    } else {
+      btn.textContent = "Atur API Key";
+      btn.classList.remove("online");
+      btn.classList.add("offline");
+      btn.style.removeProperty("background-color");
+      btn.style.removeProperty("color");
+      btn.style.removeProperty("border-color");
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => {
+      sinkronTombolApiDrama();
+      setTimeout(sinkronTombolApiDrama, 250);
+    });
+  } else {
+    sinkronTombolApiDrama();
+    setTimeout(sinkronTombolApiDrama, 250);
+  }
+})();
+</script>
+<!-- /AUTO_BTN_STATUS_API_GREEN -->
 </body>
 </html>
