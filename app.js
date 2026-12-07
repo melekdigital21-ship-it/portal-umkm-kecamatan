@@ -454,6 +454,18 @@ app.get("/api/status", (req, res) => {
 });
 app.post("/api/generate", async (req, res) => {
   try {
+
+      const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+      const isTemporaryDemandError = (e) => {
+        const msg = String((e && e.message) || e || "").toLowerCase();
+        return msg.includes("high demand") || msg.includes("503") || msg.includes("429") || msg.includes("unavailable") || msg.includes("overloaded");
+      };
+
+        const maxRetries = 3;
+        const retryDelays = [700, 1500, 2500];
+        let attempt = 0;
+        while (true) {
+          try {
     const apiKey = (
       process.env.GEMINI_API_KEY ||
       req.body?.apiKey ||
@@ -503,7 +515,18 @@ app.post("/api/generate", async (req, res) => {
       result: hasilTeks,
       output: hasilTeks,
     });
-  } catch (err) {
+  
+            break;
+          } catch (retryErr) {
+            if (attempt < maxRetries && isTemporaryDemandError(retryErr)) {
+              await sleep(retryDelays[attempt] || 1500);
+              attempt += 1;
+              continue;
+            }
+            throw retryErr;
+          }
+        }
+      } catch (err) {
     return res.status(500).json({
       ok: false,
       error: err.message || "Terjadi kesalahan pada server.",
