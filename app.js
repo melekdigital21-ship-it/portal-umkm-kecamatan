@@ -125,8 +125,6 @@ async function muatDataLimostore() {
   return bacaLimostoreV2();
 }
 
-const kodeResetPinMap = new Map();
-
 function normalisasiWaReset(nomor = "") {
   let bersih = String(nomor || "").replace(/[^0-9]/g, "");
   if (bersih.startsWith("0")) bersih = "62" + bersih.slice(1);
@@ -388,72 +386,15 @@ app.post("/api/limostore-v2/pesanan", async (req, res) => {
   }
 });
 
-app.post("/api/limostore-v2/minta-kode-reset", async (req, res) => {
-  try {
-    const { id, waKonfirmasi = "" } = req.body || {};
-    const data = await muatDataLimostore();
-    const produk = (data.produk || []).find((p) => p.id === id);
-
-    if (!produk) {
-      return res.status(404).json({ ok: false, error: "Produk tidak ditemukan." });
-    }
-
-    const waTerdaftar = normalisasiWaReset(produk.wa);
-    const waInput = normalisasiWaReset(waKonfirmasi);
-
-    if (waInput && waTerdaftar && waInput !== waTerdaftar) {
-      return res.status(403).json({
-        ok: false,
-        error:
-          "Nomor WA tidak cocok dengan nomor WA penjual yang terdaftar pada produk ini."
-      });
-    }
-
-    const kodeOtp = String(Math.floor(100000 + Math.random() * 900000));
-    const kedaluwarsa = Date.now() + 10 * 60 * 1000;
-    kodeResetPinMap.set(id, { kodeOtp, kedaluwarsa });
-
-    const teksWa = encodeURIComponent(
-      `Halo ${produk.penjual || "Penjual LimoStore"}, permintaan reset PIN toko untuk produk "${produk.nama}" (ID: ${produk.id}).\nKode Pemulihan PIN Anda: *${kodeOtp}* (berlaku 10 menit).`
-    );
-    const linkWa = `https://wa.me/${waTerdaftar || "6281200000000"}?text=${teksWa}`;
-
-    return res.json({
-      ok: true,
-      pesan: "Kode pemulihan siap dikirim ke WA penjual terdaftar.",
-      linkWa,
-      kodeOtp
-    });
-  } catch (err) {
-    return res.status(500).json({ ok: false, error: err.message });
-  }
-});
-
 app.post("/api/limostore-v2/konfirmasi-reset-pin", async (req, res) => {
   try {
-    const { id, kodeOtp = "", kunciBaru = "" } = req.body || {};
+    const { id, waKonfirmasi = "", kunciBaru = "" } = req.body || {};
     const pinBaruBersih = String(kunciBaru || "").trim();
-    const kodeBersih = String(kodeOtp || "").trim();
 
     if (pinBaruBersih.length < 4) {
       return res
         .status(400)
         .json({ ok: false, error: "PIN / Kunci baru minimal 4 karakter." });
-    }
-
-    const catatan = kodeResetPinMap.get(id);
-    if (!catatan || Date.now() > catatan.kedaluwarsa) {
-      kodeResetPinMap.delete(id);
-      return res.status(400).json({
-        ok: false,
-        error: "Kode pemulihan sudah kedaluwarsa atau belum diminta."
-      });
-    }
-
-    if (kodeBersih !== catatan.kodeOtp) {
-      return res
-        .status(403)
-        .json({ ok: false, error: "Kode pemulihan tidak sesuai." });
     }
 
     const data = await muatDataLimostore();
@@ -462,11 +403,21 @@ app.post("/api/limostore-v2/konfirmasi-reset-pin", async (req, res) => {
       return res.status(404).json({ ok: false, error: "Produk tidak ditemukan." });
     }
 
+    const produkLama = data.produk[idx];
+    const waTerdaftar = normalisasiWaReset(produkLama.wa);
+    const waInput = normalisasiWaReset(waKonfirmasi);
+
+    if (waTerdaftar && waInput !== waTerdaftar) {
+      return res.status(403).json({
+        ok: false,
+        error: "Nomor WA tidak cocok dengan nomor WA penjual terdaftar."
+      });
+    }
+
     const produkDiperbarui = {
-      ...data.produk[idx],
+      ...produkLama,
       kunciHash: hashKunciV2(pinBaruBersih)
     };
-    kodeResetPinMap.delete(id);
 
     if (PHP_LIMOSTORE_API_URL) {
       const dataBaru = await panggilPhpLimostore({
