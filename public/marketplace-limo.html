@@ -421,7 +421,7 @@
           <input id="catatanPembeli" type="text" placeholder="Contoh: Kirim pagi hari" />
         </div>
         <div class="actions" style="margin-top:12px;">
-          <button type="button" class="btn btn-outline" style="background:var(--accent);color:#fff;border-color:var(--accent);" onclick="checkoutPesanan()">Buat Pesanan &amp; Catat</button>
+          <button type="button" class="btn btn-outline" style="background:var(--accent);color:#fff;border-color:var(--accent);" onclick="checkoutPesanan()">Buat Pesanan &amp; Kirim WA</button>
         </div>
       </div>
 
@@ -492,6 +492,44 @@
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
+    }
+
+    function normalisasiNomorWa(nomor = "") {
+      let bersih = String(nomor || "").replace(/[^0-9]/g, "");
+      if (!bersih) return "6281200000000";
+      if (bersih.startsWith("0")) bersih = "62" + bersih.slice(1);
+      return bersih;
+    }
+
+    function buatLinkWaPesanan(items = [], dataPesanan = {}) {
+      const itemPertama = items[0];
+      const produkTerkait = (stateData.produk || []).find((p) => p.id === itemPertama?.id);
+      const nomorTujuan = normalisasiNomorWa(produkTerkait?.wa || "6281200000000");
+
+      const daftarItem = items
+        .map(
+          (i, idx) =>
+            `${idx + 1}. ${i.nama} (${i.qty}x) = ${rupiah(Number(i.harga || 0) * Number(i.qty || 0))}`
+        )
+        .join("\n");
+
+      const isiPesan = [
+        `Halo *${produkTerkait?.penjual || "Penjual LimoStore"}*, saya ingin memesan dari *LimoStore UMKM Kecamatan Limo*:`,
+        "",
+        `ID Pesanan: *${dataPesanan.id || "-"}*`,
+        `Nama Pembeli: ${dataPesanan.pembeli || "-"}`,
+        `Alamat: ${dataPesanan.alamat || "-"}`,
+        dataPesanan.catatan ? `Catatan: ${dataPesanan.catatan}` : "",
+        "",
+        "Rincian Pesanan:",
+        daftarItem,
+        "",
+        `Total Pembayaran: *${rupiah(dataPesanan.total || 0)}*`
+      ]
+        .filter(Boolean)
+        .join("\n");
+
+      return `https://wa.me/${nomorTujuan}?text=${encodeURIComponent(isiPesan)}`;
     }
 
     function ambilKunciIngatan() {
@@ -1012,8 +1050,9 @@
         return;
       }
 
-      const total = keranjang.reduce((acc, item) => acc + item.harga * item.qty, 0);
-      const ringkasan = keranjang.map((i) => `${i.nama} (${i.qty}x)`).join(", ");
+      const itemsDiproses = [...keranjang];
+      const total = itemsDiproses.reduce((acc, item) => acc + item.harga * item.qty, 0);
+      const ringkasan = itemsDiproses.map((i) => `${i.nama} (${i.qty}x)`).join(", ");
 
       try {
         const res = await fetch("/api/limostore-v2/pesanan", {
@@ -1023,7 +1062,7 @@
             pembeli,
             alamat,
             catatan,
-            items: keranjang,
+            items: itemsDiproses,
             total,
             ringkasan
           })
@@ -1042,7 +1081,19 @@
         renderKatalog();
         renderKelola();
         renderPesanan();
-        alert("Pesanan berhasil dicatat dan stok diperbarui!");
+
+        const linkWa = buatLinkWaPesanan(itemsDiproses, {
+          id: json.pesananItem?.id || "",
+          pembeli,
+          alamat,
+          catatan,
+          total
+        });
+
+        const bukaWa = window.open(linkWa, "_blank", "noopener");
+        if (!bukaWa) {
+          window.location.href = linkWa;
+        }
       } catch (err) {
         alert("Gagal memproses pesanan: " + err.message);
       }
