@@ -486,25 +486,55 @@ app.post("/api/generate", async (req, res) => {
       "Buatkan ide lirik dan konsep musik singkat untuk UMKM lokal.";
 
     const modelName = req.body?.model || "gemini-3.5-flash-lite";
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const MODEL_FALLBACK_LIST = [
+          "gemini-3.5-flash-lite",
+          "gemini-2.5-flash-lite",
+          "gemini-3-flash-preview",
+          "gemini-2.5-flash"
+        ];
+        const aktifKey = (typeof apiKey !== "undefined" && apiKey) ? apiKey : (process.env.GEMINI_API_KEY || "");
+        const sleepModel = (ms) => new Promise((r) => setTimeout(r, ms));
+        let data = null;
+        let lastModelErr = null;
 
-    const apiRes = await fetch(endpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: promptText }] }],
-      }),
-    });
+        for (let mIdx = 0; mIdx < MODEL_FALLBACK_LIST.length; mIdx++) {
+          const modelName = MODEL_FALLBACK_LIST[mIdx];
+          const targetUrl = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(modelName) + ":generateContent?key=" + encodeURIComponent(aktifKey);
+          let callOk = false;
 
-    const data = await apiRes.json();
-    if (!apiRes.ok) {
-      return res.status(apiRes.status).json({
-        ok: false,
-        error: data?.error?.message || "Gagal memanggil Gemini API.",
-      });
-    }
+          for (let attempt = 0; attempt < 2; attempt++) {
+            const resp = await fetch(targetUrl, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                contents: [{ parts: [{ text: promptText }] }]
+              })
+            });
 
-    const hasilTeks =
+            const bodyJson = await resp.json().catch(() => ({}));
+            if (resp.ok) {
+              data = bodyJson;
+              callOk = true;
+              break;
+            }
+
+            const errMsg = String((bodyJson && bodyJson.error && bodyJson.error.message) || ("HTTP " + resp.status));
+            lastModelErr = new Error(errMsg);
+            const isOverload = /high demand|503|429|unavailable|overloaded/i.test(errMsg) || resp.status === 503 || resp.status === 429;
+            if (isOverload && attempt === 0) {
+              await sleepModel(600);
+              continue;
+            }
+            break;
+          }
+
+          if (callOk) break;
+        }
+
+        if (!data) {
+          throw (lastModelErr || new Error("Semua model Gemini sedang mengalami lonjakan permintaan."));
+        }
+        const hasilTeks =
       data?.candidates?.[0]?.content?.parts
         ?.map((p) => p.text || "")
         .join("") || "";
