@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
@@ -305,12 +305,7 @@
     <h1 class="brand-title">LimoStore — UMKM Kecamatan Limo</h1>
     <p class="brand-sub">Limo • Meruyung • Grogol • Krukut | Belanja &amp; Kelola Toko Lokal</p>
     <input
-      id="cariInput"
-      class="search-input"
-      type="search"
-      placeholder="Cari sabun lerak, kuliner, kerudung, kopi..."
-      oninput="renderKatalog()"
-    />
+      id="cariInput" name="search_limo_nocache" autocomplete="new-password" readonly onfocus="this.removeAttribute('readonly')" class="search-input" placeholder="Cari sabun lerak, kuliner, kerudung, kopi..." oninput="renderKatalog()">
   </header>
 
   <main class="container">
@@ -1074,6 +1069,7 @@
         .join("");
     }
 
+    setTimeout(() => { const c = document.getElementById('cariInput'); if (c) c.value = ''; }, 150);
     muatUlangData();
   </script>
 </body>
