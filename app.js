@@ -442,7 +442,16 @@ app.post("/api/limostore-v2/konfirmasi-reset-pin", async (req, res) => {
     return res.status(500).json({ ok: false, error: err.message });
   }
 });
-
+app.get("/api/status", (req, res) => {
+  const hasServerKey = Boolean(
+    process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY.trim()
+  );
+  res.json({
+    ok: true,
+    hasServerKey,
+    serverApiKeyConfigured: hasServerKey,
+  });
+});
 app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "marketplace-limo.html"));
 });
