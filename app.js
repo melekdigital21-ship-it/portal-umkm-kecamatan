@@ -452,6 +452,64 @@ app.get("/api/status", (req, res) => {
     serverApiKeyConfigured: hasServerKey,
   });
 });
+app.post("/api/generate", async (req, res) => {
+  try {
+    const apiKey = (
+      process.env.GEMINI_API_KEY ||
+      req.body?.apiKey ||
+      ""
+    ).trim();
+
+    if (!apiKey) {
+      return res.status(400).json({
+        ok: false,
+        error: "GEMINI_API_KEY belum dikonfigurasi di server.",
+      });
+    }
+
+    const promptText =
+      req.body?.prompt ||
+      req.body?.teks ||
+      req.body?.pesan ||
+      "Buatkan ide lirik dan konsep musik singkat untuk UMKM lokal.";
+
+    const modelName = req.body?.model || "gemini-2.5-flash";
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+    const apiRes = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: promptText }] }],
+      }),
+    });
+
+    const data = await apiRes.json();
+    if (!apiRes.ok) {
+      return res.status(apiRes.status).json({
+        ok: false,
+        error: data?.error?.message || "Gagal memanggil Gemini API.",
+      });
+    }
+
+    const hasilTeks =
+      data?.candidates?.[0]?.content?.parts
+        ?.map((p) => p.text || "")
+        .join("") || "";
+
+    return res.json({
+      ok: true,
+      text: hasilTeks,
+      result: hasilTeks,
+      output: hasilTeks,
+    });
+  } catch (err) {
+    return res.status(500).json({
+      ok: false,
+      error: err.message || "Terjadi kesalahan pada server.",
+    });
+  }
+});
 app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "marketplace-limo.html"));
 });
