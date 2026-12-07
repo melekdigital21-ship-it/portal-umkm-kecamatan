@@ -473,7 +473,7 @@ app.post("/api/generate", async (req, res) => {
       req.body?.pesan ||
       "Buatkan ide lirik dan konsep musik singkat untuk UMKM lokal.";
 
-    const modelName = req.body?.model || "gemini-2.5-flash";
+    const modelName = req.body?.model || "gemini-3.5-flash-lite";
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
     const apiRes = await fetch(endpoint, {
