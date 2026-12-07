@@ -76,7 +76,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
@@ -195,6 +195,11 @@
       cursor: pointer;
     }
 
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
     .btn-primary {
       background: var(--accent);
       color: #fff;
@@ -311,7 +316,7 @@
   <main class="container">
     <div class="status-bar">
       <span id="statusTeks">Memuat etalase UMKM Kecamatan Limo...</span>
-      <button type="button" class="btn btn-outline" onclick="muatUlangData()">Muat Ulang</button>
+      <button type="button" id="btnMuatUlang" class="btn btn-outline" onclick="muatUlangData()">Muat Ulang</button>
     </div>
 
     <!-- TAB 1: ETALASE -->
@@ -425,6 +430,43 @@
     </section>
   </main>
 
+  <!-- MODAL RESET PIN DI DALAM HALAMAN -->
+  <div id="modalResetPin" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px;">
+    <div style="background:#fff;border:1px solid var(--border);border-radius:14px;max-width:420px;width:100%;padding:16px;">
+      <h3 id="judulModalReset" style="margin:0 0 8px;font-size:1.05rem;color:var(--accent-dark);">Reset PIN Toko</h3>
+      <p id="subModalReset" style="margin:0 0 12px;font-size:0.85rem;color:var(--muted);"></p>
+      <input type="hidden" id="resetProdukId" />
+
+      <div id="langkah1Reset">
+        <label for="resetWaInput">Nomor WA Penjual Terdaftar</label>
+        <input id="resetWaInput" type="text" placeholder="62812..." />
+        <div class="actions" style="margin-top:12px;">
+          <button type="button" class="btn btn-outline" style="background:var(--accent);color:#fff;border-color:var(--accent);" onclick="prosesMintaKodeReset()">Kirim &amp; Dapatkan Kode</button>
+          <button type="button" class="btn btn-outline" onclick="tutupModalReset()">Batal</button>
+        </div>
+      </div>
+
+      <div id="langkah2Reset" class="hidden">
+        <div id="infoKodeReset" style="background:var(--soft-yellow);border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:0.85rem;margin-bottom:10px;"></div>
+        <div style="margin-bottom:10px;">
+          <a id="linkKirimWaReset" href="#" target="_blank" rel="noopener" class="btn btn-outline" style="display:inline-block;text-decoration:none;">Kirim Kode ke WhatsApp (Opsional)</a>
+        </div>
+        <div style="margin-bottom:10px;">
+          <label for="resetKodeInput">Kode Pemulihan (6 Digit)</label>
+          <input id="resetKodeInput" type="text" maxlength="6" placeholder="Masukkan 6 digit kode" />
+        </div>
+        <div>
+          <label for="resetPinBaruInput">PIN Baru (Minimal 4 Karakter)</label>
+          <input id="resetPinBaruInput" type="password" placeholder="Masukkan PIN baru" />
+        </div>
+        <div class="actions" style="margin-top:12px;">
+          <button type="button" class="btn btn-outline" style="background:var(--accent);color:#fff;border-color:var(--accent);" onclick="prosesSimpanPinBaru()">Simpan PIN Baru</button>
+          <button type="button" class="btn btn-outline" onclick="tutupModalReset()">Batal</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <nav class="bottom-nav">
     <button type="button" id="nav-etalase" class="nav-btn active" onclick="pindahTab('etalase')">Etalase</button>
     <button type="button" id="nav-kelola" class="nav-btn" onclick="pindahTab('kelola')">Kelola Toko</button>
@@ -438,6 +480,7 @@
     let stateData = { produk: [], pesanan: [] };
     let keranjang = [];
     let kelurahanAktif = "Semua";
+    let sedangMemuat = false;
 
     function rupiah(angka = 0) {
       return "Rp" + Number(angka || 0).toLocaleString("id-ID");
@@ -484,19 +527,36 @@
       return bersih;
     }
 
+    function renderSemuaTampilan() {
+      renderKatalog();
+      renderKelola();
+      renderPesanan();
+      renderKeranjang();
+    }
+
     async function muatUlangData() {
+      if (sedangMemuat) return;
+      sedangMemuat = true;
+
       const statusEl = document.getElementById("statusTeks");
+      const btnEl = document.getElementById("btnMuatUlang");
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.textContent = "Memuat...";
+      }
+      statusEl.textContent = "Menyinkronkan data terbaru dari LimoStore...";
+
       try {
-        const res = await fetch("/api/limostore-v2/data", { cache: "no-store" });
+        const res = await fetch(`/api/limostore-v2/data?_=${Date.now()}`, {
+          cache: "no-store"
+        });
         const json = await res.json();
         if (res.ok && json.ok) {
           stateData.produk = json.produk || [];
           stateData.pesanan = json.pesanan || [];
           localStorage.setItem(STORAGE_KEY, JSON.stringify(stateData));
           statusEl.textContent = `Terhubung ke Etalase UMKM Kecamatan Limo (${stateData.produk.length} produk aktif)`;
-          renderKatalog();
-          renderKelola();
-          renderPesanan();
+          renderSemuaTampilan();
           return;
         }
         throw new Error(json.error || "Gagal memuat data");
@@ -506,9 +566,13 @@
           stateData = JSON.parse(cache);
         }
         statusEl.textContent = `Mode cadangan lokal (${err.message})`;
-        renderKatalog();
-        renderKelola();
-        renderPesanan();
+        renderSemuaTampilan();
+      } finally {
+        sedangMemuat = false;
+        if (btnEl) {
+          btnEl.disabled = false;
+          btnEl.textContent = "Muat Ulang";
+        }
       }
     }
 
@@ -520,6 +584,10 @@
       if (namaTab === "keranjang") {
         renderKeranjang();
         renderPesanan();
+      } else if (namaTab === "kelola") {
+        renderKelola();
+      } else {
+        renderKatalog();
       }
     }
 
@@ -628,7 +696,6 @@
       reader.onload = () => {
         const img = new Image();
         img.onload = () => {
-          // Kanvas persegi 1:1 dengan padding putih agar gambar utuh tidak terpotong
           const ukuran = 600;
           const canvas = document.createElement("canvas");
           canvas.width = ukuran;
@@ -805,21 +872,35 @@
       }
     }
 
-    async function lupaPinToko(idProduk) {
+    function tutupModalReset() {
+      document.getElementById("modalResetPin").classList.add("hidden");
+    }
+
+    function lupaPinToko(idProduk) {
       const p = (stateData.produk || []).find((item) => item.id === idProduk);
       if (!p) return;
 
-      const waKonfirmasi = prompt(
-        `Pulihkan PIN untuk "${p.nama}" (${p.penjual}).\nKetik ulang nomor WA penjual terdaftar (contoh: 62812...):`,
-        p.wa || ""
-      );
-      if (waKonfirmasi === null) return;
+      document.getElementById("resetProdukId").value = p.id;
+      document.getElementById("judulModalReset").textContent = `Reset PIN: ${p.nama}`;
+      document.getElementById("subModalReset").textContent = `Penjual: ${p.penjual}`;
+      document.getElementById("resetWaInput").value = p.wa || "";
+      document.getElementById("resetKodeInput").value = "";
+      document.getElementById("resetPinBaruInput").value = "";
+
+      document.getElementById("langkah1Reset").classList.remove("hidden");
+      document.getElementById("langkah2Reset").classList.add("hidden");
+      document.getElementById("modalResetPin").classList.remove("hidden");
+    }
+
+    async function prosesMintaKodeReset() {
+      const idProduk = document.getElementById("resetProdukId").value;
+      const waKonfirmasi = document.getElementById("resetWaInput").value.trim();
 
       try {
         const resMinta = await fetch("/api/limostore-v2/minta-kode-reset", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ id: idProduk, waKonfirmasi: waKonfirmasi.trim() })
+          body: JSON.stringify({ id: idProduk, waKonfirmasi })
         });
         const dataMinta = await resMinta.json().catch(() => ({}));
         if (!resMinta.ok || !dataMinta.ok) {
@@ -827,26 +908,34 @@
           return;
         }
 
+        document.getElementById("infoKodeReset").innerHTML =
+          `Kode Pemulihan Aktif: <strong>${escapeHtml(dataMinta.kodeOtp)}</strong> (berlaku 10 menit)`;
+        document.getElementById("resetKodeInput").value = dataMinta.kodeOtp || "";
+        const linkEl = document.getElementById("linkKirimWaReset");
         if (dataMinta.linkWa) {
-          window.open(dataMinta.linkWa, "_blank", "noopener");
+          linkEl.href = dataMinta.linkWa;
+          linkEl.classList.remove("hidden");
+        } else {
+          linkEl.classList.add("hidden");
         }
 
-        const kodeInput = prompt(
-          `Kode pemulihan telah disiapkan (Kode: ${dataMinta.kodeOtp}).\nMasukkan kode 6 digit tersebut:`
-        );
-        if (kodeInput === null) return;
+        document.getElementById("langkah1Reset").classList.add("hidden");
+        document.getElementById("langkah2Reset").classList.remove("hidden");
+      } catch (err) {
+        alert("Gagal meminta kode: " + err.message);
+      }
+    }
 
-        const pinBaru = prompt("Masukkan PIN / Kunci Khusus Toko yang baru (minimal 4 karakter):");
-        if (pinBaru === null) return;
+    async function prosesSimpanPinBaru() {
+      const idProduk = document.getElementById("resetProdukId").value;
+      const kodeOtp = document.getElementById("resetKodeInput").value.trim();
+      const kunciBaru = document.getElementById("resetPinBaruInput").value.trim();
 
+      try {
         const resKonfirm = await fetch("/api/limostore-v2/konfirmasi-reset-pin", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            id: idProduk,
-            kodeOtp: kodeInput.trim(),
-            kunciBaru: pinBaru.trim()
-          })
+          body: JSON.stringify({ id: idProduk, kodeOtp, kunciBaru })
         });
         const dataKonfirm = await resKonfirm.json().catch(() => ({}));
         if (!resKonfirm.ok || !dataKonfirm.ok) {
@@ -854,14 +943,15 @@
           return;
         }
 
-        simpanKunciIngatan(idProduk, pinBaru.trim());
+        simpanKunciIngatan(idProduk, kunciBaru);
         stateData.produk = dataKonfirm.produk || stateData.produk;
         localStorage.setItem(STORAGE_KEY, JSON.stringify(stateData));
+        tutupModalReset();
         renderKatalog();
         renderKelola();
-        alert("PIN toko berhasil direset! Silakan gunakan PIN baru Anda.");
+        alert("PIN toko berhasil diperbarui!");
       } catch (err) {
-        alert("Terjadi kesalahan saat mereset PIN: " + err.message);
+        alert("Gagal menyimpan PIN baru: " + err.message);
       }
     }
 
