@@ -711,34 +711,34 @@
   if (window.__dramaClickHandlersInstalled) return;
   window.__dramaClickHandlersInstalled = true;
 
-  function focusTargetSection(keywords, sampleFill) {
-    const allEls = [...document.querySelectorAll("section, [id], [class]")];
-    const target = allEls.find((el) => {
-      if (el.tagName === "SCRIPT" || el.tagName === "STYLE" || el.tagName === "HTML" || el.tagName === "BODY") return false;
-      const idClass = ((el.id || "") + " " + (typeof el.className === "string" ? el.className : "")).toLowerCase();
-      return keywords.some((k) => idClass.includes(k));
+  function revealAndFocusForm(sampleText) {
+    const inputs = [...document.querySelectorAll("input[type='text'], input:not([type]), textarea, select")];
+    const firstText = inputs.find((el) => {
+      if (!el || el.id === "inputApiKey" || el.id === "namaUsahaProfil") return false;
+      const r = el.getBoundingClientRect();
+      return r.width > 0 || r.height > 0 || el.closest("form, section, main, .card, .panel, [class*='drama'], [class*='iklan']");
     });
 
-    if (target) {
-      target.classList.remove("hidden", "d-none", "hide");
-      if (target.style && target.style.display === "none") {
-        target.style.display = "";
+    if (firstText) {
+      let cur = firstText;
+      while (cur && cur !== document.body) {
+        cur.classList.remove("hidden", "d-none", "hide", "invisible");
+        if (cur.style && cur.style.display === "none") cur.style.display = "";
+        cur = cur.parentElement;
       }
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (sampleText && (firstText.tagName === "TEXTAREA" || !firstText.value.trim())) {
+        firstText.value = sampleText;
+        firstText.dispatchEvent(new Event("input", { bubbles: true }));
+        firstText.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+      firstText.scrollIntoView({ behavior: "smooth", block: "center" });
+      try { firstText.focus({ preventScroll: true }); } catch (_) {}
+      return;
     }
 
-    if (sampleFill) {
-      const inputs = [...document.querySelectorAll("input[type='text'], textarea")];
-      const produkField = inputs.find((inp) => /produk|judul|topik|ide|usaha/i.test((inp.id || "") + " " + (inp.name || "") + " " + (inp.placeholder || "")));
-      if (produkField && !produkField.value.trim()) {
-        produkField.value = sampleFill.produk;
-        produkField.dispatchEvent(new Event("input", { bubbles: true }));
-      }
-      const tokohField = inputs.find((inp) => /tokoh|karakter|pemeran|gaya/i.test((inp.id || "") + " " + (inp.name || "") + " " + (inp.placeholder || "")));
-      if (tokohField && !tokohField.value.trim()) {
-        tokohField.value = sampleFill.tokoh;
-        tokohField.dispatchEvent(new Event("input", { bubbles: true }));
-      }
+    const fallback = document.querySelector("main, form, section, .container, .hasil-box");
+    if (fallback) {
+      fallback.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   }
 
@@ -750,15 +750,13 @@
     if (!label) return;
 
     if (label.includes("mulai buat iklan") || label.includes("naskah drama")) {
-      focusTargetSection(["naskah", "drama", "iklan", "form", "editor", "studio", "generator"], {
-        produk: "Sabun Cuci Piring Lerak SAPIRCling",
-        tokoh: "Maya & Adit"
-      });
+      revealAndFocusForm(
+        "Naskah Drama Iklan SAPIRCling (30 Detik) - Tokoh: Maya & Adit. Hook: Piring berminyak dan tangan terasa kering. Isi: Adit membantu mencuci piring memakai sabun cuci piring ekstrak lerak dan aroma nanas yang lembut di tangan serta kesat bersih. CTA: Pakai SAPIRCling untuk dapur bersih dan tangan tetap nyaman."
+      );
     } else if (label.includes("contoh umkm")) {
-      focusTargetSection(["contoh", "template", "rekomendasi", "umkm", "naskah", "form"], {
-        produk: "Sabun Cuci Piring Lerak SAPIRCling",
-        tokoh: "Maya & Adit"
-      });
+      revealAndFocusForm(
+        "Contoh UMKM Kecamatan Limo: SAPIRCling (Sabun Cuci Piring Lerak & Aroma Nanas) | Tokoh: Maya & Adit | Pesan utama: Angkat lemak membandel dengan lembut tanpa membuat kulit tangan terasa kering."
+      );
     }
   });
 })();
