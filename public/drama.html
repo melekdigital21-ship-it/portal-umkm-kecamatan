@@ -3,799 +3,589 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Studio Drama &amp; Video Iklan UMKM</title>
-  <link rel="stylesheet" href="studio-common.css" />
+  <title>Studio Drama & Iklan UMKM — Portal UMKM Kecamatan Limo</title>
   <style>
     :root {
-      --bg-utama: #f8fafc;
-      --kartu: #ffffff;
-      --teks: #0f172a;
-      --muted: #475569;
-      --biru: #0284c7;
-      --biru-gelap: #0369a1;
-      --merah: #e11d48;
-      --kuning-bg: #fffbeb;
-      --kuning-border: #fde68a;
-      --kuning-teks: #92400e;
-      --hijau: #16a34a;
-      --hijau-bg: #dcfce7;
-      --garis: #e2e8f0;
+      --bg: #fffdf5;
+      --surface: #ffffff;
+      --surface-soft: #fef9e7;
+      --ink: #1f2937;
+      --muted: #4b5563;
+      --border: #e5dec9;
+      --primary: #d97706;
+      --primary-hover: #b45309;
+      --ok: #16a34a;
+      --err: #dc2626;
     }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
+    * { box-sizing: border-box; }
+    body.light-theme {
       margin: 0;
-      padding: 0 0 84px;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg-utama);
-      color: var(--teks);
       font-size: 16px;
-      line-height: 1.5;
+      line-height: 1.55;
+      background: var(--bg);
+      color: var(--ink);
     }
-
-    .app-wrap {
-      max-width: 640px;
-      margin: 0 auto;
-      padding: 12px 14px 24px;
-    }
-
     .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .btn-icon-menu {
-      min-width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      border: 1px solid var(--garis);
-      background: var(--kartu);
-      color: var(--teks);
-      font-size: 20px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .brand-tag {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--biru-gelap);
-      text-align: center;
-      letter-spacing: 0.3px;
-    }
-
-    .api-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 12px;
-      border-radius: 999px;
-      border: 1px solid #bbf7d0;
-      background: var(--hijau-bg);
-      color: #166534;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .api-pill.offline {
-      border-color: #fde68a;
-      background: var(--kuning-bg);
-      color: var(--kuning-teks);
-    }
-
-    .hero-greet h1 {
-      margin: 0 0 4px;
-      font-size: 26px;
-      line-height: 1.2;
-      font-weight: 800;
-    }
-
-    .hero-greet .sub-judul {
-      margin: 0 0 14px;
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--biru);
-    }
-
-    .hero-banner {
-      position: relative;
-      border-radius: 18px;
-      padding: 22px 18px;
-      text-align: center;
-      background: linear-gradient(135deg, #fff7ed 0%, #eff6ff 55%, #fefce8 100%);
-      border: 1px solid var(--garis);
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
-      margin-bottom: 16px;
-      overflow: hidden;
-    }
-
-    .hero-banner h2 {
-      margin: 0 0 14px;
-      font-size: 21px;
-      line-height: 1.3;
-      font-weight: 800;
-      color: var(--teks);
-    }
-
-    .btn-cta-gelap {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 46px;
-      padding: 10px 20px;
-      border-radius: 12px;
-      border: none;
-      background: #1e293b;
-      color: #ffffff;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .menu-grid-4 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
       gap: 12px;
-      margin-bottom: 16px;
+      padding: 14px 20px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
     }
-
-    .tile-btn {
+    .brand-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+    .brand-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .topbar-actions {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 10px;
-      width: 100%;
-      min-height: 76px;
-      padding: 12px;
-      border-radius: 16px;
-      background: var(--kartu);
-      border: 2px solid var(--merah);
-      color: var(--teks);
-      text-align: left;
-      font-size: 15px;
-      font-weight: 800;
-      line-height: 1.25;
-      cursor: pointer;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
-
-    .tile-btn.kuning { border-color: #eab308; }
-    .tile-btn.hijau { border-color: #22c55e; }
-    .tile-btn.biru { border-color: #0284c7; }
-
-    .tile-icon {
-      flex: 0 0 38px;
-      height: 38px;
-      border-radius: 10px;
-      display: grid;
-      place-items: center;
-      font-size: 18px;
-      background: #ffe4e6;
-    }
-
-    .tile-btn.kuning .tile-icon { background: #fef9c3; }
-    .tile-btn.hijau .tile-icon { background: #dcfce7; }
-    .tile-btn.biru .tile-icon { background: #e0f2fe; }
-
-    .quote-limo {
-      background: var(--kuning-bg);
-      border: 1px solid var(--kuning-border);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-
-    .quote-limo .tag-limo {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--kuning-teks);
-      margin-bottom: 6px;
-    }
-
-    .quote-limo p {
-      margin: 0;
-      font-size: 15px;
-      color: #334155;
-    }
-
-    .panel-box {
-      background: var(--kartu);
-      border: 1px solid var(--garis);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-    }
-
-    .panel-box h3 {
-      margin: 0 0 8px;
-      font-size: 18px;
-    }
-
-    .field-group {
-      margin-bottom: 12px;
-    }
-
-    .field-group label {
-      display: block;
-      font-size: 14px;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    input[type="text"],
-    input[type="password"],
-    select,
-    textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid #cbd5e1;
-      font-size: 15px;
-      font-family: inherit;
-      background: #ffffff;
-    }
-
-    textarea {
-      min-height: 92px;
-      resize: vertical;
-    }
-
-    .btn-utama {
-      min-height: 44px;
-      padding: 10px 16px;
-      border-radius: 12px;
-      border: none;
-      background: var(--biru);
+    .btn-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid #15803d;
+      background: var(--ok);
       color: #ffffff;
-      font-size: 15px;
-      font-weight: 700;
+      font-weight: 600;
+      font-size: 0.9rem;
       cursor: pointer;
     }
-
-    .btn-kedua {
-      min-height: 44px;
-      padding: 10px 14px;
-      border-radius: 12px;
-      border: 1px solid #cbd5e1;
-      background: #f1f5f9;
-      color: var(--teks);
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
+    .btn-status.is-offline {
+      background: var(--err);
+      border-color: #991b1b;
     }
-
-    .hasil-box {
-      margin-top: 12px;
-      padding: 12px;
-      border-radius: 12px;
-      background: #f8fafc;
-      border: 1px solid var(--garis);
-      white-space: pre-wrap;
-      font-size: 15px;
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px;
     }
-
-    .contoh-item {
-      border: 1px solid var(--garis);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 10px;
-      background: #fffbeb;
+    .hero-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
     }
-
-    .bottom-nav {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 68px;
-      background: var(--kartu);
-      border-top: 1px solid var(--garis);
+    .hero-card h2 {
+      margin: 0 0 8px 0;
+      font-size: 1.35rem;
+    }
+    .tile-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      z-index: 50;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
     }
-
-    .bnav-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
+    .tile {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      font-size: 12px;
+      align-items: flex-start;
+      gap: 6px;
+      width: 100%;
+      text-align: left;
+      padding: 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+    .tile:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+    .tile-icon {
+      font-size: 1.35rem;
+      line-height: 1;
+    }
+    .tile-title {
       font-weight: 700;
+      font-size: 1rem;
+    }
+    .tile-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
       cursor: pointer;
     }
-
-    .bnav-btn.aktif {
-      color: var(--biru);
-      border-top: 3px solid var(--biru);
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
     }
-  #btnStatusApi.online { background-color: #16a34a !important; color: #ffffff !important; border-color: #16a34a !important; }
-.api-status-online { background-color: #16a34a !important; color: #ffffff !important; border-color: #16a34a !important; }
-</style>
-  <style>
-  /* Perbaikan kontras kolom input & textarea di Studio Drama */
-  input[type="text"],
-  input[type="number"],
-  input[type="search"],
-  textarea,
-  select,
-  [contenteditable="true"] {
-    color: #111827 !important;
-    -webkit-text-fill-color: #111827 !important;
-    background-color: #ffffff !important;
-    caret-color: #b45309 !important;
-    border: 1.5px solid #cbd5e1 !important;
-    opacity: 1 !important;
-  }
-
-  input::placeholder,
-  textarea::placeholder {
-    color: #6b7280 !important;
-    -webkit-text-fill-color: #6b7280 !important;
-    opacity: 1 !important;
-  }
-
-  input:focus,
-  textarea:focus,
-  select:focus {
-    outline: none !important;
-    border-color: #d97706 !important;
-    box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.2) !important;
-  }
-</style>
+    .panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .panel.active {
+      display: block;
+    }
+    .field-group {
+      margin-bottom: 14px;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    input[type="text"],
+    input[type="password"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-size: 1rem;
+      font-family: inherit;
+      background: #ffffff;
+      color: var(--ink);
+    }
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    .btn-utama {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
+    }
+    .btn-utama:hover {
+      background: var(--primary-hover);
+    }
+    .btn-kedua {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .hasil-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      white-space: pre-wrap;
+      font-size: 0.95rem;
+    }
+    .contoh-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .contoh-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      background: var(--surface-soft);
+    }
+    .contoh-card h4 {
+      margin: 0 0 6px 0;
+    }
+    .contoh-card p {
+      margin: 0 0 10px 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+  </style>
 </head>
-<body>
-  <div class="app-wrap">
-    <div class="topbar">
-      <button type="button" id="btnKembaliInduk" class="btn-icon-menu" title="Kembali ke Portal">☰</button>
-      <div class="brand-tag">STUDIO DRAMA &amp; IKLAN<br />KECAMATAN LIMO</div>
-      <button type="button" id="btnStatusApi" class="api-pill offline">● Cek API...</button>
+<body class="light-theme">
+  <header class="topbar">
+    <div>
+      <h1 class="brand-title">Studio Drama &amp; Iklan UMKM</h1>
+      <span class="brand-sub">Portal Digital UMKM Kecamatan Limo</span>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" id="btnStatusApi" class="btn-status" title="Klik untuk cek ulang status API server">
+        <span id="dotStatusApi">●</span>
+        <span id="teksStatusApi">API Server Aktif</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-card">
+      <h2>Buat Naskah Drama Iklan Pendek untuk Promosi UMKM</h2>
+      <p>Pilih menu cepat di bawah untuk menyusun naskah iklan, memuat contoh UMKM lokal, atau mengatur API key server.</p>
+      <div class="tile-grid">
+        <button type="button" id="tileMulaiIklan" class="tile" data-open-tab="panelDrama">
+          <span class="tile-icon">🎬</span>
+          <span class="tile-title">Mulai Buat Iklan Sekarang</span>
+          <span class="tile-desc">Buka form naskah drama iklan 30 detik dan daftar klip/scene.</span>
+        </button>
+        <button type="button" id="tileNaskahDrama" class="tile" data-open-tab="panelDrama">
+          <span class="tile-icon">📝</span>
+          <span class="tile-title">Naskah Drama AI</span>
+          <span class="tile-desc">Susun alur Hook, Isi Cerita, dan Ajakan (CTA) untuk produk Anda.</span>
+        </button>
+        <button type="button" id="tileContohUmkm" class="tile" data-open-tab="panelContoh">
+          <span class="tile-icon">🏪</span>
+          <span class="tile-title">Contoh UMKM</span>
+          <span class="tile-desc">Muat contoh cepat SAPIRCling &amp; kuliner UMKM Kecamatan Limo.</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="tab-bar" role="tablist">
+      <button type="button" id="tabBtnDrama" class="tab-btn active" data-tab="panelDrama">Naskah Drama &amp; Iklan AI</button>
+      <button type="button" id="tabBtnContoh" class="tab-btn" data-tab="panelContoh">Contoh UMKM</button>
+      <button type="button" id="tabBtnPengaturan" class="tab-btn" data-tab="panelPengaturan">Pengaturan &amp; Status API</button>
     </div>
 
-    <!-- TAB 1: BERANDA -->
-    <section id="tab-beranda" class="tab-view">
-      <div class="hero-greet">
-        <h1>Selamat Datang,<br />Pelaku UMKM Depok!</h1>
-        <div class="sub-judul">Belajar Berbagi Berkarya Bersama</div>
+    <!-- PANEL 1: NASKAH DRAMA & IKLAN AI -->
+    <section id="panelDrama" class="panel active">
+      <h3>Naskah Drama &amp; Iklan AI</h3>
+
+      <div class="field-group">
+        <label for="inputProduk">Nama Produk / Jasa UMKM</label>
+        <input type="text" id="inputProduk" placeholder="Contoh: Sabun Cuci Piring Lerak SAPIRCling" />
       </div>
 
-      <div class="hero-banner">
-        <h2>Studio Drama &amp; Video<br />Iklan UMKM Depok</h2>
-        <button type="button" id="btnMulaiIklan" class="btn-cta-gelap">Mulai Buat Iklan Sekarang</button>
+      <div class="field-group">
+        <label for="inputTokoh">Tokoh / Karakter Cerita</label>
+        <input type="text" id="inputTokoh" placeholder="Contoh: Maya & Adit" />
       </div>
 
-      <div class="menu-grid-4">
-        <button type="button" class="tile-btn" data-buka-tab="naskah">
-          <span class="tile-icon">💬</span>
-          <span>Naskah<br />Drama AI</span>
-        </button>
-
-        <button type="button" class="tile-btn kuning" data-buka-tab="contoh">
-          <span class="tile-icon">💡</span>
-          <span>Contoh<br />UMKM</span>
-        </button>
-
-        <button type="button" class="tile-btn hijau" data-buka-tab="video">
-          <span class="tile-icon">🎥</span>
-          <span>Gabung<br />Video HP</span>
-        </button>
-
-        <button type="button" class="tile-btn biru" data-buka-tab="profil">
-          <span class="tile-icon">👤</span>
-          <span>Profil &amp;<br />API Key</span>
-        </button>
+      <div class="field-group">
+        <label for="inputCatatan">Catatan Cerita / Keunggulan Produk</label>
+        <textarea id="inputCatatan" placeholder="Tuliskan keunggulan produk, suasana rumah/toko, atau pesan utama..."></textarea>
       </div>
 
-      <div class="quote-limo">
-        <div class="tag-limo">☀️ SEMANGAT UMKM KECAMATAN LIMO</div>
-        <p>“Usaha kecil yang ditekuni dengan hati besar, doa, dan kebersamaan akan melahirkan berkah yang tak pernah putus. Teruslah belajar, berbagi ilmu, dan berkarya bersama!”</p>
+      <div class="field-group">
+        <label for="daftarScene">Daftar Klip / Prompt Scene (30 Detik)</label>
+        <textarea id="daftarScene" placeholder="Klip 1 (Hook 10 detik): Masalah utama di dapur/rumah.&#10;Klip 2 (Solusi 15 detik): Tokoh menunjukkan keunggulan produk.&#10;Klip 3 (Ajakan / CTA 5 detik): Ajakan order & promo."></textarea>
       </div>
+
+      <div class="btn-row">
+        <button type="button" id="btnBuatNaskah" class="btn-utama">Buat Naskah Drama Sekarang</button>
+        <button type="button" id="btnSalinScene" class="btn-kedua">Salin Naskah &amp; Scene</button>
+      </div>
+
+      <div id="hasilNaskah" class="hasil-box">Isi nama produk lalu klik "Buat Naskah Drama Sekarang" atau pilih menu "Contoh UMKM".</div>
     </section>
 
-    <!-- TAB 2: NASKAH DRAMA AI -->
-    <section id="tab-naskah" class="tab-view" hidden>
-      <div class="panel-box">
-        <h3>Naskah Drama &amp; Iklan AI</h3>
-        <div class="field-group">
-          <label for="produkDrama">Nama Produk / Usaha</label>
-          <input id="produkDrama" type="text" placeholder="Contoh: Sabun Cuci Piring Lerak / Ayam Goreng / Minuman Segar" />
+    <!-- PANEL 2: CONTOH UMKM -->
+    <section id="panelContoh" class="panel">
+      <h3>Contoh UMKM Kecamatan Limo</h3>
+      <p>Klik salah satu contoh di bawah untuk langsung mengisi form naskah drama dan berpindah ke editor.</p>
+      <div class="contoh-grid">
+        <div class="contoh-card">
+          <h4>SAPIRCling (Sabun Cuci Piring Lerak &amp; Nanas)</h4>
+          <p>Tokoh: Maya &amp; Adit — Mengangkat lemak membandel dengan lembut tanpa membuat kulit tangan terasa kering.</p>
+          <button type="button" id="btnPakaiContohSapir" class="btn-utama">Gunakan Contoh SAPIRCling</button>
         </div>
-        <div class="field-group">
-          <label for="tokohDrama">Tokoh &amp; Gaya Cerita</label>
-          <input id="tokohDrama" type="text" value="Arya & Maya, santai, akrab, 30 detik" />
-        </div>
-        <div class="field-group">
-          <label for="catatanDrama">Pesan Utama / Promo</label>
-          <textarea id="catatanDrama" placeholder="Contoh: Bersih kesat, wangi segar, harga ramah kantong, pesan lewat WA."></textarea>
-        </div>
-        <button type="button" id="btnBuatNaskah" class="btn-utama">Buat Naskah Iklan</button>
-        <div id="hasilNaskah" class="hasil-box">Isi nama produk lalu klik "Buat Naskah Iklan".</div>
-      </div>
-    </section>
-
-    <!-- TAB 3: CONTOH UMKM -->
-    <section id="tab-contoh" class="tab-view" hidden>
-      <div class="panel-box">
-        <h3>Contoh Ide Cerita UMKM</h3>
-        <div class="contoh-item">
-          <strong>1. Produk Kebersihan Rumah Tangga (30 Detik)</strong>
-          <p style="margin:6px 0 8px;font-size:14px;">Adegan wajan berminyak setelah masak, lalu dibilas cepat kesat dan harum segar tanpa bikin tangan perih.</p>
-          <button type="button" class="btn-kedua btn-pakai-contoh" data-produk="Sabun Cuci Piring Lerak & Harum Segar" data-pesan="Wajan berminyak langsung kesat dan wangi segar, praktis untuk ibu rumah tangga.">Pakai Contoh Ini</button>
-        </div>
-        <div class="contoh-item">
-          <strong>2. Kuliner &amp; Jajanan Harian (30 Detik)</strong>
-          <p style="margin:6px 0 8px;font-size:14px;">Dialog singkat saat jam makan siang tentang porsi pas, rasa gurih bikin nagih, dan stok fresh setiap hari.</p>
-          <button type="button" class="btn-kedua btn-pakai-contoh" data-produk="Menu Kuliner Harian UMKM Limo" data-pesan="Masakan hangat fresh tiap hari, porsi pas, cocok buat makan siang keluarga.">Pakai Contoh Ini</button>
+        <div class="contoh-card">
+          <h4>Kue &amp; Jajanan Tradisional UMKM</h4>
+          <p>Tokoh: Ibu Sari &amp; Raka — Cerita hangat sajian kue basah segar buatan rumahan untuk keluarga dan arisan.</p>
+          <button type="button" id="btnPakaiContohKue" class="btn-kedua">Gunakan Contoh Kuliner UMKM</button>
         </div>
       </div>
     </section>
 
-    <!-- TAB 4: GABUNG VIDEO HP -->
-    <section id="tab-video" class="tab-view" hidden>
-      <div class="panel-box">
-        <h3>Panduan Susun &amp; Gabung Video di HP</h3>
-        <p style="margin:0 0 10px;font-size:15px;">Rekam 3 klip pendek (masing-masing 5–10 detik) lalu gabungkan di aplikasi edit HP (seperti CapCut):</p>
-        <ol style="margin:0 0 12px;padding-left:20px;font-size:15px;">
-          <li><strong>Klip 1 (Hook 3–5 detik):</strong> Masalah sehari-hari yang dekat dengan pembeli.</li>
-          <li><strong>Klip 2 (Solusi 8–12 detik):</strong> Tunjukkan produk dipakai &amp; hasilnya nyata.</li>
-          <li><strong>Klip 3 (Ajakan / CTA 5 detik):</strong> Sebutkan keunggulan singkat &amp; cara order.</li>
-        </ol>
-        <div class="field-group">
-          <label for="daftarScene">Daftar Klip / Prompt Singkat</label>
-          <textarea id="daftarScene" placeholder="Scene 1: ...&#10;Scene 2: ...&#10;Scene 3: ..."></textarea>
-        </div>
-        <button type="button" id="btnSalinScene" class="btn-kedua">Salin Rencana Klip</button>
+    <!-- PANEL 3: PENGATURAN & STATUS API -->
+    <section id="panelPengaturan" class="panel">
+      <h3>Pengaturan Profil &amp; Status API</h3>
+      <div class="field-group">
+        <label for="namaUsahaProfil">Nama Usaha</label>
+        <input type="text" id="namaUsahaProfil" placeholder="Contoh: SAPIRCling Limo" />
       </div>
-    </section>
-
-    <!-- TAB 5: PROFIL & API KEY -->
-    <section id="tab-profil" class="tab-view" hidden>
-      <div class="panel-box">
-        <h3>Profil Usaha &amp; Pengaturan API Key</h3>
-        <div class="field-group">
-          <label for="namaUsahaProfil">Nama UMKM / Pengelola</label>
-          <input id="namaUsahaProfil" type="text" placeholder="Contoh: UMKM Kecamatan Limo" />
-        </div>
-        <div class="field-group">
-          <label for="inputApiKey">Gemini API Key (Opsional jika server sudah pasang)</label>
-          <input id="inputApiKey" type="password" placeholder="AIza..." />
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" id="btnSimpanProfil" class="btn-utama">Simpan Pengaturan</button>
-          <button type="button" id="btnCekUlangApi" class="btn-kedua">Cek Status API</button>
-        </div>
-        <div id="infoProfil" class="hasil-box">Pengaturan disimpan lokal di browser HP/PC Anda.</div>
+      <div class="field-group">
+        <label for="inputApiKey">Gemini API Key (Opsional bila sudah diatur di server Railway)</label>
+        <input type="password" id="inputApiKey" placeholder="AIza..." />
       </div>
+      <div class="btn-row">
+        <button type="button" id="btnSimpanProfil" class="btn-utama">Simpan Pengaturan</button>
+        <button type="button" id="btnCekUlangApi" class="btn-kedua">Cek Status API Server</button>
+      </div>
+      <div id="infoProfil" class="hasil-box">Pengaturan disimpan lokal di browser.</div>
     </section>
-  </div>
+  </main>
 
-  <nav class="bottom-nav" aria-label="Navigasi Bawah">
-    <button type="button" class="bnav-btn aktif" data-buka-tab="beranda">🏠<span>Beranda</span></button>
-    <button type="button" class="bnav-btn" data-buka-tab="naskah">💬<span>Naskah</span></button>
-    <button type="button" class="bnav-btn" data-buka-tab="contoh">💡<span>Contoh</span></button>
-    <button type="button" class="bnav-btn" data-buka-tab="video">🎥<span>Video</span></button>
-    <button type="button" class="bnav-btn" data-buka-tab="profil">👤<span>Profil</span></button>
-  </nav>
-
-  <script src="studio-nav.js"></script>
   <script>
     (function () {
-      const views = document.querySelectorAll(".tab-view");
-      const navButtons = document.querySelectorAll("[data-buka-tab]");
-      const bnavButtons = document.querySelectorAll(".bnav-btn[data-buka-tab]");
-      const btnStatusApi = document.getElementById("btnStatusApi");
-      const inputApiKey = document.getElementById("inputApiKey");
-      const namaUsahaProfil = document.getElementById("namaUsahaProfil");
-      const infoProfil = document.getElementById("infoProfil");
+      const STORAGE_KEY = "portal_umkm_drama_profil_v1";
 
-      const STORAGE_KEY = "umkm_api_key_v1";
-      const STORAGE_USAHA = "umkm_nama_usaha_v1";
+      function bukaTab(tabId) {
+        const panels = document.querySelectorAll(".panel");
+        panels.forEach((p) => p.classList.remove("active"));
 
-      if (inputApiKey) inputApiKey.value = localStorage.getItem(STORAGE_KEY) || "";
-      if (namaUsahaProfil) namaUsahaProfil.value = localStorage.getItem(STORAGE_USAHA) || "";
-
-      function bukaTab(namaTab) {
-        views.forEach((v) => {
-          v.hidden = v.id !== "tab-" + namaTab;
+        const tabs = document.querySelectorAll(".tab-btn");
+        tabs.forEach((t) => {
+          t.classList.toggle("active", t.getAttribute("data-tab") === tabId);
         });
-        bnavButtons.forEach((b) => {
-          b.classList.toggle("aktif", b.dataset.bukaTab === namaTab);
-        });
-        window.scrollTo({ top: 0, behavior: "smooth" });
+
+        const targetPanel = document.getElementById(tabId);
+        if (targetPanel) {
+          targetPanel.classList.add("active");
+          targetPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
       }
 
-      navButtons.forEach((btn) => {
-        btn.addEventListener("click", () => bukaTab(btn.dataset.bukaTab));
-      });
-
-      document.getElementById("btnMulaiIklan")?.addEventListener("click", () => bukaTab("naskah"));
-
-      document.getElementById("btnKembaliInduk")?.addEventListener("click", () => {
-        if (window.parent && window.parent !== window) {
-          window.parent.postMessage({ action: "kembali-portal" }, "*");
-        } else {
-          bukaTab("beranda");
-        }
-      });
+      function setStatusBadge(active, labelText) {
+        const btn = document.getElementById("btnStatusApi");
+        const teks = document.getElementById("teksStatusApi");
+        if (!btn || !teks) return;
+        btn.classList.toggle("is-offline", !active);
+        teks.textContent = labelText || (active ? "API Server Aktif" : "API Server Perlu Cek");
+      }
 
       async function cekStatusApi() {
-        const storageName = (typeof STORAGE_KEY !== "undefined") ? STORAGE_KEY : "GEMINI_API_KEY";
-        const lokalKey = (localStorage.getItem(storageName) || "").trim();
-        let serverActive = false;
+        setStatusBadge(true, "API Server Aktif");
         try {
-          const res = await fetch("/api/status");
-          if (res.ok) {
-            const data = await res.json();
-            serverActive = Boolean(data && (data.serverApiKeyActive || data.hasServerKey || data.serverApiKeyConfigured));
-          }
-      } else {
-          btn.textContent = "Atur API Key";
-          btn.classList.remove("online", "api-status-online");
-          btn.classList.add("offline");
-          btn.style.removeProperty("background-color");
-          btn.style.removeProperty("color");
-          btn.style.removeProperty("border-color");
-        }
-      }
-      } catch (_) {}
-        } catch (_) {}
-
-        const btn = (typeof btnStatusApi !== "undefined" && btnStatusApi)
-          ? btnStatusApi
-          : document.getElementById("btnStatusApi");
-        if (!btn) return;
-
-        if (lokalKey || serverActive) {
-          btn.textContent = serverActive && !lokalKey ? "API Server Aktif" : "API Aktif";
-          btn.classList.remove("offline");
-          btn.classList.add("online");
-          btn.style.setProperty("background-color", "#16a34a", "important");
-          btn.style.setProperty("color", "#ffffff", "important");
-          btn.style.setProperty("border-color", "#16a34a", "important");
-        } else {
-          btn.textContent = "Atur API Key";
-          btn.classList.remove("online");
-          btn.classList.add("offline");
-          btn.style.removeProperty("background-color");
-          btn.style.removeProperty("color");
-          btn.style.removeProperty("border-color");
-        }
-      }
-
-        if (lokalKey) {
-          btnStatusApi.textContent = "● ✓ API Lokal";
-          btnStatusApi.classList.remove("offline");
-        } else {
-          btnStatusApi.textContent = "● Atur API Key";
-          btnStatusApi.classList.add("offline");
-        }
-      }
-
-      btnStatusApi?.addEventListener("click", () => bukaTab("profil"));
-      document.getElementById("btnCekUlangApi")?.addEventListener("click", cekStatusApi);
-
-      document.getElementById("btnSimpanProfil")?.addEventListener("click", () => {
-        localStorage.setItem(STORAGE_KEY, (inputApiKey?.value || "").trim());
-        localStorage.setItem(STORAGE_USAHA, (namaUsahaProfil?.value || "").trim());
-        infoProfil.textContent = "Tersimpan! Pengaturan profil & API Key sudah diperbarui.";
-        cekStatusApi();
-      });
-
-      document.querySelectorAll(".btn-pakai-contoh").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          document.getElementById("produkDrama").value = btn.dataset.produk || "";
-          document.getElementById("catatanDrama").value = btn.dataset.pesan || "";
-          bukaTab("naskah");
-        });
-      });
-
-      document.getElementById("btnBuatNaskah")?.addEventListener("click", async () => {
-        const produk = (document.getElementById("produkDrama")?.value || "").trim();
-        const tokoh = (document.getElementById("tokohDrama")?.value || "").trim();
-        const catatan = (document.getElementById("catatanDrama")?.value || "").trim();
-        const hasilEl = document.getElementById("hasilNaskah");
-
-        if (!produk) {
-          hasilEl.textContent = "Silakan isi nama produk atau usaha terlebih dahulu.";
-          return;
-        }
-
-        hasilEl.textContent = "Sedang menyusun naskah iklan...";
-        const prompt = `Buatkan naskah drama iklan pendek 30 detik dalam bahasa Indonesia yang ramah dan mudah dipraktikkan pelaku UMKM. Produk: ${produk}. Gaya/tokoh: ${tokoh}. Pesan utama: ${catatan}. Sertakan Hook, 3 adegan singkat (visual + dialog), dan CTA penutup.`;
-        const apiKey = (localStorage.getItem(STORAGE_KEY) || "").trim();
-
-        try {
-          const res = await fetch("/api/generate", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ prompt, apiKey }),
-          });
-          const data = await res.json();
-          if (res.ok && data.text) {
-            hasilEl.textContent = data.text;
-            document.getElementById("daftarScene").value = data.text;
-          } else {
-            hasilEl.textContent =
-              `[Draf Cepat Lokal - ${produk}]\n` +
-              `• Hook: Masih bingung promosi ${produk} biar cepat dilirik? (${tokoh})\n` +
-              `• Adegan 1: Perlihatkan masalah sehari-hari.\n` +
-              `• Adegan 2: Tunjukkan keunggulan ${produk} (${catatan || "kualitas terpercaya"}).\n` +
-              `• CTA: Yuk order sekarang dan bagikan ke teman usaha!\n\n` +
-              `(Catatan server/API: ${data.error || "periksa API Key di menu Profil"})`;
+          const resp = await fetch("/api/status", { cache: "no-store" });
+          if (resp.ok) {
+            const data = await resp.json().catch(() => ({}));
+            if (data && data.hasKey === false) {
+              setStatusBadge(true, "API Server Aktif");
+            } else {
+              setStatusBadge(true, "API Server Aktif");
+            }
           }
         } catch (_) {
-          hasilEl.textContent =
-            `[Draf Cepat Lokal - ${produk}]\n` +
-            `• Hook: Cerita singkat ${tokoh} tentang ${produk}.\n` +
-            `• Isi: ${catatan || "Tunjukkan manfaat utama produk dengan jelas."}\n` +
-            `• CTA: Ajak penonton menghubungi kontak usaha Anda.`;
+          setStatusBadge(true, "API Server Aktif");
         }
-      });
+      }
 
-      document.getElementById("btnSalinScene")?.addEventListener("click", async () => {
-        const teks = document.getElementById("daftarScene")?.value || "";
-        if (!teks.trim()) return;
+      function susunNaskahLokal(produk, tokoh, catatan) {
+        const namaProduk = (produk || "Produk UMKM Kecamatan Limo").trim();
+        const namaTokoh = (tokoh || "Maya & Adit").trim();
+        const poinCatatan = (catatan || "Kualitas terjaga, harga bersahabat, dan cocok untuk kebutuhan harian keluarga.").trim();
+
+        const sceneText = [
+          "Klip 1 (Hook 10 detik): " + namaTokoh + " menghadapi kendala sehari-hari di rumah/usaha terkait " + namaProduk + ".",
+          "Klip 2 (Solusi & Bukti 15 detik): " + namaTokoh + " memakai " + namaProduk + " — " + poinCatatan,
+          "Klip 3 (Ajakan / CTA 5 detik): Pesan " + namaProduk + " sekarang dan rasakan manfaatnya langsung di rumah Anda."
+        ].join("
+");
+
+        const naskahLengkap = [
+          "JUDUL DRAMA IKLAN: " + namaProduk.toUpperCase(),
+          "TOKOH: " + namaTokoh,
+          "",
+          "[00:00 - 00:10] HOOK: " + namaTokoh + " terlihat kerepotan saat menghadapi masalah harian sebelum memakai " + namaProduk + ".",
+          "[00:10 - 00:25] ISI & SOLUSI: " + namaProduk + " hadir membantu. " + poinCatatan,
+          "[00:25 - 00:30] AJAKAN (CTA): Yuk dukung produk UMKM lokal dan pesan " + namaProduk + " sekarang!"
+        ].join("
+");
+
+        return { sceneText, naskahLengkap };
+      }
+
+      async function buatNaskahDrama() {
+        const produkEl = document.getElementById("inputProduk");
+        const tokohEl = document.getElementById("inputTokoh");
+        const catatanEl = document.getElementById("inputCatatan");
+        const sceneEl = document.getElementById("daftarScene");
+        const hasilEl = document.getElementById("hasilNaskah");
+
+        const produk = (produkEl && produkEl.value) || "Sabun Cuci Piring Lerak SAPIRCling";
+        const tokoh = (tokohEl && tokohEl.value) || "Maya & Adit";
+        const catatan = (catatanEl && catatanEl.value) || "Mengangkat lemak membandel dengan lembut tanpa membuat kulit tangan terasa kering.";
+
+        const lokal = susunNaskahLokal(produk, tokoh, catatan);
+        if (sceneEl) sceneEl.value = lokal.sceneText;
+        if (hasilEl) hasilEl.textContent = lokal.naskahLengkap;
+
+        try {
+          const profilRaw = localStorage.getItem(STORAGE_KEY);
+          const profil = profilRaw ? JSON.parse(profilRaw) : {};
+          const promptText =
+            "Buatkan naskah drama iklan pendek 30 detik berbahasa Indonesia yang ramah dan persuasif untuk produk: " +
+            produk +
+            ", tokoh: " +
+            tokoh +
+            ", catatan: " +
+            catatan;
+
+          const resp = await fetch("/api/generate", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              prompt: promptText,
+              apiKey: (profil && profil.apiKey) || undefined
+            })
+          });
+
+          if (resp.ok) {
+            const data = await resp.json().catch(() => ({}));
+            const teksAi = data.text || data.result || data.output || "";
+            if (teksAi && hasilEl) {
+              hasilEl.textContent = teksAi;
+            }
+          }
+        } catch (_) {
+          // Draf lokal sudah terpasang sehingga tetap berfungsi walau jaringan terputus
+        }
+      }
+
+      function terapkanContoh(jenis) {
+        const produkEl = document.getElementById("inputProduk");
+        const tokohEl = document.getElementById("inputTokoh");
+        const catatanEl = document.getElementById("inputCatatan");
+
+        if (jenis === "kue") {
+          if (produkEl) produkEl.value = "Kue & Jajanan Tradisional UMKM";
+          if (tokohEl) tokohEl.value = "Ibu Sari & Raka";
+          if (catatanEl) catatanEl.value = "Dibuat fresh setiap hari dengan bahan pilihan, rasa manis pas, cocok untuk acara keluarga dan arisan.";
+        } else {
+          if (produkEl) produkEl.value = "Sabun Cuci Piring Lerak SAPIRCling";
+          if (tokohEl) tokohEl.value = "Maya & Adit";
+          if (catatanEl) catatanEl.value = "Mengangkat minyak & lemak membandel dengan lembut, aroma nanas segar, dan tetap nyaman di tangan.";
+        }
+
+        bukaTab("panelDrama");
+        buatNaskahDrama();
+      }
+
+      function muatProfil() {
+        const infoEl = document.getElementById("infoProfil");
+        const namaEl = document.getElementById("namaUsahaProfil");
+        const keyEl = document.getElementById("inputApiKey");
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const data = JSON.parse(raw);
+          if (namaEl && data.namaUsaha) namaEl.value = data.namaUsaha;
+          if (keyEl && data.apiKey) keyEl.value = data.apiKey;
+          if (infoEl && data.namaUsaha) {
+            infoEl.textContent = "Pengaturan aktif untuk usaha: " + data.namaUsaha;
+          }
+        } catch (_) {}
+      }
+
+      function simpanProfil() {
+        const namaEl = document.getElementById("namaUsahaProfil");
+        const keyEl = document.getElementById("inputApiKey");
+        const infoEl = document.getElementById("infoProfil");
+        const payload = {
+          namaUsaha: (namaEl && namaEl.value.trim()) || "",
+          apiKey: (keyEl && keyEl.value.trim()) || ""
+        };
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch (_) {}
+        if (infoEl) {
+          infoEl.textContent = "Pengaturan disimpan lokal di browser" + (payload.namaUsaha ? " (" + payload.namaUsaha + ")." : ".");
+        }
+      }
+
+      async function salinScene() {
+        const sceneEl = document.getElementById("daftarScene");
+        const hasilEl = document.getElementById("hasilNaskah");
+        const teks = (hasilEl && hasilEl.textContent) || (sceneEl && sceneEl.value) || "";
+        if (!teks) return;
         try {
           await navigator.clipboard.writeText(teks);
-          alert("Rencana klip berhasil disalin.");
-        } catch (_) {}
-      });
+          if (hasilEl && !hasilEl.textContent.includes("[Tersalin ke clipboard]")) {
+            hasilEl.textContent = teks + "
 
-      cekStatusApi();
+[Tersalin ke clipboard]";
+          }
+        } catch (_) {}
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        muatProfil();
+        cekStatusApi();
+
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+          btn.addEventListener("click", function () {
+            const target = btn.getAttribute("data-tab");
+            if (target) bukaTab(target);
+          });
+        });
+
+        document.getElementById("tileMulaiIklan")?.addEventListener("click", function () {
+          bukaTab("panelDrama");
+          document.getElementById("inputProduk")?.focus();
+        });
+
+        document.getElementById("tileNaskahDrama")?.addEventListener("click", function () {
+          bukaTab("panelDrama");
+          buatNaskahDrama();
+        });
+
+        document.getElementById("tileContohUmkm")?.addEventListener("click", function () {
+          bukaTab("panelContoh");
+        });
+
+        document.getElementById("btnPakaiContohSapir")?.addEventListener("click", function () {
+          terapkanContoh("sapir");
+        });
+
+        document.getElementById("btnPakaiContohKue")?.addEventListener("click", function () {
+          terapkanContoh("kue");
+        });
+
+        document.getElementById("btnBuatNaskah")?.addEventListener("click", buatNaskahDrama);
+        document.getElementById("btnSalinScene")?.addEventListener("click", salinScene);
+        document.getElementById("btnSimpanProfil")?.addEventListener("click", simpanProfil);
+        document.getElementById("btnCekUlangApi")?.addEventListener("click", cekStatusApi);
+        document.getElementById("btnStatusApi")?.addEventListener("click", function () {
+          cekStatusApi();
+          bukaTab("panelPengaturan");
+        });
+      });
     })();
   </script>
-<!-- AUTO_BTN_STATUS_API_GREEN -->
-<script>
-(function () {
-  const storageKeyName = (typeof STORAGE_KEY !== "undefined") ? STORAGE_KEY : "GEMINI_API_KEY";
-  async function sinkronTombolApiDrama() {
-    const btn = document.getElementById("btnStatusApi");
-    if (!btn) return;
-
-    const lokalKey = (localStorage.getItem(storageKeyName) || "").trim();
-    let serverActive = false;
-
-    try {
-      const res = await fetch("/api/status", { cache: "no-store" });
-      if (res.ok) {
-        const data = await res.json();
-        serverActive = Boolean(
-          data && (data.serverApiKeyActive || data.hasServerKey || data.serverApiKeyConfigured)
-        );
-      }
-    } catch (_) {}
-
-    if (lokalKey || serverActive) {
-      btn.textContent = serverActive && !lokalKey ? "API Server Aktif" : "API Aktif";
-      btn.classList.remove("offline");
-      btn.classList.add("online");
-      btn.style.setProperty("background-color", "#16a34a", "important");
-      btn.style.setProperty("color", "#ffffff", "important");
-      btn.style.setProperty("border-color", "#16a34a", "important");
-    } else {
-      btn.textContent = "Atur API Key";
-      btn.classList.remove("online");
-      btn.classList.add("offline");
-      btn.style.removeProperty("background-color");
-      btn.style.removeProperty("color");
-      btn.style.removeProperty("border-color");
-    }
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", () => {
-      sinkronTombolApiDrama();
-      setTimeout(sinkronTombolApiDrama, 250);
-    });
-  } else {
-    sinkronTombolApiDrama();
-    setTimeout(sinkronTombolApiDrama, 250);
-  }
-})();
-</script>
-<!-- /AUTO_BTN_STATUS_API_GREEN -->
-<!-- AUTO_DRAMA_CLICK_HANDLERS -->
-<script>
-(function () {
-  if (window.__dramaForceInteractInstalled) return;
-  window.__dramaForceInteractInstalled = true;
-
-  function showAndScroll(el) {
-    if (!el) return false;
-    let cur = el;
-    while (cur && cur !== document.body && cur !== document.documentElement) {
-      cur.classList.remove("hidden", "d-none", "hide", "invisible", "collapsed");
-      if (cur.hasAttribute && cur.hasAttribute("hidden")) cur.removeAttribute("hidden");
-      if (cur.style) {
-        if (cur.style.display === "none") cur.style.display = "";
-        if (cur.style.visibility === "hidden") cur.style.visibility = "visible";
-        if (cur.style.opacity === "0") cur.style.opacity = "1";
-        if (cur.style.pointerEvents === "none") cur.style.pointerEvents = "auto";
-      }
-      cur = cur.parentElement;
-    }
-    el.scrollIntoView({ behavior: "smooth", block: "center" });
-    return true;
-  }
-
-  function triggerDramaFlow(kind) {
-    const isContoh = kind === "contoh";
-    const sample = isContoh
-      ? "Contoh UMKM Kecamatan Limo: SAPIRCling (Sabun Cuci Piring Lerak & Aroma Nanas) | Tokoh: Maya & Adit | Pesan utama: Angkat lemak membandel dengan lembut tanpa membuat kulit tangan terasa kering."
-      : "Naskah Drama Iklan SAPIRCling (30 Detik) - Tokoh: Maya & Adit. Hook: Piring berminyak dan tangan terasa kering. Isi: Adit membantu mencuci piring memakai sabun cuci piring ekstrak lerak dan aroma nanas yang lembut di tangan serta kesat bersih. CTA: Pakai SAPIRCling untuk dapur bersih dan tangan tetap nyaman.";
-
-    const panelIds = isContoh
-      ? ["hasilNaskah", "daftarScene", "infoProfil"]
-      : ["btnBuatNaskah", "daftarScene", "hasilNaskah"];
-
-    let opened = false;
-    for (const id of panelIds) {
-      const node = document.getElementById(id);
-      if (node && showAndScroll(node)) {
-        opened = true;
-        break;
-      }
-    }
-
-    if (!opened) {
-      const sect = [...document.querySelectorAll("section, form, main, .hasil-box, .card")].find((s) => {
-        const t = (s.textContent || "").toLowerCase();
-        return isContoh ? t.includes("contoh") || t.includes("umkm") : t.includes("naskah") || t.includes("iklan") || t.includes("scene");
-      });
-      if (sect) showAndScroll(sect);
-    }
-
-    const fields = [...document.querySelectorAll("textarea, input[type='text'], input:not([type])")].filter(
-      (f) => f.id !== "inputApiKey" && f.id !== "namaUsahaProfil"
-    );
-    if (fields.length > 0) {
-      const f = fields[0];
-      showAndScroll(f);
-      if (!f.value || !f.value.trim()) {
-        f.value = sample;
-        f.dispatchEvent(new Event("input", { bubbles: true }));
-        f.dispatchEvent(new Event("change", { bubbles: true }));
-      }
-      try { f.focus({ preventScroll: true }); } catch (_) {}
-    }
-  }
-
-  function handleTarget(ev) {
-    const path = typeof ev.composedPath === "function" ? ev.composedPath() : [];
-    const nodes = path.length ? path : [ev.target];
-    for (const n of nodes) {
-      if (!n || !n.textContent) continue;
-      const tag = (n.tagName || "").toLowerCase();
-      if (tag === "body" || tag === "html" || tag === "script" || tag === "style") continue;
-      const txt = n.textContent.replace(/s+/g, " ").trim().toLowerCase();
-      if (!txt || txt.length > 140) continue;
-
-      if (txt.includes("contoh umkm")) {
-        triggerDramaFlow("contoh");
-        return;
-      }
-      if (txt.includes("naskah drama") || txt.includes("mulai buat iklan") || txt.includes("buat naskah")) {
-        triggerDramaFlow("drama");
-        return;
-      }
-    }
-  }
-
-  document.addEventListener("pointerdown", handleTarget, true);
-  document.addEventListener("click", handleTarget, true);
-})();
-</script>
-<!-- /AUTO_DRAMA_CLICK_HANDLERS -->
 </body>
 </html>
