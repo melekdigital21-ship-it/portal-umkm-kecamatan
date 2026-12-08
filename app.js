@@ -566,7 +566,63 @@ app.post("/api/generate", async (req, res) => {
 app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "marketplace-limo.html"));
 });
+app.post("/api/arsitek-keajaiban", async (req, res) => {
+  try {
+    const { prompt, konteks } = req.body || {};
+    if (!prompt || !String(prompt).trim()) {
+      return res.status(400).json({ error: "Prompt tidak boleh kosong." });
+    }
 
+    const apiKey = process.env.GEMINI_API_KEY;
+    if (!apiKey) {
+      return res.status(500).json({ error: "GEMINI_API_KEY belum diatur di server." });
+    }
+
+    const instruksi = [
+      "Kamu adalah asisten Arsitek Keajaiban untuk pelaku UMKM Kecamatan Limo (Limo, Meruyung, Grogol, Krukut).",
+      "Jawab dengan bahasa Indonesia yang jelas, praktis, hangat, dan terstruktur menggunakan alur Riset, Buat, Jual, Ukur bila relevan.",
+      konteks ? `Konteks tambahan: ${konteks}` : ""
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    const response = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          systemInstruction: {
+            parts: [{ text: instruksi }]
+          },
+          contents: [
+            {
+              role: "user",
+              parts: [{ text: String(prompt).trim() }]
+            }
+          ]
+        })
+      }
+    );
+
+    const data = await response.json();
+    if (!response.ok) {
+      return res.status(response.status).json({
+        error: data?.error?.message || "Gagal memanggil Gemini API."
+      });
+    }
+
+    const teksHasil =
+      data?.candidates?.[0]?.content?.parts
+        ?.map((part) => part.text || "")
+        .join("")
+        .trim() || "Tidak ada respons teks dari API.";
+
+    return res.json({ hasil: teksHasil });
+  } catch (err) {
+    return res.status(500).json({ error: err.message || "Terjadi kesalahan pada server." });
+  }
+});
 app.listen(PORT, HOST, () => {
   console.log(`Server Portal UMKM Kecamatan Limo berjalan di http://${HOST}:${PORT}`);
 });

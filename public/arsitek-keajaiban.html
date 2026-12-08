@@ -11,6 +11,19 @@
 <link rel="stylesheet" href="/studio-common.css" />
 <script src="/studio-nav.js" defer></script>
 </head>
+async function panggilApiArsitekKeajaiban(prompt, konteks = "") {
+  const res = await fetch("/api/arsitek-keajaiban", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ prompt, konteks })
+  });
+
+  const data = await res.json();
+  if (!res.ok) {
+    throw new Error(data.error || "Permintaan API gagal.");
+  }
+  return data.hasil;
+}
 <body>
 <div class="app"><aside class="sidebar" id="sidebar"><div class="brand"><div class="brand-mark">✦</div><div><div class="brand-name">ARSITEK KEAJAIBAN</div><div class="brand-tag">Kolaborasi warga Limo</div></div></div><div class="nav-label">Jelajahi</div><nav class="nav-list" id="nav"></nav><div class="side-bottom"><div class="demo-note">✧ <b>Mode prototype</b><br>Semua nama, angka, dan aktivitas di sini adalah data contoh.</div><div class="mini-profile"><div class="avatar">AK</div><div><strong>Profil Demo</strong><small>Ruang coba lokal</small></div></div></div></aside><div class="mobile-backdrop" id="backdrop"></div><main class="main"><header class="topbar"><div class="top-actions"><button class="icon-btn menu-btn" id="menu" aria-label="Buka navigasi">☰</button><div class="crumb">ARSITEK KEAJAIBAN&nbsp; / &nbsp;<b id="crumb">Beranda</b></div></div><div class="top-actions"><label class="search">⌕ <input id="globalSearch" placeholder="Cari ide, mitra…" aria-label="Cari"></label><button class="icon-btn" id="notif" aria-label="Info">♧</button></div></header><div class="content" id="content"></div></main></div><div class="overlay" id="overlay"><div class="modal" id="modal"></div></div><div class="toast" id="toast"></div>
 <script>
@@ -42,4 +55,30 @@ document.addEventListener('click',e=>{let p=e.target.closest('[data-page]');if(p
 document.addEventListener('submit',e=>{if(e.target.id!=='demoForm')return;e.preventDefault();let f=new FormData(e.target);let title=f.get('title');if(title&&f.has('skills')){let id=Date.now();ideas.unshift({id,title,cat:f.get('cat'),area:f.get('area'),desc:f.get('desc'),skills:(f.get('skills')||'Kolaborasi').split(/[,،]/).map(s=>s.trim()),likes:0});localStorage.setItem('ak_ideas',JSON.stringify(ideas));}document.getElementById('overlay').classList.remove('open');toast('Tersimpan di prototype ini. Terima kasih!');if(active==='ideas')render()});
 document.getElementById('menu').onclick=()=>{sidebar.classList.add('open');document.getElementById('backdrop').classList.add('open')};document.getElementById('backdrop').onclick=()=>{sidebar.classList.remove('open');document.getElementById('backdrop').classList.remove('open')};document.getElementById('globalSearch').addEventListener('input',e=>{query=e.target.value;if(['ideas','partners','market','gallery'].includes(active))render();else if(query.trim()){go('ideas');document.getElementById('globalSearch').value=query}});document.getElementById('notif').onclick=()=>toast('Mode demo: belum ada pemberitahuan.');document.addEventListener('change',e=>{if(e.target.id==='sortIdeas'){ideas.sort((a,b)=>e.target.value==='likes'?b.likes-a.likes:b.id-a.id);render()}});let toastTimer;function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2500)}go('home');
 </script>
+document.addEventListener("DOMContentLoaded", () => {
+  const formApi = document.getElementById("arsitekApiForm");
+  const inputPrompt = document.getElementById("arsitekPromptInput");
+  const kotakHasil = document.getElementById("arsitekApiHasil");
+  const tombolKirim = document.getElementById("arsitekApiBtn");
+
+  if (!formApi || !inputPrompt || !kotakHasil) return;
+
+  formApi.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const prompt = inputPrompt.value.trim();
+    if (!prompt) return;
+
+    if (tombolKirim) tombolKirim.disabled = true;
+    kotakHasil.textContent = "Sedang meracik jawaban dari API...";
+
+    try {
+      const hasil = await panggilApiArsitekKeajaiban(prompt);
+      kotakHasil.textContent = hasil;
+    } catch (err) {
+      kotakHasil.textContent = `Kendala API: ${err.message}`;
+    } finally {
+      if (tombolKirim) tombolKirim.disabled = false;
+    }
+  });
+});
 </body></html>
