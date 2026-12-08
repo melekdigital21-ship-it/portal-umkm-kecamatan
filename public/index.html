@@ -1,52 +1,83 @@
-<section class="studio-card" style="padding: 24px; margin-bottom: 18px;">
-  <p style="margin: 0 0 6px; font-weight: 700; color: #92400e;">
-    Selamat Datang di Portal Digital UMKM Kecamatan Limo
-  </p>
-  <h1 style="margin: 0 0 10px; font-size: 1.65rem; line-height: 1.25; color: #291d09;">
-    Assalamu'alaikum &amp; Salam Karya untuk Warga Limo, Meruyung, Grogol, dan Krukut
-  </h1>
-  <p style="margin: 0; font-size: 1.02rem; line-height: 1.6; color: #4a3512;">
-    Silakan pilih menu di bagian atas untuk mulai meracik ide konten, naskah iklan, animasi, musik promosi, maupun etalase produk usaha Anda dengan langkah yang sederhana dan terarah.
-  </p>
-</section>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Digital UMKM Kecamatan Limo</title>
+  <link rel="stylesheet" href="/studio-common.css" />
+  <script src="/studio-nav.js" defer></script>
+</head>
+<body style="margin: 0; background: #fefce8; color: #291d09; font-family: system-ui, -apple-system, sans-serif;">
+  <div class="portal-shell">
+    <nav id="portalUnifiedNav" class="portal-unified-nav" aria-label="Navigasi Utama Portal UMKM Kecamatan Limo">
+      <div class="portal-nav-inner">
+        <div class="portal-nav-brand">Portal UMKM Kecamatan Limo</div>
+        <div class="portal-nav-links">
+          <a href="/index.html" class="portal-nav-link is-active" aria-current="page">Beranda</a>
+          <a href="/kreasi.html" class="portal-nav-link">Kreasi AI Studio</a>
+          <a href="/drama.html" class="portal-nav-link">Studio Drama</a>
+          <a href="/animasi.html" class="portal-nav-link">Studio Animasi</a>
+          <a href="/musik.html" class="portal-nav-link">Studio Music Lab</a>
+          <a href="/marketplace-limo.html" class="portal-nav-link">Marketplace UMKM Limo</a>
+          <a href="/arsitek-keajaiban.html" class="portal-nav-link">Arsitek Keajaiban</a>
+        </div>
+      </div>
+    </nav>
 
-<section class="studio-card" style="padding: 22px;">
-  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px;">
-    <h2 style="margin: 0; font-size: 1.15rem; color: #291d09;">Kata-Kata Motivasi Hari Ini</h2>
-    <button type="button" id="btnGantiMotivasi" class="portal-nav-link" style="cursor: pointer;">
-      Ganti Motivasi
-    </button>
+    <main style="max-width: 1120px; margin: 0 auto; padding: 8px 14px 32px;">
+      <section class="studio-card" style="padding: 24px; margin-bottom: 18px; background: #fffbeb; border: 1px solid rgba(146, 64, 14, 0.2); border-radius: 14px;">
+        <p style="margin: 0 0 6px; font-weight: 700; color: #92400e;">
+          Selamat Datang di Portal Digital UMKM Kecamatan Limo
+        </p>
+        <h1 style="margin: 0 0 10px; font-size: 1.65rem; line-height: 1.25; color: #291d09;">
+          Assalamu'alaikum &amp; Salam Karya untuk Warga Limo, Meruyung, Grogol, dan Krukut
+        </h1>
+        <p style="margin: 0; font-size: 1.02rem; line-height: 1.6; color: #4a3512;">
+          Silakan pilih menu di bagian atas untuk mulai meracik ide konten, naskah iklan, animasi, musik promosi, maupun etalase produk usaha Anda dengan langkah yang sederhana dan terarah.
+        </p>
+      </section>
+
+      <section class="studio-card" style="padding: 22px; background: #ffffff; border: 1px solid rgba(146, 64, 14, 0.16); border-radius: 14px;">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px;">
+          <h2 style="margin: 0; font-size: 1.15rem; color: #291d09;">Kata-Kata Motivasi Hari Ini</h2>
+          <button type="button" id="btnGantiMotivasi" class="portal-nav-link" style="cursor: pointer;">
+            Ganti Motivasi
+          </button>
+        </div>
+
+        <blockquote id="teksMotivasiUtama" style="margin: 0 0 14px; padding: 14px 16px; border-left: 4px solid #92400e; background: #fffbeb; border-radius: 8px; font-size: 1.05rem; font-weight: 600; color: #3b2606;">
+          "Satu langkah kecil yang dikerjakan tuntas hari ini jauh lebih bernilai daripada rencana sempurna yang tertunda."
+        </blockquote>
+
+        <ul style="margin: 0; padding-left: 20px; line-height: 1.75; color: #3b2606; font-size: 0.98rem;">
+          <li><strong>Genggam Bara Api Sampai Jadi Arang:</strong> Proses membangun usaha dan belajar teknologi butuh ketekunan; jangan cepat menyerah di tengah jalan.</li>
+          <li><strong>Dimana Kakimu Berpijak Disitu Langit Kau Junjung:</strong> Jaga amanah, kejujuran, dan kualitas produk kebanggaan lingkungan sendiri.</li>
+          <li><strong>Riset, Buat, Jual, Ukur:</strong> Kenali kebutuhan pembeli, buat karya yang jujur, tawarkan dengan yakin, lalu ukur hasilnya untuk terus membaik.</li>
+        </ul>
+      </section>
+    </main>
   </div>
 
-  <blockquote id="teksMotivasiUtama" style="margin: 0 0 14px; padding: 14px 16px; border-left: 4px solid #92400e; background: #fffbeb; border-radius: 8px; font-size: 1.05rem; font-weight: 600; color: #3b2606;">
-    "Satu langkah kecil yang dikerjakan tuntas hari ini jauh lebih bernilai daripada rencana sempurna yang tertunda."
-  </blockquote>
+  <script>
+    (function () {
+      const daftarMotivasi = [
+        '"Satu langkah kecil yang dikerjakan tuntas hari ini jauh lebih bernilai daripada rencana sempurna yang tertunda."',
+        '"Genggam bara api sampai jadi arang—ketekunan hari ini adalah pondasi rezeki dan kemandirian esok hari."',
+        '"Dimana kakimu berpijak disitu langit kau junjung—tumbuh bersama tetangga dan UMKM sekitar membuat langkah makin kuat."',
+        '"Tidak perlu langsung mahir semua sekaligus; cukup mulai dari satu produk, satu cerita, dan satu postingan yang tulus."'
+      ];
 
-  <ul style="margin: 0; padding-left: 20px; line-height: 1.75; color: #3b2606; font-size: 0.98rem;">
-    <li><strong>Genggam Bara Api Sampai Jadi Arang:</strong> Proses membangun usaha dan belajar teknologi butuh ketekunan; jangan cepat menyerah di tengah jalan.</li>
-    <li><strong>Dimana Kakimu Berpijak Disitu Langit Kau Junjung:</strong> Jaga amanah, kejujuran, dan kualitas produk kebanggaan lingkungan sendiri.</li>
-    <li><strong>Riset, Buat, Jual, Ukur:</strong> Kenali kebutuhan pembeli, buat karya yang jujur, tawarkan dengan yakin, lalu ukur hasilnya untuk terus membaik.</li>
-  </ul>
-</section>
+      let indeks = 0;
+      const tombol = document.getElementById("btnGantiMotivasi");
+      const kutipan = document.getElementById("teksMotivasiUtama");
 
-<script>
-  (function () {
-    const daftarMotivasi = [
-      '"Satu langkah kecil yang dikerjakan tuntas hari ini jauh lebih bernilai daripada rencana sempurna yang tertunda."',
-      '"Genggam bara api sampai jadi arang—ketekunan hari ini adalah pondasi rezeki dan kemandirian esok hari."',
-      '"Dimana kakimu berpijak disitu langit kau junjung—tumbuh bersama tetangga dan UMKM sekitar membuat langkah makin kuat."',
-      '"Tidak perlu langsung mahir semua sekaligus; cukup mulai dari satu produk, satu cerita, dan satu postingan yang tulus."'
-    ];
-
-    let indeks = 0;
-    const tombol = document.getElementById("btnGantiMotivasi");
-    const kutipan = document.getElementById("teksMotivasiUtama");
-
-    if (tombol && kutipan) {
-      tombol.addEventListener("click", function () {
-        indeks = (indeks + 1) % daftarMotivasi.length;
-        kutipan.textContent = daftarMotivasi[indeks];
-      });
-    }
-  })();
-</script>
+      if (tombol && kutipan) {
+        tombol.addEventListener("click", function () {
+          indeks = (indeks + 1) % daftarMotivasi.length;
+          kutipan.textContent = daftarMotivasi[indeks];
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
