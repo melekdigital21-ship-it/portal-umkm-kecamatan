@@ -1,57 +1,54 @@
-// Riwayat tab internal per halaman agar tombol Kembali bisa mundur bertahap
-const riwayatPanelStudio = [];
+(function () {
+  const NAV_ITEMS = [
+    { label: "Beranda", href: "/index.html" },
+    { label: "Kreasi AI Studio", href: "/kreasi.html" },
+    { label: "Studio Drama", href: "/drama.html" },
+    { label: "Studio Animasi", href: "/animasi.html" },
+    { label: "Studio Music Lab", href: "/musik.html" },
+    { label: "Marketplace UMKM Limo", href: "/marketplace-limo.html" },
+    { label: "Arsitek Keajaiban", href: "/arsitek-keajaiban.html" }
+  ];
 
-function aktifkanPanelStudio(targetId, simpanRiwayat = true) {
-  const panels = document.querySelectorAll('.studio-panel');
-  const buttons = document.querySelectorAll('.nav-btn[data-panel]');
+  function renderStudioNav() {
+    const existing = document.getElementById("portalUnifiedNav");
+    if (existing) existing.remove();
 
-  if (!panels.length) return;
+    const currentPath = window.location.pathname.toLowerCase();
+    const isHome = currentPath === "/" || currentPath.endsWith("/index.html") || currentPath.endsWith("/beranda.html");
 
-  const panelAktifSekarang = document.querySelector('.studio-panel:not([hidden])');
-  if (simpanRiwayat && panelAktifSekarang && panelAktifSekarang.id !== targetId) {
-    riwayatPanelStudio.push(panelAktifSekarang.id);
+    const nav = document.createElement("nav");
+    nav.id = "portalUnifiedNav";
+    nav.className = "portal-unified-nav";
+    nav.setAttribute("aria-label", "Navigasi Utama Portal UMKM Kecamatan Limo");
+
+    const linksHtml = NAV_ITEMS.map((item) => {
+      const target = item.href.toLowerCase();
+      const isActive =
+        (item.href === "/index.html" && isHome) ||
+        (!isHome && currentPath.endsWith(target));
+
+      return `<a href="${item.href}" class="portal-nav-link${isActive ? " is-active" : ""}"${isActive ? ' aria-current="page"' : ""}>${item.label}</a>`;
+    }).join("");
+
+    const backButtonHtml = isHome
+      ? ""
+      : `<a href="/index.html" class="portal-nav-back">← Beranda</a>`;
+
+    nav.innerHTML = `
+      <div class="portal-nav-inner">
+        <div class="portal-nav-brand">Portal UMKM Kecamatan Limo</div>
+        <div class="portal-nav-links">${linksHtml}</div>
+        ${backButtonHtml}
+      </div>
+    `;
+
+    const targetContainer = document.querySelector(".portal-shell") || document.body;
+    targetContainer.insertBefore(nav, targetContainer.firstChild);
   }
 
-  panels.forEach((panel) => {
-    panel.hidden = panel.id !== targetId;
-  });
-
-  buttons.forEach((btn) => {
-    btn.classList.toggle('is-active', btn.dataset.panel === targetId);
-  });
-
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-function kembaliHalaman(halamanTujuan = 'index.html') {
-  // 1. Jika user baru saja berpindah menu/kolom di dalam studio yang sama, kembali ke kolom sebelumnya
-  if (riwayatPanelStudio.length > 0) {
-    const panelSebelumnya = riwayatPanelStudio.pop();
-    aktifkanPanelStudio(panelSebelumnya, false);
-    return;
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", renderStudioNav);
+  } else {
+    renderStudioNav();
   }
-
-  // 2. Jika halaman dibuka di dalam iframe portal utama, minta portal kembali ke beranda
-  if (window.parent && window.parent !== window) {
-    window.parent.postMessage({ action: 'kembali-portal', fallback: halamanTujuan }, '*');
-  }
-
-  // 3. Arahkan ke halaman tujuan (misal beranda portal atau dashboard studio)
-  window.location.href = halamanTujuan;
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-  // Pasang klik otomatis ke semua tombol menu sidebar
-  document.querySelectorAll('.nav-btn[data-panel]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      aktifkanPanelStudio(btn.dataset.panel, true);
-    });
-  });
-
-  // Pasang klik otomatis ke semua tombol dengan atribut data-back
-  document.querySelectorAll('[data-back]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      kembaliHalaman(btn.dataset.back || 'index.html');
-    });
-  });
-});
+})();

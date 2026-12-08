@@ -314,3 +314,60 @@ textarea {
     font-size: 1.55rem;
   }
 }
+.portal-unified-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 251, 235, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(120, 90, 20, 0.16);
+  margin-bottom: 16px;
+}
+
+.portal-nav-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 10px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.portal-nav-brand {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #3b2606;
+  margin-right: auto;
+}
+
+.portal-nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.portal-nav-link,
+.portal-nav-back {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 12px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #3b2606;
+  background: #fef3c7;
+  border: 1px solid rgba(146, 64, 14, 0.2);
+}
+
+.portal-nav-link.is-active {
+  background: #92400e;
+  color: #fffbeb;
+  border-color: #92400e;
+}
+
+.portal-nav-back {
+  background: #ffffff;
+}
