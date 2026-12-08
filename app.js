@@ -1,4 +1,11 @@
+const express = require("express");
+const path = require("path");
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+
 app.use(express.json());
+app.use(express.static(path.join(__dirname, "public")));
 
 app.post("/api/arsitek-keajaiban", async (req, res) => {
   try {
@@ -60,4 +67,8 @@ app.post("/api/arsitek-keajaiban", async (req, res) => {
   } catch (err) {
     return res.status(500).json({ error: err.message || "Terjadi kendala pada server." });
   }
+});
+
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`Server berjalan di port ${PORT}`);
 });
