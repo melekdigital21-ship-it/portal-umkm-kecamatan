@@ -22,20 +22,6 @@
       currentPath.endsWith("/index.html") ||
       currentPath.endsWith("/beranda.html");
 
-    const targetContainer = document.querySelector(".portal-shell") || document.body;
-
-    if (isHome) {
-      const welcome = document.createElement("section");
-      welcome.id = "portalWelcomeBanner";
-      welcome.className = "portal-welcome-top";
-      welcome.innerHTML = `
-        <p class="portal-welcome-kicker">Selamat Datang di Portal Digital UMKM Kecamatan Limo</p>
-        <h1 class="portal-welcome-title">Assalamu'alaikum &amp; Salam Karya untuk Warga Limo, Meruyung, Grogol, dan Krukut</h1>
-        <p class="portal-welcome-desc">Silakan pilih menu di bawah ini untuk mulai meracik ide konten, naskah iklan, animasi, musik promosi, maupun etalase produk usaha Anda dengan langkah yang sederhana dan terarah.</p>
-      `;
-      targetContainer.insertBefore(welcome, targetContainer.firstChild);
-    }
-
     const nav = document.createElement("nav");
     nav.id = "portalUnifiedNav";
     nav.className = "portal-unified-nav";
@@ -62,12 +48,8 @@
       </div>
     `;
 
-    if (isHome && document.getElementById("portalWelcomeBanner")) {
-      const welcomeEl = document.getElementById("portalWelcomeBanner");
-      welcomeEl.insertAdjacentElement("afterend", nav);
-    } else {
-      targetContainer.insertBefore(nav, targetContainer.firstChild);
-    }
+    const targetContainer = document.querySelector(".portal-shell") || document.body;
+    targetContainer.insertBefore(nav, targetContainer.firstChild);
   }
 
   if (document.readyState === "loading") {
