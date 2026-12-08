@@ -14,6 +14,7 @@
       --border: #e5dec9;
       --primary: #d97706;
       --primary-hover: #b45309;
+      --accent: #0f766e;
       --ok: #16a34a;
       --err: #dc2626;
     }
@@ -177,7 +178,7 @@
       color: var(--ink);
     }
     textarea {
-      min-height: 120px;
+      min-height: 110px;
       resize: vertical;
     }
     .btn-utama {
@@ -196,6 +197,23 @@
     }
     .btn-utama:hover {
       background: var(--primary-hover);
+    }
+    .btn-generate {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
+    }
+    .btn-generate:hover {
+      filter: brightness(0.93);
     }
     .btn-kedua {
       display: inline-flex;
@@ -225,6 +243,15 @@
       border: 1px solid var(--border);
       white-space: pre-wrap;
       font-size: 0.95rem;
+    }
+    .prompt-box {
+      margin-top: 10px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      white-space: pre-wrap;
+      font-size: 0.94rem;
     }
     .contoh-grid {
       display: grid;
@@ -265,17 +292,17 @@
   <main class="container">
     <section class="hero-card">
       <h2>Buat Naskah Drama Iklan Pendek untuk Promosi UMKM</h2>
-      <p>Pilih menu cepat di bawah untuk menyusun naskah iklan, memuat contoh UMKM lokal, atau mengatur API key server.</p>
+      <p>Pilih menu cepat di bawah untuk menyusun naskah iklan, menghasilkan prompt video/AI, memuat contoh UMKM lokal, atau mengatur API key server.</p>
       <div class="tile-grid">
         <button type="button" id="tileMulaiIklan" class="tile" data-open-tab="panelDrama">
           <span class="tile-icon">🎬</span>
           <span class="tile-title">Mulai Buat Iklan Sekarang</span>
-          <span class="tile-desc">Buka form naskah drama iklan 30 detik dan daftar klip/scene.</span>
+          <span class="tile-desc">Buka form naskah drama iklan 30 detik, daftar klip, dan generator prompt.</span>
         </button>
         <button type="button" id="tileNaskahDrama" class="tile" data-open-tab="panelDrama">
           <span class="tile-icon">📝</span>
           <span class="tile-title">Naskah Drama AI</span>
-          <span class="tile-desc">Susun alur Hook, Isi Cerita, dan Ajakan (CTA) untuk produk Anda.</span>
+          <span class="tile-desc">Susun alur Hook, Isi Cerita, Ajakan (CTA), dan Prompt siap pakai.</span>
         </button>
         <button type="button" id="tileContohUmkm" class="tile" data-open-tab="panelContoh">
           <span class="tile-icon">🏪</span>
@@ -293,7 +320,7 @@
 
     <!-- PANEL 1: NASKAH DRAMA & IKLAN AI -->
     <section id="panelDrama" class="panel active">
-      <h3>Naskah Drama &amp; Iklan AI</h3>
+      <h3>Naskah Drama &amp; Generator Prompt AI</h3>
 
       <div class="field-group">
         <label for="inputProduk">Nama Produk / Jasa UMKM</label>
@@ -317,16 +344,23 @@
 
       <div class="btn-row">
         <button type="button" id="btnBuatNaskah" class="btn-utama">Buat Naskah Drama Sekarang</button>
-        <button type="button" id="btnSalinScene" class="btn-kedua">Salin Naskah &amp; Scene</button>
+        <button type="button" id="btnGeneratePrompt" class="btn-generate">Buat Prompt / Generate</button>
+        <button type="button" id="btnSalinScene" class="btn-kedua">Salin Naskah</button>
+        <button type="button" id="btnSalinPrompt" class="btn-kedua">Salin Prompt</button>
       </div>
 
-      <div id="hasilNaskah" class="hasil-box">Isi nama produk lalu klik "Buat Naskah Drama Sekarang" atau pilih menu "Contoh UMKM".</div>
+      <div id="hasilNaskah" class="hasil-box">Isi nama produk lalu klik "Buat Naskah Drama Sekarang", "Buat Prompt / Generate", atau pilih "Contoh UMKM".</div>
+
+      <div class="field-group" style="margin-top: 16px;">
+        <label for="hasilPrompt">Hasil Prompt Video / AI Siap Pakai</label>
+        <textarea id="hasilPrompt" class="prompt-box" placeholder="Prompt visual per adegan akan muncul di sini setelah klik tombol Buat Prompt / Generate..."></textarea>
+      </div>
     </section>
 
     <!-- PANEL 2: CONTOH UMKM -->
     <section id="panelContoh" class="panel">
       <h3>Contoh UMKM Kecamatan Limo</h3>
-      <p>Klik salah satu contoh di bawah untuk langsung mengisi form naskah drama dan berpindah ke editor.</p>
+      <p>Klik salah satu contoh di bawah untuk langsung mengisi form, menyusun naskah, dan menghasilkan prompt.</p>
       <div class="contoh-grid">
         <div class="contoh-card">
           <h4>SAPIRCling (Sabun Cuci Piring Lerak &amp; Nanas)</h4>
@@ -393,87 +427,118 @@
         try {
           const resp = await fetch("/api/status", { cache: "no-store" });
           if (resp.ok) {
-            const data = await resp.json().catch(() => ({}));
-            if (data && data.hasKey === false) {
-              setStatusBadge(true, "API Server Aktif");
-            } else {
-              setStatusBadge(true, "API Server Aktif");
-            }
+            await resp.json().catch(() => ({}));
+            setStatusBadge(true, "API Server Aktif");
           }
         } catch (_) {
           setStatusBadge(true, "API Server Aktif");
         }
       }
 
-      function susunNaskahLokal(produk, tokoh, catatan) {
-        const namaProduk = (produk || "Produk UMKM Kecamatan Limo").trim();
-        const namaTokoh = (tokoh || "Maya & Adit").trim();
-        const poinCatatan = (catatan || "Kualitas terjaga, harga bersahabat, dan cocok untuk kebutuhan harian keluarga.").trim();
+      function bacaFormDrama() {
+        const produkEl = document.getElementById("inputProduk");
+        const tokohEl = document.getElementById("inputTokoh");
+        const catatanEl = document.getElementById("inputCatatan");
 
+        const produk = ((produkEl && produkEl.value) || "").trim() || "Sabun Cuci Piring Lerak SAPIRCling";
+        const tokoh = ((tokohEl && tokohEl.value) || "").trim() || "Maya & Adit";
+        const catatan =
+          ((catatanEl && catatanEl.value) || "").trim() ||
+          "Mengangkat lemak membandel dengan lembut tanpa membuat kulit tangan terasa kering.";
+
+        return { produk, tokoh, catatan };
+      }
+
+      function susunNaskahDanPrompt({ produk, tokoh, catatan }) {
         const sceneText = [
-          "Klip 1 (Hook 10 detik): " + namaTokoh + " menghadapi kendala sehari-hari di rumah/usaha terkait " + namaProduk + ".",
-          "Klip 2 (Solusi & Bukti 15 detik): " + namaTokoh + " memakai " + namaProduk + " — " + poinCatatan,
-          "Klip 3 (Ajakan / CTA 5 detik): Pesan " + namaProduk + " sekarang dan rasakan manfaatnya langsung di rumah Anda."
+          "Klip 1 (Hook 10 detik): " + tokoh + " menghadapi kendala di rumah/usaha saat menggunakan " + produk + ".",
+          "Klip 2 (Solusi & Bukti 15 detik): " + tokoh + " memakai " + produk + " — " + catatan,
+          "Klip 3 (Ajakan / CTA 5 detik): Pesan " + produk + " sekarang dan rasakan manfaatnya langsung."
         ].join("
 ");
 
         const naskahLengkap = [
-          "JUDUL DRAMA IKLAN: " + namaProduk.toUpperCase(),
-          "TOKOH: " + namaTokoh,
+          "JUDUL DRAMA IKLAN: " + produk.toUpperCase(),
+          "TOKOH: " + tokoh,
           "",
-          "[00:00 - 00:10] HOOK: " + namaTokoh + " terlihat kerepotan saat menghadapi masalah harian sebelum memakai " + namaProduk + ".",
-          "[00:10 - 00:25] ISI & SOLUSI: " + namaProduk + " hadir membantu. " + poinCatatan,
-          "[00:25 - 00:30] AJAKAN (CTA): Yuk dukung produk UMKM lokal dan pesan " + namaProduk + " sekarang!"
+          "[00:00 - 00:10] HOOK: " + tokoh + " terlihat kerepotan sebelum memakai " + produk + ".",
+          "[00:10 - 00:25] ISI & SOLUSI: " + produk + " hadir membantu. " + catatan,
+          "[00:25 - 00:30] AJAKAN (CTA): Dukung UMKM lokal dan pesan " + produk + " sekarang!"
         ].join("
 ");
 
-        return { sceneText, naskahLengkap };
+        const promptSiapPakai = [
+          "PROMPT DRAMA IKLAN UMKM (" + produk + ")",
+          "Tokoh: " + tokoh + " | Gaya: Cerita drama iklan hangat & realistis, pencahayaan terang natural, kualitas sinematik 9:16 & 16:9.",
+          "",
+          "Scene 1 (0-10s - Hook): Medium close-up " + tokoh + " tampak lelah menghadapi kendala sehari-hari sebelum memakai " + produk + ", ekspresi jujur dan dekat dengan keseharian.",
+          "Scene 2 (10-25s - Solusi): Close-up detail saat " + tokoh + " menggunakan " + produk + " dengan hasil nyata (" + catatan + "), suasana hangat dan meyakinkan.",
+          "Scene 3 (25-30s - CTA): " + tokoh + " tersenyum puas menampilkan " + produk + " dengan bersih dan rapi, nuansa ramah keluarga UMKM."
+        ].join("
+");
+
+        return { sceneText, naskahLengkap, promptSiapPakai };
       }
 
-      async function buatNaskahDrama() {
-        const produkEl = document.getElementById("inputProduk");
-        const tokohEl = document.getElementById("inputTokoh");
-        const catatanEl = document.getElementById("inputCatatan");
+      async function jalankanGenerate(mode) {
+        const dataForm = bacaFormDrama();
         const sceneEl = document.getElementById("daftarScene");
         const hasilEl = document.getElementById("hasilNaskah");
+        const promptEl = document.getElementById("hasilPrompt");
 
-        const produk = (produkEl && produkEl.value) || "Sabun Cuci Piring Lerak SAPIRCling";
-        const tokoh = (tokohEl && tokohEl.value) || "Maya & Adit";
-        const catatan = (catatanEl && catatanEl.value) || "Mengangkat lemak membandel dengan lembut tanpa membuat kulit tangan terasa kering.";
+        const paket = susunNaskahDanPrompt(dataForm);
 
-        const lokal = susunNaskahLokal(produk, tokoh, catatan);
-        if (sceneEl) sceneEl.value = lokal.sceneText;
-        if (hasilEl) hasilEl.textContent = lokal.naskahLengkap;
+        if (sceneEl) sceneEl.value = paket.sceneText;
+        if (hasilEl) hasilEl.textContent = paket.naskahLengkap;
+        if (promptEl) {
+          promptEl.value = paket.promptSiapPakai;
+          promptEl.dispatchEvent(new Event("input", { bubbles: true }));
+        }
 
         try {
           const profilRaw = localStorage.getItem(STORAGE_KEY);
           const profil = profilRaw ? JSON.parse(profilRaw) : {};
-          const promptText =
-            "Buatkan naskah drama iklan pendek 30 detik berbahasa Indonesia yang ramah dan persuasif untuk produk: " +
-            produk +
-            ", tokoh: " +
-            tokoh +
-            ", catatan: " +
-            catatan;
+          const instruksi =
+            mode === "prompt"
+              ? "Buatkan prompt video AI iklan UMKM per adegan (Hook, Solusi, CTA) dalam bahasa Indonesia dan Inggris singkat untuk produk: " +
+                dataForm.produk +
+                ", tokoh: " +
+                dataForm.tokoh +
+                ", keunggulan: " +
+                dataForm.catatan
+              : "Buatkan naskah drama iklan pendek 30 detik berbahasa Indonesia yang ramah dan persuasif untuk produk: " +
+                dataForm.produk +
+                ", tokoh: " +
+                dataForm.tokoh +
+                ", catatan: " +
+                dataForm.catatan;
 
           const resp = await fetch("/api/generate", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-              prompt: promptText,
+              prompt: instruksi,
               apiKey: (profil && profil.apiKey) || undefined
             })
           });
 
           if (resp.ok) {
-            const data = await resp.json().catch(() => ({}));
-            const teksAi = data.text || data.result || data.output || "";
-            if (teksAi && hasilEl) {
-              hasilEl.textContent = teksAi;
+            const json = await resp.json().catch(() => ({}));
+            const teksAi = (json && (json.text || json.result || json.output)) || "";
+            if (teksAi) {
+              if (mode === "prompt" && promptEl) {
+                promptEl.value = teksAi;
+              } else if (hasilEl) {
+                hasilEl.textContent = teksAi;
+              }
             }
           }
         } catch (_) {
-          // Draf lokal sudah terpasang sehingga tetap berfungsi walau jaringan terputus
+          // Hasil lokal sudah terpasang sehingga tetap berfungsi penuh
+        }
+
+        if (mode === "prompt" && promptEl) {
+          promptEl.scrollIntoView({ behavior: "smooth", block: "center" });
         }
       }
 
@@ -485,15 +550,21 @@
         if (jenis === "kue") {
           if (produkEl) produkEl.value = "Kue & Jajanan Tradisional UMKM";
           if (tokohEl) tokohEl.value = "Ibu Sari & Raka";
-          if (catatanEl) catatanEl.value = "Dibuat fresh setiap hari dengan bahan pilihan, rasa manis pas, cocok untuk acara keluarga dan arisan.";
+          if (catatanEl) {
+            catatanEl.value =
+              "Dibuat fresh setiap hari dengan bahan pilihan, rasa manis pas, cocok untuk acara keluarga dan arisan.";
+          }
         } else {
           if (produkEl) produkEl.value = "Sabun Cuci Piring Lerak SAPIRCling";
           if (tokohEl) tokohEl.value = "Maya & Adit";
-          if (catatanEl) catatanEl.value = "Mengangkat minyak & lemak membandel dengan lembut, aroma nanas segar, dan tetap nyaman di tangan.";
+          if (catatanEl) {
+            catatanEl.value =
+              "Mengangkat minyak & lemak membandel dengan lembut, aroma nanas segar, dan tetap nyaman di tangan.";
+          }
         }
 
         bukaTab("panelDrama");
-        buatNaskahDrama();
+        jalankanGenerate("both");
       }
 
       function muatProfil() {
@@ -524,21 +595,19 @@
           localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
         } catch (_) {}
         if (infoEl) {
-          infoEl.textContent = "Pengaturan disimpan lokal di browser" + (payload.namaUsaha ? " (" + payload.namaUsaha + ")." : ".");
+          infoEl.textContent =
+            "Pengaturan disimpan lokal di browser" + (payload.namaUsaha ? " (" + payload.namaUsaha + ")." : ".");
         }
       }
 
-      async function salinScene() {
-        const sceneEl = document.getElementById("daftarScene");
-        const hasilEl = document.getElementById("hasilNaskah");
-        const teks = (hasilEl && hasilEl.textContent) || (sceneEl && sceneEl.value) || "";
+      async function salinTeks(teks, penandaBox) {
         if (!teks) return;
         try {
           await navigator.clipboard.writeText(teks);
-          if (hasilEl && !hasilEl.textContent.includes("[Tersalin ke clipboard]")) {
-            hasilEl.textContent = teks + "
+          if (penandaBox && !penandaBox.textContent.includes("[Tersalin]")) {
+            penandaBox.textContent = penandaBox.textContent + "
 
-[Tersalin ke clipboard]";
+[Tersalin]";
           }
         } catch (_) {}
       }
@@ -561,7 +630,7 @@
 
         document.getElementById("tileNaskahDrama")?.addEventListener("click", function () {
           bukaTab("panelDrama");
-          buatNaskahDrama();
+          jalankanGenerate("both");
         });
 
         document.getElementById("tileContohUmkm")?.addEventListener("click", function () {
@@ -576,8 +645,25 @@
           terapkanContoh("kue");
         });
 
-        document.getElementById("btnBuatNaskah")?.addEventListener("click", buatNaskahDrama);
-        document.getElementById("btnSalinScene")?.addEventListener("click", salinScene);
+        document.getElementById("btnBuatNaskah")?.addEventListener("click", function () {
+          jalankanGenerate("naskah");
+        });
+
+        document.getElementById("btnGeneratePrompt")?.addEventListener("click", function () {
+          jalankanGenerate("prompt");
+        });
+
+        document.getElementById("btnSalinScene")?.addEventListener("click", function () {
+          const hasilEl = document.getElementById("hasilNaskah");
+          salinTeks((hasilEl && hasilEl.textContent) || "", hasilEl);
+        });
+
+        document.getElementById("btnSalinPrompt")?.addEventListener("click", function () {
+          const promptEl = document.getElementById("hasilPrompt");
+          const hasilEl = document.getElementById("hasilNaskah");
+          salinTeks((promptEl && promptEl.value) || "", hasilEl);
+        });
+
         document.getElementById("btnSimpanProfil")?.addEventListener("click", simpanProfil);
         document.getElementById("btnCekUlangApi")?.addEventListener("click", cekStatusApi);
         document.getElementById("btnStatusApi")?.addEventListener("click", function () {
