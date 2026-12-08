@@ -1,12 +1,12 @@
 {
   "name": "kreasi-ai-studio-umkm",
   "version": "1.0.0",
- 
   "main": "app.js",
   "scripts": {
     "start": "node app.js"
   },
   "dependencies": {
+    "dotenv": "^18.0.10",
     "express": "^4.22.3"
   }
 }

@@ -2,6 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
+<<<<<<< HEAD
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Studio Drama & Iklan Video UMKM — Portal UMKM Kecamatan Limo</title>
   <style>
@@ -132,5 +133,311 @@
       }
     });
   </script>
+=======
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f766e" />
+  <title>Kreasi Video Studio UMKM</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body class="light-theme">
+  <div class="app-shell">
+    <!-- SIDEBAR (DESKTOP) / DRAWER MENU (HP) -->
+    <aside class="sidebar" id="sidebarMenu">
+      <div class="brand">
+        <div class="brand-icon">▶</div>
+        <div>
+          <h1>KREASI VIDEO STUDIO</h1>
+          <span>UMKM KECAMATAN LIMO</span>
+        </div>
+        <button id="closeSidebarBtn" class="mobile-only close-menu-btn">✕</button>
+      </div>
+
+      <nav class="nav-group">
+        <p class="nav-label">WORKSPACE</p>
+        <button class="nav-btn active" data-tab="editor">🎬 Studio Editor</button>
+        <button class="nav-btn" data-tab="templates">📋 Template UMKM</button>
+        <button class="nav-btn" data-tab="mymedia">📁 Media Saya</button>
+      </nav>
+
+      <nav class="nav-group">
+        <p class="nav-label">PENGATURAN</p>
+        <button class="nav-btn" id="toggleThemeBtn">🌙 Mode Gelap</button>
+        <button class="nav-btn" data-tab="guide">💡 Panduan Cepat</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="badge-free">Studio Gratis UMKM</div>
+        <p>"Belajar berbagi berkarya bersama satukan hati menggapai cita"</p>
+        <small>VERSI 2.2 • LIMO DEPOK</small>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-area">
+      <!-- TOP BAR: SATU TOMBOL PORTAL DI POJOK KIRI ATAS -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="openSidebarBtn" class="btn btn-secondary btn-sm mobile-only">☰ Menu</button>
+          <a href="https://kreasi-ai-studio-umkm-production.up.railway.app/" target="_blank" rel="noopener" class="btn btn-portal btn-sm">🏠 Portal UMKM Limo</a>
+          <div>
+            <span class="sub-tag">UMKM KECAMATAN LIMO</span>
+            <h2>Kreasi Video Studio</h2>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span class="status-pill" id="studioStatus">● Siap</span>
+          <input type="text" id="projectName" class="project-input" value="Video Promosi UMKM" title="Nama Proyek" />
+          <button id="newProject" class="btn btn-secondary btn-sm">Baru</button>
+          <button id="exportVideo" class="btn btn-primary btn-sm">⬇ Ekspor</button>
+        </div>
+      </header>
+
+      <!-- TAB: STUDIO EDITOR -->
+      <section id="tab-editor" class="tab-content active">
+        <div class="workspace-grid">
+          <!-- MONITOR PRATINJAU -->
+          <div class="panel preview-panel">
+            <div class="panel-header">
+              <h3>● Layar Pratinjau</h3>
+              <select id="aspectRatio" class="select-control compact-select">
+                <option value="9:16" selected>9:16 HP (TikTok/Reels/WA)</option>
+                <option value="1:1">1:1 Persegi (IG/Status)</option>
+                <option value="16:9">16:9 Landscape (YouTube)</option>
+              </select>
+            </div>
+
+            <div class="canvas-wrapper">
+              <canvas id="previewCanvas" width="360" height="640"></canvas>
+            </div>
+
+            <div class="player-bar">
+              <button id="playPauseBtn" class="btn btn-primary">▶ Putar</button>
+              <button id="stopBtn" class="btn btn-secondary">⏹</button>
+              <span id="timeDisplay" class="time-text">00:00 / 00:00</span>
+              <input type="range" id="seekBar" min="0" max="100" value="0" class="seek-slider" />
+            </div>
+          </div>
+
+          <!-- SWITCHER TAB KHUSUS LAYAR HP -->
+          <div class="mobile-panel-switcher mobile-only">
+            <button class="m-tab-btn active" data-mpanel="media-panel">1. 📂 Media</button>
+            <button class="m-tab-btn" data-mpanel="inspector-panel">2. ✏️ Teks & Logo</button>
+            <button class="m-tab-btn" data-mpanel="timeline-panel">3. 🎞 Timeline</button>
+          </div>
+
+          <!-- KOLOM 1: PERPUSTAKAAN MEDIA -->
+          <div class="panel media-panel mobile-panel active">
+            <div class="panel-header">
+              <h3>Perpustakaan Media</h3>
+              <span class="count-badge" id="mediaCount">0</span>
+            </div>
+
+            <div class="filter-tabs">
+              <button class="filter-btn active" data-filter="all">Semua</button>
+              <button class="filter-btn" data-filter="video">Video</button>
+              <button class="filter-btn" data-filter="image">Foto</button>
+              <button class="filter-btn" data-filter="audio">Audio</button>
+            </div>
+
+            <label class="upload-box" for="mediaUpload">
+              <span class="plus-icon">+</span>
+              <strong>Pilih Video, Foto, atau Musik</strong>
+              <small>Ketuk di sini untuk ambil dari Galeri HP</small>
+              <input type="file" id="mediaUpload" accept="video/*,image/*,audio/*" multiple hidden />
+            </label>
+
+            <div id="mediaList" class="media-list"></div>
+          </div>
+
+          <!-- KOLOM 3: TEKS PROMOSI, LOGO & STIKER LEGALITAS -->
+          <div class="panel inspector-panel mobile-panel">
+            <div class="panel-header">
+              <h3>Teks Promosi</h3>
+            </div>
+
+            <div class="form-group">
+              <label>Tulisan pada video</label>
+              <textarea id="promoText" rows="2" placeholder="Contoh: Promo Spesial Hari Ini! Pesan WA 0812..."></textarea>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Posisi Teks</label>
+                <select id="textPosition" class="select-control">
+                  <option value="bottom" selected>Bawah</option>
+                  <option value="center">Tengah</option>
+                  <option value="top">Atas</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Warna Tulisan</label>
+                <input type="color" id="textColor" value="#ffffff" class="color-picker" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Ukuran Tulisan: <span id="fontSizeVal">28</span>px</label>
+              <input type="range" id="fontSize" min="16" max="54" value="28" />
+            </div>
+
+            <div class="form-check">
+              <input type="checkbox" id="textBgToggle" checked />
+              <label for="textBgToggle">Kotak latar teks agar jelas terbaca</label>
+            </div>
+
+            <div class="btn-row">
+              <button id="applyTextBtn" class="btn btn-primary">Terapkan Teks</button>
+              <button id="clearTextBtn" class="btn btn-secondary">Hapus Teks</button>
+            </div>
+
+            <hr class="divider" />
+
+            <!-- LOGO MEREK & STIKER HALAL / PIRT -->
+            <div class="panel-header">
+              <h3>Logo Merek & Stiker Halal/PIRT</h3>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Stiker Legalitas</label>
+                <select id="badgePreset" class="select-control">
+                  <option value="none" selected>Tanpa Stiker</option>
+                  <option value="halal">✅ HALAL INDONESIA</option>
+                  <option value="pirt">🏅 P-IRT TERDAFTAR</option>
+                  <option value="halal_pirt">🛡️ HALAL & P-IRT</option>
+                  <option value="nib">📋 NIB RESMI UMKM</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Pojok Layar</label>
+                <select id="badgeCorner" class="select-control">
+                  <option value="top-right" selected>Kanan Atas</option>
+                  <option value="top-left">Kiri Atas</option>
+                  <option value="bottom-right">Kanan Bawah</option>
+                  <option value="bottom-left">Kiri Bawah</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Upload Logo Merek (PNG/JPG)</label>
+              <div class="logo-upload-row">
+                <label class="btn btn-secondary" for="logoUpload" style="flex:1;text-align:center;">🖼️ Pilih Logo</label>
+                <input type="file" id="logoUpload" accept="image/*" hidden />
+                <button id="removeLogoBtn" class="btn btn-danger">Hapus</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Ukuran Logo / Stiker: <span id="badgeScaleVal">100</span>%</label>
+              <input type="range" id="badgeScale" min="60" max="150" value="100" />
+            </div>
+
+            <hr class="divider" />
+
+            <div class="panel-header">
+              <h3>Pengaturan Klip Terpilih</h3>
+            </div>
+            <div id="clipInspector" class="clip-inspector">
+              <p class="muted-text">Ketuk salah satu klip di Timeline untuk mengatur kecepatan, volume, atau potong durasi.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TIMELINE EDITING -->
+        <div class="panel timeline-panel mobile-panel">
+          <div class="timeline-header">
+            <div>
+              <h3>Timeline Editing</h3>
+              <small>Susun urutan klip lalu gabungkan video (suara otomatis ikut tergabung)</small>
+            </div>
+            <div class="timeline-tools">
+              <button id="moveLeftBtn" class="btn btn-secondary btn-sm">⬅ Kiri</button>
+              <button id="moveRightBtn" class="btn btn-secondary btn-sm">Kanan ➡</button>
+              <button id="removeClipBtn" class="btn btn-danger btn-sm">🗑 Hapus</button>
+              <button id="mergeVideoBtn" class="btn btn-merge btn-sm">🎞 Gabungkan Video</button>
+            </div>
+          </div>
+
+          <div class="tracks-container">
+            <div class="track-row">
+              <div class="track-label video-label">VIDEO</div>
+              <div id="videoTrack" class="track-items">
+                <span class="empty-track">Belum ada klip. Ketuk "+ Timeline" di menu Media.</span>
+              </div>
+            </div>
+
+            <div class="track-row">
+              <div class="track-label text-label">TEKS/LOGO</div>
+              <div id="textTrack" class="track-items">
+                <span class="empty-track" id="textTrackPreview">Lapisan teks promosi & stiker (kosong)</span>
+              </div>
+            </div>
+
+            <div class="track-row">
+              <div class="track-label audio-label">AUDIO</div>
+              <div id="audioTrack" class="track-items">
+                <span class="empty-track">Belum ada musik latar (suara klip video tetap aktif).</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: TEMPLATE UMKM -->
+      <section id="tab-templates" class="tab-content">
+        <div class="panel">
+          <h3>Template Alur Video Promosi UMKM</h3>
+          <p class="muted-text">Ketuk salah satu template di bawah untuk otomatis mengisi teks promosi siap pakai.</p>
+          <div class="template-grid">
+            <div class="template-card">
+              <h4>1. Rumus Masalah – Solusi – Ajakan</h4>
+              <p>Cocok untuk sabun cuci piring, herbal, dan kebutuhan rumah tangga.</p>
+              <button class="btn btn-primary apply-tpl" data-text="Noda membandel bikin capek? Pakai yang alami & hemat! Order sekarang via WA!">Gunakan Teks Ini</button>
+            </div>
+            <div class="template-card">
+              <h4>2. Promo Kuliner & Minuman Segar</h4>
+              <p>Cocok untuk camilan, minuman dingin, dan kuliner lokal.</p>
+              <button class="btn btn-primary apply-tpl" data-text="Lagi haus atau lapar? Cobain sekarang, segar & bikin nagih! Bisa pesan antar!">Gunakan Teks Ini</button>
+            </div>
+            <div class="template-card">
+              <h4>3. Promo Diskon Terbatas</h4>
+              <p>Cocok untuk flash sale akhir pekan atau stok terbatas.</p>
+              <button class="btn btn-primary apply-tpl" data-text="PROMO HARI INI! Beli 2 Lebih Hemat. Stok terbatas, pesan sekarang!">Gunakan Teks Ini</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: MEDIA SAYA -->
+      <section id="tab-mymedia" class="tab-content">
+        <div class="panel">
+          <h3>Daftar File Media Terunggah</h3>
+          <p class="muted-text">Semua file diproses langsung di HP/browser Anda (hemat kuota internet).</p>
+          <div id="allMediaSummary" class="media-summary-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB: PANDUAN -->
+      <section id="tab-guide" class="tab-content">
+        <div class="panel">
+          <h3>Panduan Praktis (4 Langkah)</h3>
+          <ol class="guide-list">
+            <li><strong>Pilih Media:</strong> Ketuk kotak <em>Pilih Video, Foto, atau Musik</em> lalu ketuk <em>+ Timeline</em>.</li>
+            <li><strong>Pasang Teks & Stiker:</strong> Tulis kalimat promo dan pilih stiker Halal/P-IRT atau logo merek.</li>
+            <li><strong>Atur Urutan:</strong> Geser urutan klip di Timeline lalu ketuk <strong>🎞 Gabungkan Video</strong>.</li>
+            <li><strong>Simpan Video:</strong> File hasil gabungan beserta suaranya akan otomatis terunduh.</li>
+          </ol>
+        </div>
+      </section>
+
+      <footer class="motivational-banner">
+        ✨ Belajar berbagi berkarya bersama satukan hati menggapai cita — UMKM Kecamatan Limo ✨
+      </footer>
+    </main>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+>>>>>>> 5e6dc9d (Hapus bagian Buka Marketplace WUB dan rapikan portal)
 </body>
 </html>
