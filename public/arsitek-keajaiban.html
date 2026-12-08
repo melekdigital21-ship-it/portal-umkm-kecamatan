@@ -70,14 +70,6 @@
       border-color: #92400e;
     }
 
-    .sidebar-note {
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px dashed #d97706;
-      font-size: 0.92rem;
-      color: #4a3512;
-    }
-
     .main-panel {
       display: flex;
       flex-direction: column;
@@ -125,17 +117,6 @@
       border: 1px solid #e5c17a;
       border-radius: 12px;
       padding: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .idea-meta {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: #92400e;
-      margin-bottom: 6px;
     }
 
     .idea-card h3 {
@@ -143,18 +124,11 @@
       margin-bottom: 6px;
     }
 
-    .row-controls {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
+    .idea-meta {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #92400e;
+      margin-bottom: 8px;
     }
 
     .btn-primary {
@@ -180,27 +154,9 @@
       cursor: not-allowed;
     }
 
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 9px 14px;
-      border-radius: 10px;
-      border: 1px solid #b45309;
-      background: #fef3c7;
-      color: #291d09;
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-secondary:hover {
-      background: #fde68a;
-    }
-
     .form-field {
       width: 100%;
-      padding: 11px 14px;
+      padding: 12px 14px;
       border-radius: 10px;
       border: 1px solid #b45309;
       background: #fffbeb;
@@ -211,7 +167,7 @@
     }
 
     .result-box {
-      margin-top: 14px;
+      margin-top: 12px;
       padding: 16px;
       border-radius: 12px;
       background: #fffbeb;
@@ -220,12 +176,6 @@
       line-height: 1.65;
       color: #291d09;
       white-space: pre-wrap;
-    }
-
-    .status-badge {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: #92400e;
     }
 
     @media (max-width: 1000px) {
@@ -242,10 +192,6 @@
       .sidebar {
         margin-bottom: 16px;
       }
-
-      .row-controls {
-        grid-template-columns: 1fr;
-      }
     }
   </style>
 </head>
@@ -254,83 +200,41 @@
     <aside class="sidebar" id="sidebar">
       <h2 class="sidebar-title">Arsitek Keajaiban</h2>
       <nav class="sidebar-nav" id="sidebarNav" aria-label="Menu Arsitek Keajaiban"></nav>
-      <div class="sidebar-note">
-        <strong>Fokus Wilayah:</strong> Limo, Meruyung, Grogol, dan Krukut. Ide tersimpan otomatis di browser Anda.
-      </div>
     </aside>
 
     <main class="main-panel" id="mainPanel">
       <section class="card-box">
         <h1>Arsitek Keajaiban UMKM Kecamatan Limo</h1>
         <p>
-          Asisten perancang ide, kolaborasi, dan promosi cerdas untuk warga Limo, Meruyung, Grogol,
-          dan Krukut agar setiap rencana usaha lebih terarah dan tuntas dikerjakan.
+          Ruang kolaborasi dan perancangan ide usaha untuk warga Limo, Meruyung, Grogol, dan Krukut
+          dengan langkah terarah: Riset, Buat, Jual, dan Ukur.
         </p>
       </section>
 
       <section class="card-box">
-        <div class="btn-row" style="justify-content:space-between;margin-bottom:12px;">
-          <h2 style="margin:0;">Peluang &amp; Ide Kolaborasi Lokal</h2>
-          <button type="button" id="tombolResetIde" class="btn-secondary">Reset Ide Bawaan</button>
-        </div>
+        <h2>Peluang &amp; Ide Kolaborasi Lokal</h2>
         <div class="grid-ideas" id="ideasGrid"></div>
       </section>
 
       <section class="card-box">
-        <h2>Racik Ide Cerdas Bersama API</h2>
+        <h2>Racik Ide &amp; Rencana Bersama Asisten</h2>
         <form id="arsitekApiForm">
-          <div class="row-controls">
-            <div>
-              <label for="modeSelect" style="display:block;font-weight:700;margin-bottom:6px;color:#291d09;">
-                Mode Racikan Cerdas:
-              </label>
-              <select id="modeSelect" class="form-field" style="margin-bottom:0;">
-                <option value="rbju">Rencana Riset, Buat, Jual, Ukur</option>
-                <option value="kolaborasi">Peluang Kolaborasi &amp; Paket Lokal</option>
-                <option value="hook_cta">Pesan Promosi (Hook + 3 Poin + CTA)</option>
-              </select>
-            </div>
-            <div>
-              <label for="areaSelect" style="display:block;font-weight:700;margin-bottom:6px;color:#291d09;">
-                Kelurahan Sasaran:
-              </label>
-              <select id="areaSelect" class="form-field" style="margin-bottom:0;">
-                <option value="Kecamatan Limo (Limo, Meruyung, Grogol, Krukut)">Semua Kelurahan Limo</option>
-                <option value="Kelurahan Limo">Kelurahan Limo</option>
-                <option value="Kelurahan Meruyung">Kelurahan Meruyung</option>
-                <option value="Kelurahan Grogol">Kelurahan Grogol</option>
-                <option value="Kelurahan Krukut">Kelurahan Krukut</option>
-              </select>
-            </div>
-          </div>
-
           <label for="promptInput" style="display:block;font-weight:700;margin-bottom:6px;color:#291d09;">
-            Tuliskan produk, target pembeli, atau tantangan usaha Anda:
+            Tuliskan produk, target pembeli, atau rencana kolaborasi Anda:
           </label>
           <textarea
             id="promptInput"
             class="form-field"
             rows="3"
-            placeholder="Contoh: Saya punya produk rumah tangga dan camilan rumahan, bagaimana cara memperluas pesanan tetangga dan membuat promo singkat?"
+            placeholder="Contoh: Ide promosi produk lokal untuk warga Limo, Meruyung, Grogol, dan Krukut..."
             required
           ></textarea>
-
-          <div class="btn-row">
-            <button type="submit" id="tombolKirim" class="btn-primary">
-              Racik Sekarang
-            </button>
-            <button type="button" id="tombolSimpanIde" class="btn-secondary">
-              Simpan Hasil ke Daftar Ide
-            </button>
-            <button type="button" id="tombolSalinHasil" class="btn-secondary">
-              Salin Hasil
-            </button>
-            <span id="statusApi" class="status-badge">API siap digunakan</span>
-          </div>
+          <button type="submit" id="tombolKirim" class="btn-primary">
+            Susun Rencana Ide
+          </button>
         </form>
-
         <div id="arsitekApiHasil" class="result-box" aria-live="polite">
-          Hasil racikan cerdas akan tampil di sini setelah Anda menekan tombol Racik Sekarang.
+          Hasil racangan ide akan tampil di sini setelah Anda menekan tombol Susun Rencana Ide.
         </div>
       </section>
     </main>
@@ -348,62 +252,43 @@
       const initialIdeas = [
         {
           id: 1,
-          title: "Kemasan rapi & foto katalog jujur",
+          title: "Kemasan ramah lingkungan & foto produk",
           area: "Meruyung",
-          category: "Peta Peluang",
-          summary: "Menata tampilan kemasan dan foto produk apa adanya agar pembeli yakin sejak pandangan pertama."
+          category: "Produk & Kemasan",
+          summary: "Menyelaraskan tampilan kemasan dan foto katalog agar produk lokal lebih mudah dikenali pembeli."
         },
         {
           id: 2,
-          title: "Paket bundling kebutuhan rumah tangga & kuliner",
+          title: "Kolaborasi paket kebutuhan rumah tangga & kuliner",
           area: "Limo",
-          category: "Kolaborasi",
-          summary: "Menggabungkan produk harian dengan camilan/minuman lokal untuk meningkatkan nilai keranjang belanja."
+          category: "Paket Promosi",
+          summary: "Menghubungkan usaha rumahan di sekitar Limo untuk saling menguatkan penawaran."
         },
         {
           id: 3,
-          title: "Jadwal antar tertib antar-kelurahan",
+          title: "Jaringan distribusi antar-kelurahan Kecamatan Limo",
           area: "Grogol & Krukut",
-          category: "Panduan Langkah",
-          summary: "Mengumpulkan pesanan di waktu tertentu agar pengiriman warga sekitar lebih hemat ongkos dan waktu."
+          category: "Distribusi Warga",
+          summary: "Mengatur alur pesanan dan pengiriman warga sekitar agar lebih hemat waktu dan tenaga."
         }
       ];
 
-      const STORAGE_KEY = "ak_umkm_limo_ideas_v2";
+      const STORAGE_KEY = "ak_umkm_limo_ideas_v1";
       let ideas = [];
-      let lastPrompt = "";
-      let lastResult = "";
 
-      function loadIdeas() {
-        try {
-          const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            return parsed;
-          }
-        } catch (_) {}
-        return initialIdeas.slice();
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        ideas = Array.isArray(saved) && saved.length > 0 ? saved : initialIdeas.slice();
+      } catch (_) {
+        ideas = initialIdeas.slice();
       }
-
-      function saveIdeas() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(ideas));
-        } catch (_) {}
-      }
-
-      ideas = loadIdeas();
 
       const sidebarNav = document.getElementById("sidebarNav");
       const ideasGrid = document.getElementById("ideasGrid");
       const formApi = document.getElementById("arsitekApiForm");
-      const modeSelect = document.getElementById("modeSelect");
-      const areaSelect = document.getElementById("areaSelect");
       const promptInput = document.getElementById("promptInput");
       const kotakHasil = document.getElementById("arsitekApiHasil");
       const tombolKirim = document.getElementById("tombolKirim");
-      const tombolSimpanIde = document.getElementById("tombolSimpanIde");
-      const tombolSalinHasil = document.getElementById("tombolSalinHasil");
-      const tombolResetIde = document.getElementById("tombolResetIde");
-      const statusApi = document.getElementById("statusApi");
 
       let activeTab = "home";
 
@@ -430,194 +315,75 @@
         const list =
           activeTab === "home"
             ? ideas
-            : ideas.filter((item, idx) => {
-                if (activeTab === "map") return item.category === "Peta Peluang" || idx === 0;
-                if (activeTab === "collab") return item.category === "Kolaborasi" || idx === 1;
-                return item.category === "Panduan Langkah" || idx === 2;
+            : ideas.filter((_, idx) => {
+                if (activeTab === "map") return idx === 0 || idx === 2;
+                if (activeTab === "collab") return idx === 0 || idx === 1;
+                return idx === 1 || idx === 2;
               });
 
         ideasGrid.innerHTML = list
           .map(
             (item) => `
               <article class="idea-card">
-                <div>
-                  <div class="idea-meta">${item.area} • ${item.category}</div>
-                  <h3>${item.title}</h3>
-                  <p style="margin:0;">${item.summary}</p>
-                </div>
-                <button type="button" class="btn-secondary" data-pakai-ide="${item.id}">
-                  Gunakan Sebagai Prompt
-                </button>
+                <div class="idea-meta">${item.area} • ${item.category}</div>
+                <h3>${item.title}</h3>
+                <p style="margin:0;">${item.summary}</p>
               </article>
             `
           )
           .join("");
+      }
 
-        ideasGrid.querySelectorAll("[data-pakai-ide]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const id = Number(btn.getAttribute("data-pakai-ide"));
-            const found = ideas.find((x) => Number(x.id) === id);
-            if (found && promptInput) {
-              promptInput.value = `${found.title} — ${found.summary}`;
-              promptInput.focus();
-              if (statusApi) statusApi.textContent = "Ide dimuat ke kolom prompt";
-            }
+      async function panggilApiArsitekKeajaiban(prompt, hasilEl) {
+        const fallbackText =
+          `Rancangan langkah untuk "${prompt}":\n` +
+          `1. Riset: Kenali kebutuhan utama pembeli di sekitar Limo, Meruyung, Grogol, dan Krukut.\n` +
+          `2. Buat: Siapkan satu penawaran jelas dengan pesan singkat (Hook + 3 Poin + CTA).\n` +
+          `3. Jual: Bagikan ke kanal terdekat dan tindak lanjuti pertanyaan pembeli dengan ramah.\n` +
+          `4. Ukur: Catat respon, pesanan masuk, serta selisih untung bersih secara rutin.`;
+
+        try {
+          const res = await fetch("/api/arsitek-keajaiban", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ prompt })
           });
-        });
-      }
 
-      function bangunRacikanLokal(prompt, mode, area) {
-        if (mode === "kolaborasi") {
-          return (
-            `Rancangan Kolaborasi (${area}):\n` +
-            `1. Pasangan Usaha: Gabungkan produk utama Anda dengan usaha pelengkap di ${area} yang tidak saling bersaing langsung.\n` +
-            `2. Penawaran Bersama: Buat satu paket bundling hemat dengan nama jelas dan syarat pemesanan sederhana.\n` +
-            `3. Pembagian Tugas: Sepakati porsi produksi, pengemasan, dan pengantaran sebelum mulai promosi.\n` +
-            `4. Evaluasi: Pantau paket mana yang paling cepat laku dan ulangi langkah yang terbukti menghasilkan.`
-          );
-        }
-
-        if (mode === "hook_cta") {
-          return (
-            `Draf Pesan Promosi (${area}):\n` +
-            `• Hook: Masih bingung menyiapkan kebutuhan harian/camilan praktis untuk keluarga di ${area}?\n` +
-            `• Poin 1: Dibuat dengan perhatian pada kualitas dan takaran yang konsisten.\n` +
-            `• Poin 2: Cocok untuk stok di rumah maupun suguhan tamu dan keluarga.\n` +
-            `• Poin 3: Pemesanan mudah dengan layanan ramah dari pelaku usaha lokal.\n` +
-            `• CTA: Balas pesan ini atau hubungi kontak kami sekarang untuk memesan slot hari ini.`
-          );
-        }
-
-        return (
-          `Rencana Riset – Buat – Jual – Ukur (${area}):\n` +
-          `1. Riset: Tanyakan kebutuhan utama dan harga yang nyaman bagi pembeli di ${area} dari cerita/pertanyaan mereka.\n` +
-          `2. Buat: Siapkan satu produk/paket unggulan dengan foto jelas, harga transparan, dan pesan singkat.\n` +
-          `3. Jual: Tawarkan secara konsisten ke kontak terdekat dan komunitas sekitar dengan bahasa yang akrab.\n` +
-          `4. Ukur: Catat jumlah tanya jawab, pesanan masuk, HPP, dan keuntungan bersih setiap hari.`
-        );
-      }
-
-      async function panggilApiArsitekKeajaiban(prompt, mode, area) {
-        const enrichedPrompt = `[Wilayah: ${area}] ${prompt}`;
-        const endpoints = ["/api/arsitek-keajaiban", "/api/arsitek"];
-        let lastError = null;
-
-        for (const url of endpoints) {
-          try {
-            const res = await fetch(url, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ prompt: enrichedPrompt, mode, area })
-            });
-
-            const data = await res.json().catch(() => ({}));
-            if (!res.ok) {
-              throw new Error(data.error || `Permintaan gagal (${res.status})`);
-            }
-
-            if (data && data.hasil) {
-              return { text: data.hasil, source: "API Server" };
-            }
-          } catch (err) {
-            lastError = err;
+          if (!res.ok) {
+            if (hasilEl) hasilEl.textContent = fallbackText;
+            return fallbackText;
           }
-        }
 
-        const fallback = bangunRacikanLokal(prompt, mode, area);
-        return {
-          text: lastError
-            ? `${fallback}\n\n(Mode cadangan lokal aktif: ${lastError.message})`
-            : fallback,
-          source: "Racikan Lokal"
-        };
+          const data = await res.json();
+          const finalText = data && data.hasil ? data.hasil : fallbackText;
+          if (hasilEl) hasilEl.textContent = finalText;
+          return finalText;
+        } catch (_) {
+          if (hasilEl) hasilEl.textContent = fallbackText;
+          return fallbackText;
+        }
       }
 
       document.addEventListener("DOMContentLoaded", () => {
         renderSidebar();
         renderIdeas();
 
-        if (formApi && promptInput && kotakHasil) {
-          formApi.addEventListener("submit", async (e) => {
-            e.preventDefault();
-            const teks = promptInput.value.trim();
-            if (!teks) return;
+        if (!formApi || !promptInput || !kotakHasil) return;
 
-            const mode = modeSelect ? modeSelect.value : "rbju";
-            const area = areaSelect ? areaSelect.value : "Kecamatan Limo";
+        formApi.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const teks = promptInput.value.trim();
+          if (!teks) return;
 
-            if (tombolKirim) tombolKirim.disabled = true;
-            if (statusApi) statusApi.textContent = "Menghubungi API...";
-            kotakHasil.textContent = "Sedang meracik ide cerdas untuk Anda...";
+          if (tombolKirim) tombolKirim.disabled = true;
+          kotakHasil.textContent = "Sedang meracik rancangan ide...";
 
-            try {
-              const out = await panggilApiArsitekKeajaiban(teks, mode, area);
-              lastPrompt = teks;
-              lastResult = out.text;
-              kotakHasil.textContent = out.text;
-              if (statusApi) statusApi.textContent = `Selesai (${out.source})`;
-            } finally {
-              if (tombolKirim) tombolKirim.disabled = false;
-            }
-          });
-        }
-
-        if (tombolSimpanIde) {
-          tombolSimpanIde.addEventListener("click", () => {
-            const sumberTeks = lastResult || (kotakHasil ? kotakHasil.textContent.trim() : "");
-            if (!sumberTeks || sumberTeks.startsWith("Hasil racikan cerdas akan tampil")) {
-              if (statusApi) statusApi.textContent = "Racik ide dulu sebelum menyimpan";
-              return;
-            }
-
-            const area = areaSelect ? areaSelect.value : "Kecamatan Limo";
-            const mode = modeSelect ? modeSelect.value : "rbju";
-            const category =
-              mode === "kolaborasi"
-                ? "Kolaborasi"
-                : mode === "hook_cta"
-                  ? "Peta Peluang"
-                  : "Panduan Langkah";
-
-            const judulPendek =
-              (lastPrompt || promptInput?.value.trim() || "Ide Racikan Baru").slice(0, 68);
-            const ringkasanPendek = sumberTeks.replace(/\s+/g, " ").slice(0, 180);
-
-            ideas.unshift({
-              id: Date.now(),
-              title: judulPendek,
-              area,
-              category,
-              summary: ringkasanPendek
-            });
-            saveIdeas();
-            renderIdeas();
-            if (statusApi) statusApi.textContent = "Tersimpan ke daftar ide";
-          });
-        }
-
-        if (tombolSalinHasil && kotakHasil) {
-          tombolSalinHasil.addEventListener("click", async () => {
-            const teks = kotakHasil.textContent.trim();
-            if (!teks) return;
-            try {
-              await navigator.clipboard.writeText(teks);
-              if (statusApi) statusApi.textContent = "Hasil disalin ke clipboard";
-            } catch (_) {
-              if (statusApi) statusApi.textContent = "Pilih teks hasil untuk menyalin";
-            }
-          });
-        }
-
-        if (tombolResetIde) {
-          tombolResetIde.addEventListener("click", () => {
-            ideas = initialIdeas.slice();
-            saveIdeas();
-            activeTab = "home";
-            renderSidebar();
-            renderIdeas();
-            if (statusApi) statusApi.textContent = "Daftar ide dikembalikan ke bawaan";
-          });
-        }
+          try {
+            await panggilApiArsitekKeajaiban(teks, kotakHasil);
+          } finally {
+            if (tombolKirim) tombolKirim.disabled = false;
+          }
+        });
       });
     })();
   </script>
