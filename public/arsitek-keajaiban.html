@@ -21,11 +21,11 @@
     }
 
     .app {
-      max-width: 1140px;
+      max-width: 1180px;
       margin: 0 auto 36px;
       padding: 0 16px;
       display: grid;
-      grid-template-columns: 250px 1fr;
+      grid-template-columns: 260px 1fr;
       gap: 20px;
       align-items: start;
     }
@@ -39,7 +39,7 @@
 
     .sidebar-title {
       margin: 0 0 12px;
-      font-size: 1.1rem;
+      font-size: 1.12rem;
       font-weight: 700;
       color: #92400e;
     }
@@ -53,7 +53,7 @@
     .sidebar-btn {
       width: 100%;
       text-align: left;
-      padding: 10px 12px;
+      padding: 10px 14px;
       border-radius: 10px;
       border: 1px solid #d97706;
       background: #fef3c7;
@@ -98,7 +98,7 @@
 
     .card-box h2 {
       font-size: 1.2rem;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .card-box p {
@@ -126,7 +126,7 @@
 
     .idea-meta {
       font-size: 0.92rem;
-      font-weight: 600;
+      font-weight: 700;
       color: #92400e;
       margin-bottom: 8px;
     }
@@ -135,7 +135,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 10px 16px;
+      padding: 10px 18px;
       border-radius: 10px;
       border: none;
       background: #92400e;
@@ -198,8 +198,8 @@
 <body>
   <div class="app">
     <aside class="sidebar" id="sidebar">
-      <h2 class="sidebar-title">Menu Arsitek Keajaiban</h2>
-      <nav class="sidebar-nav" id="sidebarNav" aria-label="Navigasi Arsitek Keajaiban"></nav>
+      <h2 class="sidebar-title">Arsitek Keajaiban</h2>
+      <nav class="sidebar-nav" id="sidebarNav" aria-label="Menu Arsitek Keajaiban"></nav>
     </aside>
 
     <main class="main-panel" id="mainPanel">
@@ -207,7 +207,7 @@
         <h1>Arsitek Keajaiban UMKM Kecamatan Limo</h1>
         <p>
           Ruang kolaborasi dan perancangan ide usaha untuk warga Limo, Meruyung, Grogol, dan Krukut
-          dengan langkah sederhana: Riset, Buat, Jual, dan Ukur.
+          dengan langkah terarah: Riset, Buat, Jual, dan Ukur.
         </p>
       </section>
 
@@ -217,7 +217,7 @@
       </section>
 
       <section class="card-box">
-        <h2>Rancang Ide Baru Bersama Asisten</h2>
+        <h2>Racik Ide &amp; Rencana Bersama Asisten</h2>
         <form id="arsitekApiForm">
           <label for="promptInput" style="display:block;font-weight:700;margin-bottom:6px;color:#291d09;">
             Tuliskan produk, target pembeli, atau rencana kolaborasi Anda:
@@ -226,7 +226,7 @@
             id="promptInput"
             class="form-field"
             rows="3"
-            placeholder="Contoh: Ide promosi sabun cuci piring lerak untuk ibu rumah tangga di Limo dan Meruyung..."
+            placeholder="Contoh: Ide promosi produk lokal untuk warga Limo, Meruyung, Grogol, dan Krukut..."
             required
           ></textarea>
           <button type="submit" id="tombolKirim" class="btn-primary">
@@ -234,7 +234,7 @@
           </button>
         </form>
         <div id="arsitekApiHasil" class="result-box" aria-live="polite">
-          Hasil rancangan ide akan tampil di sini setelah Anda menekan tombol Susun Rencana Ide.
+          Hasil racangan ide akan tampil di sini setelah Anda menekan tombol Susun Rencana Ide.
         </div>
       </section>
     </main>
@@ -243,35 +243,45 @@
   <script>
     (function () {
       const pages = [
-        ["home", "Ringkasan", "Ringkasan"],
-        ["map", "Peta Peluang", "Peta Peluang"],
+        ["home", "Beranda", "Ringkasan"],
+        ["map", "Peta", "Peta Peluang"],
         ["collab", "Kolaborasi", "Kolaborasi"],
-        ["guide", "Panduan Langkah", "Panduan Langkah"]
+        ["guide", "Panduan", "Panduan Langkah"]
       ];
 
       const initialIdeas = [
         {
           id: 1,
-          title: "Perajin bertemu fotografer produk",
+          title: "Kemasan ramah lingkungan & foto produk",
           area: "Meruyung",
           category: "Produk & Kemasan",
-          summary: "Kolaborasi foto sederhana untuk koleksi kerajinan anyaman agar tampil menarik di katalog."
+          summary: "Menyelaraskan tampilan kemasan dan foto katalog agar produk lokal lebih mudah dikenali pembeli."
         },
         {
           id: 2,
-          title: "Paket bundling kebersihan & kuliner rumah",
+          title: "Kolaborasi paket kebutuhan rumah tangga & kuliner",
           area: "Limo",
           category: "Paket Promosi",
-          summary: "Menghubungkan produk kebutuhan rumah tangga lokal dengan pelaku usaha kuliner rumahan."
+          summary: "Menghubungkan usaha rumahan di sekitar Limo untuk saling menguatkan penawaran."
         },
         {
           id: 3,
-          title: "Titip jual antar-kelurahan Kecamatan Limo",
+          title: "Jaringan distribusi antar-kelurahan Kecamatan Limo",
           area: "Grogol & Krukut",
           category: "Distribusi Warga",
-          summary: "Memperluas jangkauan pesanan warga sekitar melalui jadwal antar yang terkoordinasi."
+          summary: "Mengatur alur pesanan dan pengiriman warga sekitar agar lebih hemat waktu dan tenaga."
         }
       ];
+
+      const STORAGE_KEY = "ak_umkm_limo_ideas_v1";
+      let ideas = [];
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        ideas = Array.isArray(saved) && saved.length > 0 ? saved : initialIdeas.slice();
+      } catch (_) {
+        ideas = initialIdeas.slice();
+      }
 
       const sidebarNav = document.getElementById("sidebarNav");
       const ideasGrid = document.getElementById("ideasGrid");
@@ -302,16 +312,16 @@
 
       function renderIdeas() {
         if (!ideasGrid) return;
-        const filtered =
+        const list =
           activeTab === "home"
-            ? initialIdeas
-            : initialIdeas.filter((_, idx) => {
+            ? ideas
+            : ideas.filter((_, idx) => {
                 if (activeTab === "map") return idx === 0 || idx === 2;
                 if (activeTab === "collab") return idx === 0 || idx === 1;
                 return idx === 1 || idx === 2;
               });
 
-        ideasGrid.innerHTML = filtered
+        ideasGrid.innerHTML = list
           .map(
             (item) => `
               <article class="idea-card">
@@ -322,6 +332,48 @@
             `
           )
           .join("");
+      }
+
+      async function panggilApiArsitekKeajaiban(prompt, hasilEl) {
+        const endpoints = ["/api/arsitek-keajaiban", "/api/arsitek"];
+        let lastError = null;
+
+        for (const url of endpoints) {
+          try {
+            const res = await fetch(url, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ prompt })
+            });
+
+            if (!res.ok) {
+              const errData = await res.json().catch(() => ({}));
+              throw new Error(errData.error || `Permintaan gagal (${res.status})`);
+            }
+
+            const data = await res.json();
+            if (hasilEl && data && data.hasil) {
+              hasilEl.textContent = data.hasil;
+            }
+            return data ? data.hasil : "";
+          } catch (err) {
+            lastError = err;
+          }
+        }
+
+        const fallbackText =
+          `Rancangan langkah untuk "${prompt}":\n` +
+          `1. Riset: Kenali kebutuhan utama pembeli di sekitar Limo, Meruyung, Grogol, dan Krukut.\n` +
+          `2. Buat: Siapkan satu penawaran jelas dengan pesan singkat (Hook + 3 Poin + CTA).\n` +
+          `3. Jual: Bagikan ke kanal terdekat dan tindak lanjuti pertanyaan pembeli dengan ramah.\n` +
+          `4. Ukur: Catat respon, pesanan masuk, serta selisih untung bersih secara rutin.`;
+
+        if (hasilEl) {
+          hasilEl.textContent = lastError
+            ? `${fallbackText}\n\n(Catatan: ${lastError.message})`
+            : fallbackText;
+        }
+        return fallbackText;
       }
 
       document.addEventListener("DOMContentLoaded", () => {
@@ -339,23 +391,7 @@
           kotakHasil.textContent = "Sedang meracik rancangan ide...";
 
           try {
-            const res = await fetch("/api/arsitek", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ prompt: teks })
-            });
-
-            if (res.ok) {
-              const data = await res.json();
-              kotakHasil.textContent =
-                data.hasil ||
-                `Rancangan untuk "${teks}":\n1. Riset: Pastikan kebutuhan utama pembeli lokal.\n2. Buat: Siapkan satu penawaran jelas & foto jujur.\n3. Jual: Bagikan ke kontak & kanal terdekat.\n4. Ukur: Catat respon dan pesanan harian.`;
-            } else {
-              kotakHasil.textContent =
-                `Rancangan untuk "${teks}":\n1. Riset: Kenali masalah utama pelanggan.\n2. Buat: Susun pesan singkat (Hook + 3 Poin + CTA).\n3. Jual: Tawarkan secara konsisten.\n4. Ukur: Evaluasi hasil dan perbaiki langkah berikutnya.`;
-            }
-          } catch (err) {
-            kotakHasil.textContent = `Kendala jaringan/API: ${err.message}`;
+            await panggilApiArsitekKeajaiban(teks, kotakHasil);
           } finally {
             if (tombolKirim) tombolKirim.disabled = false;
           }
