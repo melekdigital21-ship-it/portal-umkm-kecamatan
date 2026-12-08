@@ -708,47 +708,52 @@
 <!-- AUTO_DRAMA_CLICK_HANDLERS -->
 <script>
 (function () {
-  if (window.__dramaTileTabFixInstalled) return;
-  window.__dramaTileTabFixInstalled = true;
+  if (window.__dramaForceInteractInstalled) return;
+  window.__dramaForceInteractInstalled = true;
 
-  function unhideChain(el) {
+  function showAndScroll(el) {
+    if (!el) return false;
     let cur = el;
     while (cur && cur !== document.body && cur !== document.documentElement) {
-      cur.classList.remove("hidden", "d-none", "hide", "invisible");
+      cur.classList.remove("hidden", "d-none", "hide", "invisible", "collapsed");
       if (cur.hasAttribute && cur.hasAttribute("hidden")) cur.removeAttribute("hidden");
-      if (cur.style && cur.style.display === "none") cur.style.display = "";
+      if (cur.style) {
+        if (cur.style.display === "none") cur.style.display = "";
+        if (cur.style.visibility === "hidden") cur.style.visibility = "visible";
+        if (cur.style.opacity === "0") cur.style.opacity = "1";
+        if (cur.style.pointerEvents === "none") cur.style.pointerEvents = "auto";
+      }
       cur = cur.parentElement;
     }
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    return true;
   }
 
-  function findSectionByTextOrId(phrases, ids) {
-    for (const id of ids) {
-      const byId = document.getElementById(id);
-      if (byId) return byId;
+  function triggerDramaFlow(kind) {
+    const isContoh = kind === "contoh";
+    const sample = isContoh
+      ? "Contoh UMKM Kecamatan Limo: SAPIRCling (Sabun Cuci Piring Lerak & Aroma Nanas) | Tokoh: Maya & Adit | Pesan utama: Angkat lemak membandel dengan lembut tanpa membuat kulit tangan terasa kering."
+      : "Naskah Drama Iklan SAPIRCling (30 Detik) - Tokoh: Maya & Adit. Hook: Piring berminyak dan tangan terasa kering. Isi: Adit membantu mencuci piring memakai sabun cuci piring ekstrak lerak dan aroma nanas yang lembut di tangan serta kesat bersih. CTA: Pakai SAPIRCling untuk dapur bersih dan tangan tetap nyaman.";
+
+    const panelIds = isContoh
+      ? ["hasilNaskah", "daftarScene", "infoProfil"]
+      : ["btnBuatNaskah", "daftarScene", "hasilNaskah"];
+
+    let opened = false;
+    for (const id of panelIds) {
+      const node = document.getElementById(id);
+      if (node && showAndScroll(node)) {
+        opened = true;
+        break;
+      }
     }
-    const candidates = [...document.querySelectorAll("section, div, aside, form, article")];
-    return candidates.find((el) => {
-      if (el === document.body || el.tagName === "SCRIPT" || el.tagName === "STYLE") return false;
-      if (el.children.length > 25) return false;
-      const txt = (el.textContent || "").toLowerCase();
-      return phrases.some((ph) => txt.includes(ph));
-    }) || null;
-  }
 
-  function handleAction(mode) {
-    const sampleText =
-      mode === "contoh"
-        ? "Contoh UMKM Kecamatan Limo: SAPIRCling (Sabun Cuci Piring Lerak & Aroma Nanas) | Tokoh: Maya & Adit | Pesan utama: Angkat lemak membandel dengan lembut tanpa membuat kulit tangan terasa kering."
-        : "Naskah Drama Iklan SAPIRCling (30 Detik) - Tokoh: Maya & Adit. Hook: Piring berminyak dan tangan terasa kering. Isi: Adit membantu mencuci piring memakai sabun cuci piring ekstrak lerak dan aroma nanas yang lembut di tangan serta kesat bersih. CTA: Pakai SAPIRCling untuk dapur bersih dan tangan tetap nyaman.";
-
-    const target =
-      mode === "contoh"
-        ? findSectionByTextOrId(["contoh umkm", "tab 3"], ["hasilNaskah", "daftarScene", "infoProfil"])
-        : findSectionByTextOrId(["naskah drama", "daftar klip", "mulai buat iklan"], ["btnBuatNaskah", "daftarScene", "hasilNaskah"]);
-
-    if (target) {
-      unhideChain(target);
-      target.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (!opened) {
+      const sect = [...document.querySelectorAll("section, form, main, .hasil-box, .card")].find((s) => {
+        const t = (s.textContent || "").toLowerCase();
+        return isContoh ? t.includes("contoh") || t.includes("umkm") : t.includes("naskah") || t.includes("iklan") || t.includes("scene");
+      });
+      if (sect) showAndScroll(sect);
     }
 
     const fields = [...document.querySelectorAll("textarea, input[type='text'], input:not([type])")].filter(
@@ -756,42 +761,39 @@
     );
     if (fields.length > 0) {
       const f = fields[0];
-      unhideChain(f);
+      showAndScroll(f);
       if (!f.value || !f.value.trim()) {
-        f.value = sampleText;
+        f.value = sample;
         f.dispatchEvent(new Event("input", { bubbles: true }));
         f.dispatchEvent(new Event("change", { bubbles: true }));
-      }
-      if (!target) {
-        f.scrollIntoView({ behavior: "smooth", block: "center" });
       }
       try { f.focus({ preventScroll: true }); } catch (_) {}
     }
   }
 
-  document.addEventListener(
-    "click",
-    function (ev) {
-      const el = ev.target.closest(
-        "button, a, [role='button'], .tile, .card, .tab-btn, [class*='tile'], [class*='tab'], [onclick]"
-      );
-      if (!el) return;
+  function handleTarget(ev) {
+    const path = typeof ev.composedPath === "function" ? ev.composedPath() : [];
+    const nodes = path.length ? path : [ev.target];
+    for (const n of nodes) {
+      if (!n || !n.textContent) continue;
+      const tag = (n.tagName || "").toLowerCase();
+      if (tag === "body" || tag === "html" || tag === "script" || tag === "style") continue;
+      const txt = n.textContent.replace(/s+/g, " ").trim().toLowerCase();
+      if (!txt || txt.length > 140) continue;
 
-      const label = (el.textContent || "").replace(/s+/g, " ").trim().toLowerCase();
-      if (!label) return;
-
-      if (label.includes("contoh umkm")) {
-        handleAction("contoh");
-      } else if (
-        label.includes("naskah drama") ||
-        label.includes("mulai buat iklan") ||
-        label.includes("buat naskah")
-      ) {
-        handleAction("drama");
+      if (txt.includes("contoh umkm")) {
+        triggerDramaFlow("contoh");
+        return;
       }
-    },
-    true
-  );
+      if (txt.includes("naskah drama") || txt.includes("mulai buat iklan") || txt.includes("buat naskah")) {
+        triggerDramaFlow("drama");
+        return;
+      }
+    }
+  }
+
+  document.addEventListener("pointerdown", handleTarget, true);
+  document.addEventListener("click", handleTarget, true);
 })();
 </script>
 <!-- /AUTO_DRAMA_CLICK_HANDLERS -->
