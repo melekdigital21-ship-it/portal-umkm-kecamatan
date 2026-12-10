@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Beranda - Portal UMKM Kecamatan Limo</title>
+  <title>Portal UMKM Kecamatan Limo</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -14,76 +14,27 @@
       font-size: 16px;
       line-height: 1.5;
     }
-    .topbar {
-      background: #fde047;
-      border-bottom: 2px solid #111827;
-      padding: 12px 16px;
-      position: sticky;
-      top: 0;
-      z-index: 50;
-    }
-    .topbar-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .brand {
-      font-size: 18px;
-      font-weight: 800;
-      color: #111827;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-    .nav-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
-    .nav-btn {
-      display: inline-flex;
-      align-items: center;
-      text-decoration: none;
-      background: #fffef2;
-      color: #111827;
-      border: 1.5px solid #111827;
-      border-radius: 999px;
-      padding: 5px 11px;
-      font-size: 13px;
-      font-weight: 700;
-      line-height: 1.25;
-      white-space: nowrap;
-    }
-    .nav-btn.aktif,
-    .nav-btn:hover {
-      background: #111827;
-      color: #fef08a;
-    }
     .container {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 20px 16px 96px;
+      padding: 18px 16px 100px;
     }
     .hero {
       background: #fffef2;
       border: 2px solid #111827;
       border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 20px;
+      padding: 18px;
+      margin-bottom: 18px;
     }
     .hero h1 {
       margin: 0 0 8px;
-      font-size: 26px;
+      font-size: 24px;
       line-height: 1.25;
       font-weight: 900;
     }
     .hero p {
-      margin: 0 0 14px;
-      font-size: 16px;
+      margin: 0 0 12px;
+      font-size: 15px;
       color: #1f2937;
     }
     .wilayah-strip {
@@ -96,14 +47,14 @@
       border: 1.5px solid #111827;
       border-radius: 999px;
       padding: 4px 12px;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
     }
     .grid-modul {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 14px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
     .kartu {
       background: #fffef2;
@@ -133,7 +84,7 @@
       color: #fef08a;
       border: 1.5px solid #111827;
       border-radius: 10px;
-      padding: 9px 14px;
+      padding: 10px 14px;
       font-size: 15px;
       font-weight: 700;
       cursor: pointer;
@@ -251,27 +202,11 @@
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="/">Portal UMKM Kecamatan Limo</a>
-      <nav class="nav-group" aria-label="Navigasi Utama">
-        <a class="nav-btn aktif" href="/">Beranda</a>
-        <a class="nav-btn" href="/marketplace-limo.html">Marketplace UMKM Limo</a>
-        <a class="nav-btn" href="/kreasi.html">Kreasi AI Studio</a>
-        <a class="nav-btn" href="/drama.html">Studio Drama</a>
-        <a class="nav-btn" href="/animasi.html">Studio Animasi</a>
-        <a class="nav-btn" href="/musik.html">Studio Music Lab</a>
-        <a class="nav-btn" href="/arsitek.html">Arsitek Keajaiban</a>
-      </nav>
-    </div>
-  </header>
-
   <main class="container">
     <section class="hero">
       <h1>Portal UMKM Kecamatan Limo</h1>
       <p>
-        Pusat belanja produk lokal, pengelolaan toko, dan latihan pembuatan konten promosi usaha
-        yang berjalan langsung secara lokal di PC bersama asisten AI Ollama.
+        Pusat belanja produk lokal, pengelolaan toko, dan pembuatan materi usaha untuk pelaku UMKM Kecamatan Limo.
       </p>
       <div class="wilayah-strip">
         <span class="wilayah-pill">Kel. Limo</span>
@@ -425,7 +360,7 @@
           const teksBalasan = (data && (data.hasil || data.response || data.error)) || "Belum ada balasan.";
           balasanEl.textContent = String(teksBalasan).replace(/\*\*/g, "");
         } catch (_err) {
-          balasanEl.textContent = "Server lokal belum merespons. Pastikan node app.js dan Ollama aktif.";
+          balasanEl.textContent = "Server belum merespons. Silakan coba beberapa saat lagi.";
         }
         riwayat.scrollTop = riwayat.scrollHeight;
       });
