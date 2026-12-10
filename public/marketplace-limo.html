@@ -1,1078 +1,1053 @@
 ﻿<!DOCTYPE html>
 <html lang="id">
-  <link rel="stylesheet" href="/studio-common.css" />
-<script src="/studio-nav.js" defer></script>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LimoStore — UMKM Kecamatan Limo</title>
+  <title>Marketplace UMKM Limo - Portal UMKM Kecamatan Limo</title>
   <style>
-    :root {
-      --bg: #fffdf5;
-      --surface: #ffffff;
-      --soft-yellow: #fff3c4;
-      --accent: #b45309;
-      --accent-dark: #78350f;
-      --danger: #b91c1c;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --border: #f3e2a3;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding-bottom: 84px;
+      background: #fef9c3;
+      color: #111827;
+      font-size: 16px;
+      line-height: 1.5;
     }
-
-    header {
-      background: linear-gradient(135deg, #fde68a, var(--soft-yellow));
-      border-bottom: 1px solid var(--border);
-      padding: 16px;
+    .topbar {
+      background: #fde047;
+      border-bottom: 2px solid #111827;
+      padding: 12px 16px;
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 50;
     }
-
-    .brand-title {
-      margin: 0;
-      font-size: 1.2rem;
-      color: var(--accent-dark);
-      font-weight: 800;
-    }
-
-    .brand-sub {
-      margin: 4px 0 10px;
-      font-size: 0.85rem;
-      color: var(--text);
-    }
-
-    .search-input {
-      width: 100%;
-      padding: 10px 14px;
-      border-radius: 10px;
-      border: 1px solid #e5c96b;
-      font-size: 0.95rem;
-      background: #fff;
-    }
-
-    .container {
-      max-width: 1024px;
+    .topbar-inner {
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 14px;
-    }
-
-    .status-bar {
-      background: var(--soft-yellow);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 0.88rem;
-      margin-bottom: 12px;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
       flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
-
-    .filter-row {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 14px;
-    }
-
-    .chip {
-      border: 1px solid #e5c96b;
-      background: #fff;
-      color: var(--accent-dark);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
+    .brand {
+      font-size: 18px;
+      font-weight: 800;
+      color: #111827;
+      text-decoration: none;
       white-space: nowrap;
     }
-
-    .chip.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
+    .nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
     }
-
-    .grid {
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      background: #fffef2;
+      color: #111827;
+      border: 1.5px solid #111827;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    .nav-btn.aktif,
+    .nav-btn:hover {
+      background: #111827;
+      color: #fef08a;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 16px 100px;
+    }
+    .header-box {
+      background: #fffef2;
+      border: 2px solid #111827;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .header-box h1 {
+      margin: 0 0 4px;
+      font-size: 23px;
+      font-weight: 900;
+    }
+    .header-box p {
+      margin: 0 0 12px;
+      font-size: 15px;
+      color: #374151;
+    }
+    .search-input {
+      width: 100%;
+      padding: 11px 14px;
+      font-size: 16px;
+      border: 2px solid #111827;
+      border-radius: 12px;
+      background: #ffffff;
+      color: #111827;
+    }
+    .kelurahan-bar,
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .pill-btn {
+      background: #fffef2;
+      color: #111827;
+      border: 1.5px solid #111827;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pill-btn.aktif {
+      background: #111827;
+      color: #fef08a;
+    }
+    .tab-btn {
+      flex: 1;
+      min-width: 110px;
+      background: #fde047;
+      color: #111827;
+      border: 2px solid #111827;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .tab-btn.aktif {
+      background: #111827;
+      color: #fef08a;
+    }
+    .grid-produk {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
       gap: 14px;
     }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
+    .produk-card {
+      background: #fffef2;
+      border: 2px solid #111827;
       border-radius: 14px;
-      padding: 12px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
     }
-
-    /* Bingkai produk 1:1 utuh tanpa terpotong */
-    .produk-img-1x1,
-    .preview-img-1x1 {
+    .produk-foto {
       width: 100%;
-      aspect-ratio: 1 / 1;
-      object-fit: contain;
-      background: #ffffff;
-      border-radius: 10px;
-      padding: 6px;
-      border: 1px solid var(--border);
+      height: 170px;
+      object-fit: cover;
+      background: #fef08a;
+      border-bottom: 1.5px solid #111827;
       display: block;
     }
-
-    .preview-img-1x1 {
-      max-width: 180px;
-      margin-top: 8px;
-    }
-
-    .img-placeholder-1x1 {
+    .produk-placeholder {
       width: 100%;
-      aspect-ratio: 1 / 1;
-      border-radius: 10px;
-      background: var(--soft-yellow);
-      border: 1px solid var(--border);
+      height: 170px;
+      background: #fef08a;
+      border-bottom: 1.5px solid #111827;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 2rem;
+      font-weight: 800;
+      font-size: 15px;
+      color: #111827;
+      padding: 12px;
+      text-align: center;
     }
-
-    .badge-row {
+    .produk-body {
+      padding: 14px;
       display: flex;
-      justify-content: space-between;
-      font-size: 0.78rem;
-      color: var(--muted);
+      flex-direction: column;
       gap: 6px;
     }
-
-    .produk-nama {
-      margin: 4px 0;
-      font-size: 1rem;
+    .badge-kel {
+      display: inline-block;
+      align-self: flex-start;
+      background: #fef08a;
+      border: 1px solid #111827;
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 12px;
       font-weight: 700;
     }
-
-    .produk-harga {
-      font-size: 1.05rem;
+    .produk-nama {
+      font-size: 17px;
       font-weight: 800;
-      color: var(--accent-dark);
+      margin: 0;
     }
-
-    .produk-meta {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 4px;
+    .produk-toko {
+      font-size: 13px;
+      color: #374151;
     }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 8px;
+    .produk-harga {
+      font-size: 17px;
+      font-weight: 900;
+      color: #111827;
+      margin: 4px 0;
     }
-
-    .btn {
-      border: none;
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 0.85rem;
-      font-weight: 600;
+    .btn-utama {
+      background: #111827;
+      color: #fef08a;
+      border: 1.5px solid #111827;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 14px;
+      font-weight: 700;
       cursor: pointer;
-    }
-
-    .btn:disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
       width: 100%;
     }
-
-    .btn-outline {
-      background: #fff;
-      color: var(--accent-dark);
-      border: 1px solid #d9b854;
+    .btn-utama:hover {
+      background: #f59e0b;
+      color: #111827;
     }
-
-    .btn-danger {
-      background: #fef2f2;
-      color: var(--danger);
-      border: 1px solid #fecaca;
-    }
-
-    .qty-btn {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      border: 1px solid #d9b854;
-      background: var(--soft-yellow);
+    .btn-kuning {
+      background: #fde047;
+      color: #111827;
+      border: 1.5px solid #111827;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
     }
-
-    .form-box {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
+    .btn-hapus {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1.5px solid #111827;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .panel-box {
+      background: #fffef2;
+      border: 2px solid #111827;
+      border-radius: 16px;
+      padding: 18px;
       margin-bottom: 16px;
     }
-
+    .panel-box h2 {
+      margin: 0 0 12px;
+      font-size: 20px;
+      font-weight: 900;
+    }
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
     }
-
-    label {
+    .field label {
       display: block;
-      font-size: 0.82rem;
-      font-weight: 600;
+      font-size: 14px;
+      font-weight: 700;
       margin-bottom: 4px;
     }
-
-    input,
-    select,
-    textarea {
+    .field input,
+    .field select {
       width: 100%;
-      padding: 8px 10px;
-      border-radius: 8px;
-      border: 1px solid #d1d5db;
-      font-size: 0.9rem;
-      font-family: inherit;
+      padding: 10px 12px;
+      font-size: 15px;
+      border: 1.5px solid #111827;
+      border-radius: 10px;
+      background: #ffffff;
+      color: #111827;
     }
-
-    .hidden {
+    .upload-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .upload-label {
+      display: inline-block;
+      background: #fde047;
+      color: #111827;
+      border: 2px solid #111827;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .preview-foto {
+      width: 72px;
+      height: 72px;
+      object-fit: cover;
+      border: 1.5px solid #111827;
+      border-radius: 10px;
+      display: none;
+    }
+    .toko-item,
+    .keranjang-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1.5px solid #fde047;
+    }
+    .aksi-grup {
+      display: flex;
+      gap: 8px;
+    }
+    .sembunyi {
       display: none !important;
     }
 
-    .bottom-nav {
+    /* Chat Bot Layanan */
+    #chatbotLimoWrapper {
       position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #fff;
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      z-index: 30;
+      right: 16px;
+      bottom: 16px;
+      z-index: 9999;
     }
-
-    .nav-btn {
-      padding: 12px 8px;
-      background: none;
+    #btnToggleChatbotLimo {
+      background: #f59e0b;
+      color: #111827;
+      border: 2px solid #111827;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    }
+    #panelChatbotLimo {
+      display: none;
+      width: 320px;
+      max-width: calc(100vw - 32px);
+      background: #fef9c3;
+      color: #111827;
+      border: 2px solid #111827;
+      border-radius: 14px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+    }
+    .chat-header {
+      background: #fde047;
+      padding: 10px 12px;
+      border-bottom: 2px solid #111827;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    #btnTutupChatbotLimo {
+      background: #111827;
+      color: #fef08a;
       border: none;
+      border-radius: 6px;
+      padding: 3px 9px;
+      font-size: 13px;
       font-weight: 700;
-      font-size: 0.85rem;
-      color: var(--muted);
       cursor: pointer;
     }
-
-    .nav-btn.active {
-      color: var(--accent-dark);
-      background: var(--soft-yellow);
+    #riwayatChatbotLimo {
+      height: 220px;
+      overflow-y: auto;
+      padding: 10px;
+      background: #fffef2;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
     }
-
-    .pesanan-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 10px;
+    #formChatbotLimo {
+      display: flex;
+      gap: 6px;
+      padding: 8px;
+      background: #fef9c3;
+      border-top: 2px solid #111827;
+    }
+    #inputChatbotLimo {
+      flex: 1;
+      padding: 8px 10px;
+      font-size: 14px;
+      border: 1.5px solid #111827;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #111827;
+    }
+    #btnKirimChatbotLimo {
+      background: #111827;
+      color: #fef08a;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
     }
   </style>
 </head>
 <body>
-  <header>
-    <h1 class="brand-title">LimoStore — UMKM Kecamatan Limo</h1>
-    <p class="brand-sub">Limo • Meruyung • Grogol • Krukut | Belanja &amp; Kelola Toko Lokal</p>
-    <input
-      id="cariInput" name="search_limo_nocache" autocomplete="new-password" readonly onfocus="this.removeAttribute('readonly')" class="search-input" placeholder="Cari sabun lerak, kuliner, kerudung, kopi..." oninput="renderKatalog()">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">Portal UMKM Kecamatan Limo</a>
+      <nav class="nav-group" aria-label="Navigasi Utama">
+        <a class="nav-btn" href="/">Beranda</a>
+        <a class="nav-btn aktif" href="/marketplace-limo.html">Marketplace UMKM Limo</a>
+        <a class="nav-btn" href="/kreasi.html">Kreasi AI Studio</a>
+        <a class="nav-btn" href="/drama.html">Studio Drama</a>
+        <a class="nav-btn" href="/animasi.html">Studio Animasi</a>
+        <a class="nav-btn" href="/musik.html">Studio Music Lab</a>
+        <a class="nav-btn" href="/arsitek.html">Arsitek Keajaiban</a>
+      </nav>
+    </div>
   </header>
 
   <main class="container">
-    <div class="status-bar">
-      <span id="statusTeks">Memuat etalase UMKM Kecamatan Limo...</span>
-      <button type="button" id="btnMuatUlang" class="btn btn-outline" onclick="muatUlangData()">Muat Ulang</button>
-    </div>
-
-    <!-- TAB 1: ETALASE -->
-    <section id="tab-etalase">
-      <div class="filter-row" id="filterKelurahan">
-        <button type="button" class="chip active" data-kel="Semua" onclick="pilihKelurahan('Semua', this)">Semua Kelurahan</button>
-        <button type="button" class="chip" data-kel="Limo" onclick="pilihKelurahan('Limo', this)">Kel. Limo</button>
-        <button type="button" class="chip" data-kel="Meruyung" onclick="pilihKelurahan('Meruyung', this)">Kel. Meruyung</button>
-        <button type="button" class="chip" data-kel="Grogol" onclick="pilihKelurahan('Grogol', this)">Kel. Grogol</button>
-        <button type="button" class="chip" data-kel="Krukut" onclick="pilihKelurahan('Krukut', this)">Kel. Krukut</button>
-      </div>
-      <div class="grid" id="daftarKatalog"></div>
+    <section class="header-box">
+      <h1>Marketplace UMKM Kecamatan Limo</h1>
+      <p>Kel. Limo, Kel. Meruyung, Kel. Grogol, dan Kel. Krukut</p>
+      <input
+        id="inputCariProduk"
+        class="search-input"
+        type="search"
+        placeholder="Cari sabun lerak, kuliner, kerudung, kopi..."
+      />
     </section>
 
-    <!-- TAB 2: KELOLA TOKO -->
-    <section id="tab-kelola" class="hidden">
-      <div class="form-box">
-        <h2 id="judulFormProduk" style="margin-top:0;font-size:1.05rem;">Tambah Produk Baru</h2>
-        <form id="formProduk" onsubmit="simpanProduk(event)">
-          <input type="hidden" id="editIdProduk" />
+    <div class="kelurahan-bar" id="barKelurahan">
+      <button type="button" class="pill-btn aktif" data-kel="Semua Kelurahan">Semua Kelurahan</button>
+      <button type="button" class="pill-btn" data-kel="Kel. Limo">Kel. Limo</button>
+      <button type="button" class="pill-btn" data-kel="Kel. Meruyung">Kel. Meruyung</button>
+      <button type="button" class="pill-btn" data-kel="Kel. Grogol">Kel. Grogol</button>
+      <button type="button" class="pill-btn" data-kel="Kel. Krukut">Kel. Krukut</button>
+    </div>
+
+    <div class="tab-bar">
+      <button type="button" class="tab-btn aktif" id="tabEtalase">Etalase</button>
+      <button type="button" class="tab-btn" id="tabKelola">Kelola Toko</button>
+      <button type="button" class="tab-btn" id="tabKeranjang">Keranjang (0)</button>
+    </div>
+
+    <section id="sectionEtalase">
+      <div id="gridEtalase" class="grid-produk"></div>
+    </section>
+
+    <section id="sectionKelola" class="sembunyi">
+      <div class="panel-box">
+        <h2>Tambah / Simpan Produk Toko</h2>
+        <form id="formProdukToko">
           <div class="form-grid">
-            <div>
-              <label for="namaProduk">Nama Produk *</label>
-              <input id="namaProduk" type="text" required placeholder="Contoh: SAPIRCling 1 Liter" />
+            <div class="field">
+              <label for="inputNamaProduk">Nama Produk</label>
+              <input id="inputNamaProduk" type="text" placeholder="Contoh: Sabun Lerak 1 Liter" required />
             </div>
-            <div>
-              <label for="hargaProduk">Harga (Rp) *</label>
-              <input id="hargaProduk" type="number" min="0" required placeholder="20000" />
+            <div class="field">
+              <label for="inputNamaToko">Nama Toko</label>
+              <input id="inputNamaToko" type="text" placeholder="Contoh: UMKM Limo Berkah" required />
             </div>
-            <div>
-              <label for="stokProduk">Stok Awal *</label>
-              <input id="stokProduk" type="number" min="0" required placeholder="10" />
-            </div>
-            <div>
-              <label for="kelurahanProduk">Kelurahan</label>
-              <select id="kelurahanProduk">
-                <option value="Limo">Limo</option>
-                <option value="Meruyung">Meruyung</option>
-                <option value="Grogol">Grogol</option>
-                <option value="Krukut">Krukut</option>
+            <div class="field">
+              <label for="selectKelurahan">Kelurahan</label>
+              <select id="selectKelurahan">
+                <option value="Kel. Limo">Kel. Limo</option>
+                <option value="Kel. Meruyung">Kel. Meruyung</option>
+                <option value="Kel. Grogol">Kel. Grogol</option>
+                <option value="Kel. Krukut">Kel. Krukut</option>
               </select>
             </div>
-            <div>
-              <label for="kategoriProduk">Kategori</label>
-              <input id="kategoriProduk" type="text" value="Kebutuhan Rumah Tangga" />
+            <div class="field">
+              <label for="inputHargaProduk">Harga (Rp)</label>
+              <input id="inputHargaProduk" type="number" min="500" step="500" placeholder="15000" required />
             </div>
-            <div>
-              <label for="penjualProduk">Nama Usaha / Penjual *</label>
-              <input id="penjualProduk" type="text" required placeholder="Nama UMKM" />
+            <div class="field">
+              <label for="inputStokProduk">Stok</label>
+              <input id="inputStokProduk" type="number" min="1" value="10" required />
             </div>
-            <div>
-              <label for="waProduk">Nomor WhatsApp (628...)</label>
-              <input id="waProduk" type="text" placeholder="6281234567890" />
-            </div>
-            <div>
-              <label for="kunciTokoInput">PIN / Kunci Khusus Toko (Opsional)</label>
-              <input id="kunciTokoInput" type="password" placeholder="Min. 4 karakter untuk lindungi edit/hapus" />
+            <div class="field">
+              <label for="inputPinToko">PIN Keamanan Toko (Wajib agar tidak diedit/dihapus toko lain)</label>
+              <input id="inputPinToko" type="password" maxlength="8" placeholder="Buat PIN 4-8 angka/huruf" required />
             </div>
           </div>
 
-          <div style="margin-top:10px;">
-            <label for="fotoFileInput">Foto Produk (Otomatis bingkai 1:1 utuh)</label>
-            <input id="fotoFileInput" type="file" accept="image/*" onchange="handlePilihFoto(event)" />
-            <input id="fotoDataUrl" type="hidden" />
-            <img id="previewFoto" class="preview-img-1x1 hidden" alt="Pratinjau foto produk 1:1" />
+          <div class="upload-row">
+            <label class="upload-label" for="inputFotoProduk">
+              Upload Foto Produk
+            </label>
+            <input id="inputFotoProduk" type="file" accept="image/*" style="display:none;" />
+            <span id="statusFotoProduk" style="font-size:14px;font-weight:600;">Belum ada foto dipilih</span>
+            <img id="previewFotoProduk" class="preview-foto" alt="Preview foto produk" />
           </div>
 
-          <div style="margin-top:10px;">
-            <label for="deskripsiProduk">Deskripsi Singkat</label>
-            <textarea id="deskripsiProduk" rows="2" placeholder="Keunggulan produk, ukuran, atau cara pakai..."></textarea>
-          </div>
-
-          <div class="actions" style="margin-top:12px;">
-            <button type="submit" class="btn btn-outline" style="background:var(--accent);color:#fff;border-color:var(--accent);">Simpan Produk</button>
-            <button type="button" class="btn btn-outline" onclick="resetFormProduk()">Batal / Bersihkan</button>
-          </div>
+          <button type="submit" class="btn-utama">Simpan Produk ke Etalase</button>
         </form>
       </div>
 
-      <h3 style="margin:12px 0 8px;">Daftar Produk Toko</h3>
-      <div class="grid" id="daftarKelola"></div>
+      <div class="panel-box">
+        <h2>Daftar Produk Terdaftar (Dilindungi PIN Toko)</h2>
+        <div id="daftarKelolaToko"></div>
+      </div>
     </section>
 
-    <!-- TAB 3: KERANJANG & PESANAN -->
-    <section id="tab-keranjang" class="hidden">
-      <div class="form-box">
-        <h2 style="margin-top:0;font-size:1.05rem;">Keranjang Belanja</h2>
-        <div id="isiKeranjang">Belum ada barang di keranjang.</div>
-        <hr style="border:none;border-top:1px solid var(--border);margin:12px 0;" />
-        <div class="form-grid">
-          <div>
-            <label for="namaPembeli">Nama Pembeli *</label>
-            <input id="namaPembeli" type="text" placeholder="Nama Anda" />
-          </div>
-          <div>
-            <label for="alamatPembeli">Alamat Pengiriman (Kec. Limo / Depok) *</label>
-            <input id="alamatPembeli" type="text" placeholder="Jl. ... Kel. Limo" />
-          </div>
-        </div>
-        <div style="margin-top:10px;">
-          <label for="catatanPembeli">Catatan Pesanan</label>
-          <input id="catatanPembeli" type="text" placeholder="Contoh: Kirim pagi hari" />
-        </div>
-        <div class="actions" style="margin-top:12px;">
-          <button type="button" class="btn btn-outline" style="background:var(--accent);color:#fff;border-color:var(--accent);" onclick="checkoutPesanan()">Buat Pesanan &amp; Kirim WA</button>
-        </div>
+    <section id="sectionKeranjang" class="sembunyi">
+      <div class="panel-box">
+        <h2>Keranjang Belanja</h2>
+        <div id="daftarKeranjang"></div>
+        <div id="ringkasanKeranjang" style="margin-top:14px;font-size:18px;font-weight:900;"></div>
       </div>
-
-      <h3 style="margin:14px 0 8px;">Riwayat Pesanan</h3>
-      <div id="daftarPesanan"></div>
     </section>
   </main>
 
-  <!-- MODAL RESET PIN LANGSUNG DENGAN NO. WA PENJUAL -->
-  <div id="modalResetPin" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px;">
-    <div style="background:#fff;border:1px solid var(--border);border-radius:14px;max-width:420px;width:100%;padding:16px;">
-      <h3 id="judulModalReset" style="margin:0 0 8px;font-size:1.05rem;color:var(--accent-dark);">Reset PIN Toko</h3>
-      <p id="subModalReset" style="margin:0 0 12px;font-size:0.85rem;color:var(--muted);"></p>
-      <input type="hidden" id="resetProdukId" />
-
-      <div style="margin-bottom:10px;">
-        <label for="resetWaInput">Nomor WA Penjual Terdaftar</label>
-        <input id="resetWaInput" type="text" placeholder="62812..." />
+  <div id="chatbotLimoWrapper">
+    <div id="panelChatbotLimo">
+      <div class="chat-header">
+        <span>Chat Layanan Limo</span>
+        <button id="btnTutupChatbotLimo" type="button">X</button>
       </div>
-      <div>
-        <label for="resetPinBaruInput">PIN Baru (Minimal 4 Karakter)</label>
-        <input id="resetPinBaruInput" type="password" placeholder="Masukkan PIN baru" />
+      <div id="riwayatChatbotLimo">
+        <div style="background:#fef08a;border:1px solid #ca8a04;border-radius:8px;padding:8px;">
+          Halo! Silakan tanya produk UMKM Kecamatan Limo, stok, atau cara belanja.
+        </div>
       </div>
-      <div class="actions" style="margin-top:12px;">
-        <button type="button" class="btn btn-outline" style="background:var(--accent);color:#fff;border-color:var(--accent);" onclick="prosesSimpanPinBaru()">Simpan PIN Baru</button>
-        <button type="button" class="btn btn-outline" onclick="tutupModalReset()">Batal</button>
-      </div>
+      <form id="formChatbotLimo">
+        <input id="inputChatbotLimo" type="text" placeholder="Tulis pertanyaan..." autocomplete="off" />
+        <button id="btnKirimChatbotLimo" type="submit">Kirim</button>
+      </form>
     </div>
+    <button id="btnToggleChatbotLimo" type="button">Chat Layanan Limo</button>
   </div>
 
-  <nav class="bottom-nav">
-    <button type="button" id="nav-etalase" class="nav-btn active" onclick="pindahTab('etalase')">Etalase</button>
-    <button type="button" id="nav-kelola" class="nav-btn" onclick="pindahTab('kelola')">Kelola Toko</button>
-    <button type="button" id="nav-keranjang" class="nav-btn" onclick="pindahTab('keranjang')">Keranjang (<span id="badgeKeranjang">0</span>)</button>
-  </nav>
-
   <script>
-    const STORAGE_KEY = "limostore_v2_cache";
-    const KUNCI_INGATAN_KEY = "limostore_v2_kunci_toko";
+    (function () {
+      const STORAGE_PRODUK = "limo_marketplace_produk_v2";
+      const STORAGE_KERANJANG = "limo_marketplace_keranjang_v2";
 
-    let stateData = { produk: [], pesanan: [] };
-    let keranjang = [];
-    let kelurahanAktif = "Semua";
-    let sedangMemuat = false;
+      const produkBawaan = [
+        {
+          id: 101,
+          nama: "Sabun Cuci Piring Lerak 1 Liter",
+          toko: "UMKM Limo Berkah",
+          kelurahan: "Kel. Limo",
+          harga: 31500,
+          stok: 25,
+          pin: "1234",
+          foto: ""
+        },
+        {
+          id: 102,
+          nama: "Kuliner & Camilan Khas Meruyung",
+          toko: "Dapur Meruyung",
+          kelurahan: "Kel. Meruyung",
+          harga: 18000,
+          stok: 20,
+          pin: "1234",
+          foto: ""
+        },
+        {
+          id: 103,
+          nama: "Kerudung & Busana Harian Grogol",
+          toko: "Griya Busana Grogol",
+          kelurahan: "Kel. Grogol",
+          harga: 45000,
+          stok: 15,
+          pin: "1234",
+          foto: ""
+        },
+        {
+          id: 104,
+          nama: "Kopi & Minuman Segar Krukut",
+          toko: "Kedai Krukut",
+          kelurahan: "Kel. Krukut",
+          harga: 15000,
+          stok: 30,
+          pin: "1234",
+          foto: ""
+        }
+      ];
 
-    function rupiah(angka = 0) {
-      return "Rp" + Number(angka || 0).toLocaleString("id-ID");
-    }
-
-    function escapeHtml(teks = "") {
-      return String(teks)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function normalisasiNomorWa(nomor = "") {
-      let bersih = String(nomor || "").replace(/[^0-9]/g, "");
-      if (!bersih) return "6281200000000";
-      if (bersih.startsWith("0")) bersih = "62" + bersih.slice(1);
-      return bersih;
-    }
-
-    function buatLinkWaPesanan(items = [], dataPesanan = {}) {
-      const itemPertama = items[0];
-      const produkTerkait = (stateData.produk || []).find((p) => p.id === itemPertama?.id);
-      const nomorTujuan = normalisasiNomorWa(produkTerkait?.wa || "6281200000000");
-
-      const daftarItem = items
-        .map(
-          (i, idx) =>
-            `${idx + 1}. ${i.nama} (${i.qty}x) = ${rupiah(Number(i.harga || 0) * Number(i.qty || 0))}`
-        )
-        .join("\n");
-
-      const isiPesan = [
-        `Halo *${produkTerkait?.penjual || "Penjual LimoStore"}*, saya ingin memesan dari *LimoStore UMKM Kecamatan Limo*:`,
-        "",
-        `ID Pesanan: *${dataPesanan.id || "-"}*`,
-        `Nama Pembeli: ${dataPesanan.pembeli || "-"}`,
-        `Alamat: ${dataPesanan.alamat || "-"}`,
-        dataPesanan.catatan ? `Catatan: ${dataPesanan.catatan}` : "",
-        "",
-        "Rincian Pesanan:",
-        daftarItem,
-        "",
-        `Total Pembayaran: *${rupiah(dataPesanan.total || 0)}*`
-      ]
-        .filter(Boolean)
-        .join("\n");
-
-      return `https://wa.me/${nomorTujuan}?text=${encodeURIComponent(isiPesan)}`;
-    }
-
-    function ambilKunciIngatan() {
-      try {
-        return JSON.parse(localStorage.getItem(KUNCI_INGATAN_KEY) || "{}");
-      } catch {
-        return {};
+      function muatProduk() {
+        try {
+          const raw = localStorage.getItem(STORAGE_PRODUK);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          }
+        } catch (_e) {}
+        simpanProduk(produkBawaan);
+        return produkBawaan.slice();
       }
-    }
 
-    function simpanKunciIngatan(idProduk, kunci) {
-      const peta = ambilKunciIngatan();
-      if (kunci) {
-        peta[idProduk] = kunci;
-      } else {
-        delete peta[idProduk];
+      function simpanProduk(list) {
+        try {
+          localStorage.setItem(STORAGE_PRODUK, JSON.stringify(list));
+        } catch (_e) {
+          alert("Penyimpanan browser penuh. Gunakan foto dengan ukuran lebih kecil.");
+        }
       }
-      localStorage.setItem(KUNCI_INGATAN_KEY, JSON.stringify(peta));
-    }
 
-    function mintaKunciToko(idProduk, namaProduk) {
-      const peta = ambilKunciIngatan();
-      const tersimpan = peta[idProduk] || "";
-      const input = prompt(
-        `Masukkan PIN / Kunci Khusus Toko untuk "${namaProduk}":`,
-        tersimpan
-      );
-      if (input === null) return null;
-      const bersih = input.trim();
-      if (bersih) {
-        simpanKunciIngatan(idProduk, bersih);
+      function muatKeranjang() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KERANJANG);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) return parsed;
+          }
+        } catch (_e) {}
+        return [];
       }
-      return bersih;
-    }
 
-    function renderSemuaTampilan() {
-      renderKatalog();
-      renderKelola();
-      renderPesanan();
-      renderKeranjang();
-    }
-
-    async function muatUlangData() {
-      if (sedangMemuat) return;
-      sedangMemuat = true;
-
-      const statusEl = document.getElementById("statusTeks");
-      const btnEl = document.getElementById("btnMuatUlang");
-      if (btnEl) {
-        btnEl.disabled = true;
-        btnEl.textContent = "Memuat...";
+      function simpanKeranjang(list) {
+        try {
+          localStorage.setItem(STORAGE_KERANJANG, JSON.stringify(list));
+        } catch (_e) {}
       }
-      statusEl.textContent = "Menyinkronkan data terbaru dari LimoStore...";
 
-      try {
-        const res = await fetch(`/api/limostore-v2/data?_=${Date.now()}`, {
-          cache: "no-store"
+      function formatRp(angka) {
+        return "Rp " + Number(angka || 0).toLocaleString("id-ID");
+      }
+
+      let produkList = muatProduk();
+      let keranjangList = muatKeranjang();
+      let filterKelurahan = "Semua Kelurahan";
+      let kataCari = "";
+      let fotoUploadDataUrl = "";
+      let idEditAktif = null;
+
+      const inputCari = document.getElementById("inputCariProduk");
+      const barKelurahan = document.getElementById("barKelurahan");
+      const tabEtalase = document.getElementById("tabEtalase");
+      const tabKelola = document.getElementById("tabKelola");
+      const tabKeranjang = document.getElementById("tabKeranjang");
+      const sectionEtalase = document.getElementById("sectionEtalase");
+      const sectionKelola = document.getElementById("sectionKelola");
+      const sectionKeranjang = document.getElementById("sectionKeranjang");
+      const gridEtalase = document.getElementById("gridEtalase");
+      const daftarKelolaToko = document.getElementById("daftarKelolaToko");
+      const daftarKeranjang = document.getElementById("daftarKeranjang");
+      const ringkasanKeranjang = document.getElementById("ringkasanKeranjang");
+
+      const formProduk = document.getElementById("formProdukToko");
+      const inputNama = document.getElementById("inputNamaProduk");
+      const inputToko = document.getElementById("inputNamaToko");
+      const selectKel = document.getElementById("selectKelurahan");
+      const inputHarga = document.getElementById("inputHargaProduk");
+      const inputStok = document.getElementById("inputStokProduk");
+      const inputPin = document.getElementById("inputPinToko");
+      const inputFoto = document.getElementById("inputFotoProduk");
+      const statusFoto = document.getElementById("statusFotoProduk");
+      const previewFoto = document.getElementById("previewFotoProduk");
+
+      function bukaTab(namaTab) {
+        tabEtalase.classList.toggle("aktif", namaTab === "etalase");
+        tabKelola.classList.toggle("aktif", namaTab === "kelola");
+        tabKeranjang.classList.toggle("aktif", namaTab === "keranjang");
+
+        sectionEtalase.classList.toggle("sembunyi", namaTab !== "etalase");
+        sectionKelola.classList.toggle("sembunyi", namaTab !== "kelola");
+        sectionKeranjang.classList.toggle("sembunyi", namaTab !== "keranjang");
+
+        if (namaTab === "etalase") renderEtalase();
+        if (namaTab === "kelola") renderKelolaToko();
+        if (namaTab === "keranjang") renderKeranjang();
+      }
+
+      function perbaruiTombolKeranjang() {
+        const totalItem = keranjangList.reduce((acc, item) => acc + item.qty, 0);
+        tabKeranjang.textContent = "Keranjang (" + totalItem + ")";
+      }
+
+      function renderEtalase() {
+        const hasil = produkList.filter(function (p) {
+          const cocokKel = filterKelurahan === "Semua Kelurahan" || p.kelurahan === filterKelurahan;
+          const q = kataCari.toLowerCase();
+          const cocokCari =
+            !q ||
+            p.nama.toLowerCase().includes(q) ||
+            p.toko.toLowerCase().includes(q) ||
+            p.kelurahan.toLowerCase().includes(q);
+          return cocokKel && cocokCari;
         });
-        const json = await res.json();
-        if (res.ok && json.ok) {
-          stateData.produk = json.produk || [];
-          stateData.pesanan = json.pesanan || [];
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(stateData));
-          statusEl.textContent = `Terhubung ke Etalase UMKM Kecamatan Limo (${stateData.produk.length} produk aktif)`;
-          renderSemuaTampilan();
+
+        if (hasil.length === 0) {
+          gridEtalase.innerHTML =
+            '<div class="panel-box" style="grid-column:1/-1;">Belum ada produk untuk filter <b>' +
+            filterKelurahan +
+            "</b>. Silakan pilih kelurahan lain atau tambahkan produk di tab <b>Kelola Toko</b>.</div>";
           return;
         }
-        throw new Error(json.error || "Gagal memuat data");
-      } catch (err) {
-        const cache = localStorage.getItem(STORAGE_KEY);
-        if (cache) {
-          stateData = JSON.parse(cache);
-        }
-        statusEl.textContent = `Mode cadangan lokal (${err.message})`;
-        renderSemuaTampilan();
-      } finally {
-        sedangMemuat = false;
-        if (btnEl) {
-          btnEl.disabled = false;
-          btnEl.textContent = "Muat Ulang";
-        }
-      }
-    }
 
-    function pindahTab(namaTab) {
-      ["etalase", "kelola", "keranjang"].forEach((t) => {
-        document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== namaTab);
-        document.getElementById(`nav-${t}`).classList.toggle("active", t === namaTab);
-      });
-      if (namaTab === "keranjang") {
-        renderKeranjang();
-        renderPesanan();
-      } else if (namaTab === "kelola") {
-        renderKelola();
-      } else {
-        renderKatalog();
-      }
-    }
+        gridEtalase.innerHTML = hasil
+          .map(function (p) {
+            const mediaHtml = p.foto
+              ? '<img class="produk-foto" src="' + p.foto + '" alt="' + p.nama + '" />'
+              : '<div class="produk-placeholder">' + p.nama + "</div>";
+            return (
+              '<article class="produk-card">' +
+              mediaHtml +
+              '<div class="produk-body">' +
+              '<span class="badge-kel">' + p.kelurahan + "</span>" +
+              '<h3 class="produk-nama">' + p.nama + "</h3>" +
+              '<div class="produk-toko">Toko: ' + p.toko + " | Stok: " + p.stok + "</div>" +
+              '<div class="produk-harga">' + formatRp(p.harga) + "</div>" +
+              '<button type="button" class="btn-utama" data-beli="' + p.id + '">+ Tambah ke Keranjang</button>' +
+              "</div>" +
+              "</article>"
+            );
+          })
+          .join("");
 
-    function pilihKelurahan(kel, btnEl) {
-      kelurahanAktif = kel;
-      document.querySelectorAll("#filterKelurahan .chip").forEach((c) => c.classList.remove("active"));
-      if (btnEl) btnEl.classList.add("active");
-      renderKatalog();
-    }
-
-    function renderGambarProduk(p) {
-      if (p.foto) {
-        return `<img src="${escapeHtml(p.foto)}" alt="${escapeHtml(p.nama)}" class="produk-img-1x1" />`;
-      }
-      return `<div class="img-placeholder-1x1" aria-hidden="true">🛍️</div>`;
-    }
-
-    function renderKatalog() {
-      const q = (document.getElementById("cariInput").value || "").trim().toLowerCase();
-      const wadah = document.getElementById("daftarKatalog");
-
-      const list = (stateData.produk || []).filter((p) => {
-        const cocokKel = kelurahanAktif === "Semua" || p.kelurahan === kelurahanAktif;
-        const cocokCari =
-          !q ||
-          String(p.nama || "").toLowerCase().includes(q) ||
-          String(p.penjual || "").toLowerCase().includes(q) ||
-          String(p.kategori || "").toLowerCase().includes(q) ||
-          String(p.deskripsi || "").toLowerCase().includes(q);
-        return cocokKel && cocokCari;
-      });
-
-      if (!list.length) {
-        wadah.innerHTML = `<p>Tidak ada produk yang cocok dengan filter saat ini.</p>`;
-        return;
-      }
-
-      wadah.innerHTML = list
-        .map(
-          (p) => `
-          <article class="card">
-            <div>
-              ${renderGambarProduk(p)}
-              <div class="badge-row" style="margin-top:8px;">
-                <span>Kel. ${escapeHtml(p.kelurahan || "Limo")}</span>
-                <span>Stok: ${Number(p.stok || 0)}</span>
-              </div>
-              <h3 class="produk-nama">${escapeHtml(p.nama)}</h3>
-              <div class="produk-harga">${rupiah(p.harga)}</div>
-              <div class="produk-meta">${escapeHtml(p.penjual || "")}</div>
-              ${p.deskripsi ? `<div class="produk-meta">${escapeHtml(p.deskripsi)}</div>` : ""}
-            </div>
-            <button
-              type="button"
-              class="btn btn-primary"
-              ${Number(p.stok || 0) <= 0 ? "disabled" : ""}
-              onclick="tambahKeKeranjang('${escapeHtml(p.id)}')"
-            >
-              ${Number(p.stok || 0) > 0 ? "+ Masukkan Keranjang" : "Stok Habis"}
-            </button>
-          </article>
-        `
-        )
-        .join("");
-    }
-
-    function renderKelola() {
-      const wadah = document.getElementById("daftarKelola");
-      const list = stateData.produk || [];
-      if (!list.length) {
-        wadah.innerHTML = `<p>Belum ada produk terdaftar.</p>`;
-        return;
-      }
-
-      wadah.innerHTML = list
-        .map(
-          (p) => `
-          <article class="card">
-            <div>
-              ${renderGambarProduk(p)}
-              <div class="badge-row" style="margin-top:8px;">
-                <span>Kel. ${escapeHtml(p.kelurahan || "Limo")}</span>
-                <span>Stok: ${Number(p.stok || 0)}</span>
-              </div>
-              <h3 class="produk-nama">${escapeHtml(p.nama)} ${p.terkunci ? "🔒" : ""}</h3>
-              <div class="produk-harga">${rupiah(p.harga)}</div>
-              <div class="produk-meta">${escapeHtml(p.penjual || "")}</div>
-            </div>
-            <div class="actions">
-              <button type="button" class="qty-btn" title="Kurangi Stok" onclick="ubahStokCepat('${escapeHtml(p.id)}', -1)">-</button>
-              <button type="button" class="qty-btn" title="Tambah Stok" onclick="ubahStokCepat('${escapeHtml(p.id)}', 1)">+</button>
-              <button type="button" class="btn btn-outline" onclick="editProduk('${escapeHtml(p.id)}')">Edit</button>
-              <button type="button" class="btn btn-outline" onclick="lupaPinToko('${escapeHtml(p.id)}')">Lupa PIN</button>
-              <button type="button" class="btn btn-danger" onclick="hapusProduk('${escapeHtml(p.id)}')">Hapus</button>
-            </div>
-          </article>
-        `
-        )
-        .join("");
-    }
-
-    function handlePilihFoto(event) {
-      const file = event.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        const img = new Image();
-        img.onload = () => {
-          const ukuran = 600;
-          const canvas = document.createElement("canvas");
-          canvas.width = ukuran;
-          canvas.height = ukuran;
-          const ctx = canvas.getContext("2d");
-          ctx.fillStyle = "#ffffff";
-          ctx.fillRect(0, 0, ukuran, ukuran);
-
-          const pad = 24;
-          const area = ukuran - pad * 2;
-          const rasio = Math.min(area / img.width, area / img.height);
-          const w = Math.round(img.width * rasio);
-          const h = Math.round(img.height * rasio);
-          const x = Math.round((ukuran - w) / 2);
-          const y = Math.round((ukuran - h) / 2);
-
-          ctx.drawImage(img, x, y, w, h);
-          const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
-          document.getElementById("fotoDataUrl").value = dataUrl;
-          const prev = document.getElementById("previewFoto");
-          prev.src = dataUrl;
-          prev.classList.remove("hidden");
-        };
-        img.src = String(reader.result || "");
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function resetFormProduk() {
-      document.getElementById("formProduk").reset();
-      document.getElementById("editIdProduk").value = "";
-      document.getElementById("fotoDataUrl").value = "";
-      document.getElementById("judulFormProduk").textContent = "Tambah Produk Baru";
-      const prev = document.getElementById("previewFoto");
-      prev.src = "";
-      prev.classList.add("hidden");
-    }
-
-    function editProduk(idProduk) {
-      const p = (stateData.produk || []).find((item) => item.id === idProduk);
-      if (!p) return;
-      document.getElementById("editIdProduk").value = p.id;
-      document.getElementById("namaProduk").value = p.nama || "";
-      document.getElementById("hargaProduk").value = p.harga || 0;
-      document.getElementById("stokProduk").value = p.stok || 0;
-      document.getElementById("kelurahanProduk").value = p.kelurahan || "Limo";
-      document.getElementById("kategoriProduk").value = p.kategori || "Kebutuhan Rumah Tangga";
-      document.getElementById("penjualProduk").value = p.penjual || "";
-      document.getElementById("waProduk").value = p.wa || "";
-      document.getElementById("deskripsiProduk").value = p.deskripsi || "";
-      document.getElementById("fotoDataUrl").value = p.foto || "";
-      document.getElementById("kunciTokoInput").value = ambilKunciIngatan()[p.id] || "";
-      document.getElementById("judulFormProduk").textContent = `Edit Produk: ${p.nama}`;
-
-      const prev = document.getElementById("previewFoto");
-      if (p.foto) {
-        prev.src = p.foto;
-        prev.classList.remove("hidden");
-      } else {
-        prev.src = "";
-        prev.classList.add("hidden");
-      }
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    async function simpanProduk(event) {
-      event.preventDefault();
-      const idEdit = document.getElementById("editIdProduk").value.trim();
-      const payload = {
-        nama: document.getElementById("namaProduk").value.trim(),
-        harga: Number(document.getElementById("hargaProduk").value || 0),
-        stok: Number(document.getElementById("stokProduk").value || 0),
-        kelurahan: document.getElementById("kelurahanProduk").value,
-        kategori: document.getElementById("kategoriProduk").value.trim(),
-        penjual: document.getElementById("penjualProduk").value.trim(),
-        wa: document.getElementById("waProduk").value.trim() || "6281200000000",
-        foto: document.getElementById("fotoDataUrl").value.trim(),
-        deskripsi: document.getElementById("deskripsiProduk").value.trim(),
-        kunciToko: document.getElementById("kunciTokoInput").value.trim()
-      };
-
-      try {
-        if (idEdit) {
-          const kunci = payload.kunciToko || mintaKunciToko(idEdit, payload.nama);
-          if (kunci === null) return;
-          const res = await fetch(`/api/limostore-v2/produk/${encodeURIComponent(idEdit)}`, {
-            method: "PUT",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ ...payload, kunciToko: kunci })
+        gridEtalase.querySelectorAll("button[data-beli]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const id = Number(this.getAttribute("data-beli"));
+            const prod = produkList.find((x) => x.id === id);
+            if (!prod) return;
+            const ada = keranjangList.find((x) => x.id === id);
+            if (ada) {
+              ada.qty += 1;
+            } else {
+              keranjangList.push({
+                id: prod.id,
+                nama: prod.nama,
+                toko: prod.toko,
+                harga: prod.harga,
+                qty: 1
+              });
+            }
+            simpanKeranjang(keranjangList);
+            perbaruiTombolKeranjang();
           });
-          const json = await res.json();
-          if (!res.ok || !json.ok) {
-            alert(json.error || "Gagal memperbarui produk.");
-            return;
+        });
+      }
+
+      function renderKelolaToko() {
+        if (produkList.length === 0) {
+          daftarKelolaToko.innerHTML = "<p>Belum ada produk terdaftar.</p>";
+          return;
+        }
+
+        daftarKelolaToko.innerHTML = produkList
+          .map(function (p) {
+            return (
+              '<div class="toko-item">' +
+              "<div>" +
+              '<div style="font-weight:800;font-size:16px;">' + p.nama + "</div>" +
+              '<div style="font-size:14px;color:#374151;">' +
+              p.toko + " | " + p.kelurahan + " | " + formatRp(p.harga) + " | Stok: " + p.stok +
+              "</div>" +
+              "</div>" +
+              '<div class="aksi-grup">' +
+              '<button type="button" class="btn-kuning" data-edit="' + p.id + '">Edit (PIN)</button>' +
+              '<button type="button" class="btn-hapus" data-hapus="' + p.id + '">Hapus (PIN)</button>' +
+              "</div>" +
+              "</div>"
+            );
+          })
+          .join("");
+
+        daftarKelolaToko.querySelectorAll("button[data-edit]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const id = Number(this.getAttribute("data-edit"));
+            const prod = produkList.find((x) => x.id === id);
+            if (!prod) return;
+            const pinCek = prompt("Masukkan PIN Toko untuk mengedit produk '" + prod.nama + "':");
+            if (pinCek === null) return;
+            if (pinCek.trim() !== String(prod.pin)) {
+              alert("PIN Toko salah! Produk tetap aman dan tidak dapat diubah.");
+              return;
+            }
+            idEditAktif = prod.id;
+            inputNama.value = prod.nama;
+            inputToko.value = prod.toko;
+            selectKel.value = prod.kelurahan;
+            inputHarga.value = prod.harga;
+            inputStok.value = prod.stok;
+            inputPin.value = prod.pin;
+            fotoUploadDataUrl = prod.foto || "";
+            if (fotoUploadDataUrl) {
+              previewFoto.src = fotoUploadDataUrl;
+              previewFoto.style.display = "block";
+              statusFoto.textContent = "Foto tersimpan siap dipakai";
+            } else {
+              previewFoto.style.display = "none";
+              statusFoto.textContent = "Belum ada foto dipilih";
+            }
+            inputNama.focus();
+          });
+        });
+
+        daftarKelolaToko.querySelectorAll("button[data-hapus]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const id = Number(this.getAttribute("data-hapus"));
+            const idx = produkList.findIndex((x) => x.id === id);
+            if (idx === -1) return;
+            const prod = produkList[idx];
+            const pinCek = prompt("Masukkan PIN Toko untuk menghapus produk '" + prod.nama + "':");
+            if (pinCek === null) return;
+            if (pinCek.trim() !== String(prod.pin)) {
+              alert("PIN Toko salah! Produk tetap aman dan tidak terhapus.");
+              return;
+            }
+            produkList.splice(idx, 1);
+            simpanProduk(produkList);
+            renderKelolaToko();
+            renderEtalase();
+          });
+        });
+      }
+
+      function renderKeranjang() {
+        if (keranjangList.length === 0) {
+          daftarKeranjang.innerHTML = "<p>Keranjang masih kosong. Silakan pilih produk di tab <b>Etalase</b>.</p>";
+          ringkasanKeranjang.innerHTML = "";
+          return;
+        }
+
+        daftarKeranjang.innerHTML = keranjangList
+          .map(function (item) {
+            return (
+              '<div class="keranjang-item">' +
+              "<div>" +
+              '<div style="font-weight:800;">' + item.nama + "</div>" +
+              '<div style="font-size:14px;color:#374151;">' +
+              item.toko + " | " + formatRp(item.harga) + " x " + item.qty +
+              "</div>" +
+              "</div>" +
+              '<div class="aksi-grup">' +
+              '<button type="button" class="btn-kuning" data-kurang="' + item.id + '">-</button>' +
+              '<button type="button" class="btn-kuning" data-tambah="' + item.id + '">+</button>' +
+              '<button type="button" class="btn-hapus" data-buang="' + item.id + '">Hapus</button>' +
+              "</div>" +
+              "</div>"
+            );
+          })
+          .join("");
+
+        const totalHarga = keranjangList.reduce((sum, item) => sum + item.harga * item.qty, 0);
+        ringkasanKeranjang.innerHTML =
+          '<div>Total Belanja: ' + formatRp(totalHarga) + "</div>" +
+          '<button type="button" id="btnKosongkanKeranjang" class="btn-kuning" style="margin-top:10px;">Kosongkan Keranjang</button>';
+
+        daftarKeranjang.querySelectorAll("button[data-tambah]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const id = Number(this.getAttribute("data-tambah"));
+            const it = keranjangList.find((x) => x.id === id);
+            if (it) it.qty += 1;
+            simpanKeranjang(keranjangList);
+            perbaruiTombolKeranjang();
+            renderKeranjang();
+          });
+        });
+
+        daftarKeranjang.querySelectorAll("button[data-kurang]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const id = Number(this.getAttribute("data-kurang"));
+            const idx = keranjangList.findIndex((x) => x.id === id);
+            if (idx === -1) return;
+            keranjangList[idx].qty -= 1;
+            if (keranjangList[idx].qty <= 0) keranjangList.splice(idx, 1);
+            simpanKeranjang(keranjangList);
+            perbaruiTombolKeranjang();
+            renderKeranjang();
+          });
+        });
+
+        daftarKeranjang.querySelectorAll("button[data-buang]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const id = Number(this.getAttribute("data-buang"));
+            keranjangList = keranjangList.filter((x) => x.id !== id);
+            simpanKeranjang(keranjangList);
+            perbaruiTombolKeranjang();
+            renderKeranjang();
+          });
+        });
+
+        const btnKosong = document.getElementById("btnKosongkanKeranjang");
+        if (btnKosong) {
+          btnKosong.addEventListener("click", function () {
+            keranjangList = [];
+            simpanKeranjang(keranjangList);
+            perbaruiTombolKeranjang();
+            renderKeranjang();
+          });
+        }
+      }
+
+      // Kompres & baca foto produk sebelum disimpan ke localStorage
+      inputFoto.addEventListener("change", function () {
+        const file = this.files && this.files[0];
+        if (!file) return;
+        statusFoto.textContent = "Memproses foto: " + file.name;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          const img = new Image();
+          img.onload = function () {
+            const maxW = 480;
+            const skala = img.width > maxW ? maxW / img.width : 1;
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * skala);
+            canvas.height = Math.round(img.height * skala);
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            fotoUploadDataUrl = canvas.toDataURL("image/jpeg", 0.78);
+            previewFoto.src = fotoUploadDataUrl;
+            previewFoto.style.display = "block";
+            statusFoto.textContent = "Foto siap diunggah: " + file.name;
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      formProduk.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const nama = inputNama.value.trim();
+        const toko = inputToko.value.trim();
+        const kelurahan = selectKel.value;
+        const harga = parseInt(inputHarga.value || "0", 10);
+        const stok = parseInt(inputStok.value || "1", 10);
+        const pin = inputPin.value.trim();
+
+        if (!nama || !toko || !pin || harga <= 0) {
+          alert("Lengkapi nama produk, nama toko, harga, dan PIN keamanan toko.");
+          return;
+        }
+
+        if (idEditAktif !== null) {
+          const idx = produkList.findIndex((x) => x.id === idEditAktif);
+          if (idx !== -1) {
+            produkList[idx] = {
+              id: idEditAktif,
+              nama,
+              toko,
+              kelurahan,
+              harga,
+              stok,
+              pin,
+              foto: fotoUploadDataUrl
+            };
           }
-          stateData.produk = json.produk || stateData.produk;
+          idEditAktif = null;
         } else {
-          const res = await fetch("/api/limostore-v2/produk", {
+          produkList.unshift({
+            id: Date.now(),
+            nama,
+            toko,
+            kelurahan,
+            harga,
+            stok,
+            pin,
+            foto: fotoUploadDataUrl
+          });
+        }
+
+        simpanProduk(produkList);
+        formProduk.reset();
+        inputStok.value = "10";
+        fotoUploadDataUrl = "";
+        previewFoto.style.display = "none";
+        statusFoto.textContent = "Belum ada foto dipilih";
+        renderKelolaToko();
+        bukaTab("etalase");
+      });
+
+      barKelurahan.querySelectorAll("button[data-kel]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          filterKelurahan = this.getAttribute("data-kel");
+          barKelurahan.querySelectorAll("button[data-kel]").forEach(function (b) {
+            b.classList.toggle("aktif", b === btn);
+          });
+          bukaTab("etalase");
+        });
+      });
+
+      inputCari.addEventListener("input", function () {
+        kataCari = this.value.trim();
+        bukaTab("etalase");
+      });
+
+      tabEtalase.addEventListener("click", function () { bukaTab("etalase"); });
+      tabKelola.addEventListener("click", function () { bukaTab("kelola"); });
+      tabKeranjang.addEventListener("click", function () { bukaTab("keranjang"); });
+
+      perbaruiTombolKeranjang();
+      renderEtalase();
+
+      // Chat Bot Layanan Limo
+      const btnToggle = document.getElementById("btnToggleChatbotLimo");
+      const btnTutup = document.getElementById("btnTutupChatbotLimo");
+      const panel = document.getElementById("panelChatbotLimo");
+      const formChat = document.getElementById("formChatbotLimo");
+      const inputChat = document.getElementById("inputChatbotLimo");
+      const riwayatChat = document.getElementById("riwayatChatbotLimo");
+
+      btnToggle.addEventListener("click", function () {
+        const buka = panel.style.display === "block";
+        panel.style.display = buka ? "none" : "block";
+        if (!buka) inputChat.focus();
+      });
+
+      btnTutup.addEventListener("click", function () {
+        panel.style.display = "none";
+      });
+
+      function tambahPesanChat(teks, dariUser) {
+        const div = document.createElement("div");
+        div.style.padding = "8px 10px";
+        div.style.borderRadius = "9px";
+        div.style.whiteSpace = "pre-wrap";
+        div.style.maxWidth = "90%";
+        if (dariUser) {
+          div.style.alignSelf = "flex-end";
+          div.style.background = "#111827";
+          div.style.color = "#ffffff";
+        } else {
+          div.style.alignSelf = "flex-start";
+          div.style.background = "#fef08a";
+          div.style.color = "#111827";
+          div.style.border = "1px solid #ca8a04";
+        }
+        div.textContent = String(teks || "").replace(/\*\*/g, "");
+        riwayatChat.appendChild(div);
+        riwayatChat.scrollTop = riwayatChat.scrollHeight;
+        return div;
+      }
+
+      formChat.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const pesan = inputChat.value.trim();
+        if (!pesan) return;
+        tambahPesanChat(pesan, true);
+        inputChat.value = "";
+        const out = tambahPesanChat("Sedang memproses...", false);
+        try {
+          const res = await fetch("/api/arsitek-keajaiban", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
+            body: JSON.stringify({
+              mode: "chat-marketplace-limo",
+              prompt: pesan
+            })
           });
-          const json = await res.json();
-          if (!res.ok || !json.ok) {
-            alert(json.error || "Gagal menambah produk.");
-            return;
-          }
-          stateData.produk = json.produk || stateData.produk;
+          const data = await res.json();
+          const hasil = (data && (data.hasil || data.response || data.error)) || "Belum ada balasan.";
+          out.textContent = String(hasil).replace(/\*\*/g, "");
+        } catch (_err) {
+          out.textContent = "Server lokal belum merespons. Pastikan node app.js dan Ollama aktif.";
         }
-
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(stateData));
-        resetFormProduk();
-        renderKatalog();
-        renderKelola();
-        alert("Data produk berhasil disimpan!");
-      } catch (err) {
-        alert("Terjadi kesalahan: " + err.message);
-      }
-    }
-
-    async function ubahStokCepat(idProduk, delta) {
-      const p = (stateData.produk || []).find((item) => item.id === idProduk);
-      if (!p) return;
-      const stokBaru = Math.max(0, Number(p.stok || 0) + Number(delta || 0));
-      const kunci = p.terkunci ? mintaKunciToko(p.id, p.nama) : "";
-      if (kunci === null) return;
-
-      try {
-        const res = await fetch(`/api/limostore-v2/produk/${encodeURIComponent(idProduk)}`, {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ stok: stokBaru, kunciToko: kunci })
-        });
-        const json = await res.json();
-        if (!res.ok || !json.ok) {
-          alert(json.error || "Gagal mengubah stok.");
-          return;
-        }
-        stateData.produk = json.produk || stateData.produk;
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(stateData));
-        renderKatalog();
-        renderKelola();
-      } catch (err) {
-        alert("Gagal mengubah stok: " + err.message);
-      }
-    }
-
-    async function hapusProduk(idProduk) {
-      const p = (stateData.produk || []).find((item) => item.id === idProduk);
-      if (!p) return;
-      const yakin = confirm(`Hapus produk "${p.nama}"?`);
-      if (!yakin) return;
-
-      const kunci = p.terkunci ? mintaKunciToko(p.id, p.nama) : "";
-      if (kunci === null) return;
-
-      try {
-        const res = await fetch(`/api/limostore-v2/produk/${encodeURIComponent(idProduk)}`, {
-          method: "DELETE",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ kunciToko: kunci })
-        });
-        const json = await res.json();
-        if (!res.ok || !json.ok) {
-          alert(json.error || "Gagal menghapus produk.");
-          return;
-        }
-        stateData.produk = json.produk || stateData.produk;
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(stateData));
-        renderKatalog();
-        renderKelola();
-      } catch (err) {
-        alert("Gagal menghapus produk: " + err.message);
-      }
-    }
-
-    function tutupModalReset() {
-      document.getElementById("modalResetPin").classList.add("hidden");
-    }
-
-    function lupaPinToko(idProduk) {
-      const p = (stateData.produk || []).find((item) => item.id === idProduk);
-      if (!p) return;
-
-      document.getElementById("resetProdukId").value = p.id;
-      document.getElementById("judulModalReset").textContent = `Reset PIN: ${p.nama}`;
-      document.getElementById("subModalReset").textContent = `Penjual: ${p.penjual}`;
-      document.getElementById("resetWaInput").value = p.wa || "";
-      document.getElementById("resetPinBaruInput").value = "";
-      document.getElementById("modalResetPin").classList.remove("hidden");
-    }
-
-    async function prosesSimpanPinBaru() {
-      const idProduk = document.getElementById("resetProdukId").value;
-      const waKonfirmasi = document.getElementById("resetWaInput").value.trim();
-      const kunciBaru = document.getElementById("resetPinBaruInput").value.trim();
-
-      if (kunciBaru.length < 4) {
-        alert("PIN / Kunci baru minimal 4 karakter.");
-        return;
-      }
-
-      try {
-        const resKonfirm = await fetch("/api/limostore-v2/konfirmasi-reset-pin", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ id: idProduk, waKonfirmasi, kunciBaru })
-        });
-        const dataKonfirm = await resKonfirm.json().catch(() => ({}));
-        if (!resKonfirm.ok || !dataKonfirm.ok) {
-          alert(dataKonfirm.error || "Gagal memperbarui PIN toko.");
-          return;
-        }
-
-        simpanKunciIngatan(idProduk, kunciBaru);
-        stateData.produk = dataKonfirm.produk || stateData.produk;
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(stateData));
-        tutupModalReset();
-        renderKatalog();
-        renderKelola();
-        alert("PIN toko berhasil diperbarui!");
-      } catch (err) {
-        alert("Gagal menyimpan PIN baru: " + err.message);
-      }
-    }
-
-    function tambahKeKeranjang(idProduk) {
-      const p = (stateData.produk || []).find((item) => item.id === idProduk);
-      if (!p || Number(p.stok || 0) <= 0) return;
-
-      const ada = keranjang.find((item) => item.id === idProduk);
-      if (ada) {
-        if (ada.qty < Number(p.stok)) {
-          ada.qty += 1;
-        } else {
-          alert("Jumlah mencapai batas stok tersedia.");
-          return;
-        }
-      } else {
-        keranjang.push({ id: p.id, nama: p.nama, harga: Number(p.harga || 0), qty: 1 });
-      }
-      updateBadgeKeranjang();
-      renderKeranjang();
-    }
-
-    function updateBadgeKeranjang() {
-      const totalQty = keranjang.reduce((acc, item) => acc + item.qty, 0);
-      document.getElementById("badgeKeranjang").textContent = totalQty;
-    }
-
-    function renderKeranjang() {
-      const wadah = document.getElementById("isiKeranjang");
-      if (!keranjang.length) {
-        wadah.innerHTML = "Belum ada barang di keranjang.";
-        return;
-      }
-      const total = keranjang.reduce((acc, item) => acc + item.harga * item.qty, 0);
-      wadah.innerHTML =
-        keranjang
-          .map(
-            (item) => `
-            <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
-              <span>${escapeHtml(item.nama)} x${item.qty}</span>
-              <strong>${rupiah(item.harga * item.qty)}</strong>
-            </div>
-          `
-          )
-          .join("") + `<div style="margin-top:8px;font-weight:800;">Total: ${rupiah(total)}</div>`;
-    }
-
-    async function checkoutPesanan() {
-      if (!keranjang.length) {
-        alert("Keranjang masih kosong.");
-        return;
-      }
-      const pembeli = document.getElementById("namaPembeli").value.trim();
-      const alamat = document.getElementById("alamatPembeli").value.trim();
-      const catatan = document.getElementById("catatanPembeli").value.trim();
-      if (!pembeli || !alamat) {
-        alert("Nama pembeli dan alamat wajib diisi.");
-        return;
-      }
-
-      const itemsDiproses = [...keranjang];
-      const total = itemsDiproses.reduce((acc, item) => acc + item.harga * item.qty, 0);
-      const ringkasan = itemsDiproses.map((i) => `${i.nama} (${i.qty}x)`).join(", ");
-
-      try {
-        const res = await fetch("/api/limostore-v2/pesanan", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            pembeli,
-            alamat,
-            catatan,
-            items: itemsDiproses,
-            total,
-            ringkasan
-          })
-        });
-        const json = await res.json();
-        if (!res.ok || !json.ok) {
-          alert(json.error || "Gagal menyimpan pesanan.");
-          return;
-        }
-        stateData.produk = json.produk || stateData.produk;
-        stateData.pesanan = json.pesanan || stateData.pesanan;
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(stateData));
-        keranjang = [];
-        updateBadgeKeranjang();
-        renderKeranjang();
-        renderKatalog();
-        renderKelola();
-        renderPesanan();
-
-        const linkWa = buatLinkWaPesanan(itemsDiproses, {
-          id: json.pesananItem?.id || "",
-          pembeli,
-          alamat,
-          catatan,
-          total
-        });
-
-        const bukaWa = window.open(linkWa, "_blank", "noopener");
-        if (!bukaWa) {
-          window.location.href = linkWa;
-        }
-      } catch (err) {
-        alert("Gagal memproses pesanan: " + err.message);
-      }
-    }
-
-    function renderPesanan() {
-      const wadah = document.getElementById("daftarPesanan");
-      const list = stateData.pesanan || [];
-      if (!list.length) {
-        wadah.innerHTML = `<p style="color:var(--muted);">Belum ada pesanan tercatat.</p>`;
-        return;
-      }
-      wadah.innerHTML = list
-        .map(
-          (ord) => `
-          <div class="pesanan-card">
-            <div style="display:flex;justify-content:space-between;font-weight:700;">
-              <span>${escapeHtml(ord.id)} — ${escapeHtml(ord.pembeli)}</span>
-              <span>${rupiah(ord.total)}</span>
-            </div>
-            <div class="produk-meta">${escapeHtml(ord.tanggal || "")} • ${escapeHtml(ord.alamat || "")}</div>
-            ${ord.ringkasan ? `<div class="produk-meta">${escapeHtml(ord.ringkasan)}</div>` : ""}
-          </div>
-        `
-        )
-        .join("");
-    }
-
-    setTimeout(() => { const c = document.getElementById('cariInput'); if (c) c.value = ''; }, 150);
-    muatUlangData();
+        riwayatChat.scrollTop = riwayatChat.scrollHeight;
+      });
+    })();
   </script>
 </body>
 </html>

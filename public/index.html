@@ -3,80 +3,432 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portal Digital UMKM Kecamatan Limo</title>
-  <link rel="stylesheet" href="/studio-common.css" />
-  <script src="/studio-nav.js" defer></script>
+  <title>Beranda - Portal UMKM Kecamatan Limo</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #fef9c3;
+      color: #111827;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+    .topbar {
+      background: #fde047;
+      border-bottom: 2px solid #111827;
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      font-size: 18px;
+      font-weight: 800;
+      color: #111827;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      background: #fffef2;
+      color: #111827;
+      border: 1.5px solid #111827;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    .nav-btn.aktif,
+    .nav-btn:hover {
+      background: #111827;
+      color: #fef08a;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 96px;
+    }
+    .hero {
+      background: #fffef2;
+      border: 2px solid #111827;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+      line-height: 1.25;
+      font-weight: 900;
+    }
+    .hero p {
+      margin: 0 0 14px;
+      font-size: 16px;
+      color: #1f2937;
+    }
+    .wilayah-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .wilayah-pill {
+      background: #fef08a;
+      border: 1.5px solid #111827;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .grid-modul {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .kartu {
+      background: #fffef2;
+      border: 2px solid #111827;
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .kartu h2 {
+      margin: 0 0 6px;
+      font-size: 19px;
+      font-weight: 800;
+    }
+    .kartu p {
+      margin: 0;
+      font-size: 15px;
+      color: #374151;
+    }
+    .aksi-btn {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      background: #111827;
+      color: #fef08a;
+      border: 1.5px solid #111827;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .aksi-btn:hover {
+      background: #f59e0b;
+      color: #111827;
+    }
+    .prinsip-box {
+      background: #fef08a;
+      border: 2px solid #111827;
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .prinsip-box h2 {
+      margin: 0 0 10px;
+      font-size: 19px;
+      font-weight: 800;
+    }
+    .prinsip-list {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 15px;
+    }
+    .prinsip-list li {
+      margin-bottom: 6px;
+    }
+
+    /* Chat Bot Layanan */
+    #chatbotLimoWrapper {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 9999;
+    }
+    #btnToggleChatbotLimo {
+      background: #f59e0b;
+      color: #111827;
+      border: 2px solid #111827;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    }
+    #panelChatbotLimo {
+      display: none;
+      width: 320px;
+      max-width: calc(100vw - 32px);
+      background: #fef9c3;
+      color: #111827;
+      border: 2px solid #111827;
+      border-radius: 14px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+    }
+    .chat-header {
+      background: #fde047;
+      padding: 10px 12px;
+      border-bottom: 2px solid #111827;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    #btnTutupChatbotLimo {
+      background: #111827;
+      color: #fef08a;
+      border: none;
+      border-radius: 6px;
+      padding: 3px 9px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    #riwayatChatbotLimo {
+      height: 220px;
+      overflow-y: auto;
+      padding: 10px;
+      background: #fffef2;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
+    }
+    #formChatbotLimo {
+      display: flex;
+      gap: 6px;
+      padding: 8px;
+      background: #fef9c3;
+      border-top: 2px solid #111827;
+    }
+    #inputChatbotLimo {
+      flex: 1;
+      padding: 8px 10px;
+      font-size: 14px;
+      border: 1.5px solid #111827;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #111827;
+    }
+    #btnKirimChatbotLimo {
+      background: #111827;
+      color: #fef08a;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
 </head>
-<body style="margin: 0; background: #fefce8; color: #291d09; font-family: system-ui, -apple-system, sans-serif;">
-  <div class="portal-shell">
-    <nav id="portalUnifiedNav" class="portal-unified-nav" aria-label="Navigasi Utama Portal UMKM Kecamatan Limo">
-      <div class="portal-nav-inner">
-        <div class="portal-nav-brand">Portal UMKM Kecamatan Limo</div>
-        <div class="portal-nav-links">
-          <a href="/index.html" class="portal-nav-link is-active" aria-current="page">Beranda</a>
-          <a href="/kreasi.html" class="portal-nav-link">Kreasi AI Studio</a>
-          <a href="/drama.html" class="portal-nav-link">Studio Drama</a>
-          <a href="/animasi.html" class="portal-nav-link">Studio Animasi</a>
-          <a href="/musik.html" class="portal-nav-link">Studio Music Lab</a>
-          <a href="/marketplace-limo.html" class="portal-nav-link">Marketplace UMKM Limo</a>
-          <a href="/arsitek-keajaiban.html" class="portal-nav-link">Arsitek Keajaiban</a>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">Portal UMKM Kecamatan Limo</a>
+      <nav class="nav-group" aria-label="Navigasi Utama">
+        <a class="nav-btn aktif" href="/">Beranda</a>
+        <a class="nav-btn" href="/marketplace-limo.html">Marketplace UMKM Limo</a>
+        <a class="nav-btn" href="/kreasi.html">Kreasi AI Studio</a>
+        <a class="nav-btn" href="/drama.html">Studio Drama</a>
+        <a class="nav-btn" href="/animasi.html">Studio Animasi</a>
+        <a class="nav-btn" href="/musik.html">Studio Music Lab</a>
+        <a class="nav-btn" href="/arsitek.html">Arsitek Keajaiban</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Portal UMKM Kecamatan Limo</h1>
+      <p>
+        Pusat belanja produk lokal, pengelolaan toko, dan latihan pembuatan konten promosi usaha
+        yang berjalan langsung secara lokal di PC bersama asisten AI Ollama.
+      </p>
+      <div class="wilayah-strip">
+        <span class="wilayah-pill">Kel. Limo</span>
+        <span class="wilayah-pill">Kel. Meruyung</span>
+        <span class="wilayah-pill">Kel. Grogol</span>
+        <span class="wilayah-pill">Kel. Krukut</span>
+      </div>
+    </section>
+
+    <section class="grid-modul" aria-label="Daftar Modul">
+      <article class="kartu">
+        <div>
+          <h2>Marketplace UMKM Limo</h2>
+          <p>Jelajahi produk per kelurahan, kelola stok dengan PIN toko, unggah foto produk, dan atur keranjang belanja.</p>
+        </div>
+        <a class="aksi-btn" href="/marketplace-limo.html">Buka Marketplace</a>
+      </article>
+
+      <article class="kartu">
+        <div>
+          <h2>Kreasi AI Studio</h2>
+          <p>Susun ide promosi, caption produk, dan strategi jualan praktis untuk usaha lokal.</p>
+        </div>
+        <a class="aksi-btn" href="/kreasi.html">Buka Kreasi AI Studio</a>
+      </article>
+
+      <article class="kartu">
+        <div>
+          <h2>Studio Drama</h2>
+          <p>Buat naskah cerita promosi singkat dan dialog iklan yang mudah dipraktikkan di video pendek.</p>
+        </div>
+        <a class="aksi-btn" href="/drama.html">Buka Studio Drama</a>
+      </article>
+
+      <article class="kartu">
+        <div>
+          <h2>Studio Animasi</h2>
+          <p>Rancang alur adegan visual dan konsep animasi sederhana untuk mengenalkan produk UMKM.</p>
+        </div>
+        <a class="aksi-btn" href="/animasi.html">Buka Studio Animasi</a>
+      </article>
+
+      <article class="kartu">
+        <div>
+          <h2>Studio Music Lab</h2>
+          <p>Tulis lirik dan konsep jingle atau lagu semangat usaha yang ramah didengar.</p>
+        </div>
+        <a class="aksi-btn" href="/musik.html">Buka Studio Music Lab</a>
+      </article>
+
+      <article class="kartu">
+        <div>
+          <h2>Arsitek Keajaiban</h2>
+          <p>Ruang tanya jawab cepat untuk merancang ide usaha, materi pelatihan, dan solusi harian UMKM.</p>
+        </div>
+        <a class="aksi-btn" href="/arsitek.html">Buka Arsitek Keajaiban</a>
+      </article>
+    </section>
+
+    <section class="prinsip-box">
+      <h2>Belajar Berbagi Berkarya Bersama</h2>
+      <ul class="prinsip-list">
+        <li>Genggam bara api sampai jadi arang: tekun menyelesaikan langkah hingga tuntas.</li>
+        <li>Satu langkah selesai lebih berharga daripada banyak rencana yang belum dijalankan.</li>
+        <li>Dimana kakimu berpijak disitu langit kau junjung: jaga amanah dan manfaat bagi warga sekitar.</li>
+      </ul>
+    </section>
+  </main>
+
+  <div id="chatbotLimoWrapper">
+    <div id="panelChatbotLimo">
+      <div class="chat-header">
+        <span>Chat Layanan Limo</span>
+        <button id="btnTutupChatbotLimo" type="button">X</button>
+      </div>
+      <div id="riwayatChatbotLimo">
+        <div style="background:#fef08a;border:1px solid #ca8a04;border-radius:8px;padding:8px;">
+          Halo! Silakan tanya seputar produk UMKM Kecamatan Limo, kelurahan, atau cara memakai portal ini.
         </div>
       </div>
-    </nav>
-
-    <main style="max-width: 1120px; margin: 0 auto; padding: 8px 14px 32px;">
-      <section class="studio-card" style="padding: 24px; margin-bottom: 18px; background: #fffbeb; border: 1px solid rgba(146, 64, 14, 0.2); border-radius: 14px;">
-        <p style="margin: 0 0 6px; font-weight: 700; color: #92400e;">
-          Selamat Datang di Portal Digital UMKM Kecamatan Limo
-        </p>
-        <h1 style="margin: 0 0 10px; font-size: 1.65rem; line-height: 1.25; color: #291d09;">
-          Assalamu'alaikum &amp; Salam Karya untuk Warga Limo, Meruyung, Grogol, dan Krukut
-        </h1>
-        <p style="margin: 0; font-size: 1.02rem; line-height: 1.6; color: #4a3512;">
-          Silakan pilih menu di bagian atas untuk mulai meracik ide konten, naskah iklan, animasi, musik promosi, maupun etalase produk usaha Anda dengan langkah yang sederhana dan terarah.
-        </p>
-      </section>
-
-      <section class="studio-card" style="padding: 22px; background: #ffffff; border: 1px solid rgba(146, 64, 14, 0.16); border-radius: 14px;">
-        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px;">
-          <h2 style="margin: 0; font-size: 1.15rem; color: #291d09;">Kata-Kata Motivasi Hari Ini</h2>
-          <button type="button" id="btnGantiMotivasi" class="portal-nav-link" style="cursor: pointer;">
-            Ganti Motivasi
-          </button>
-        </div>
-
-        <blockquote id="teksMotivasiUtama" style="margin: 0 0 14px; padding: 14px 16px; border-left: 4px solid #92400e; background: #fffbeb; border-radius: 8px; font-size: 1.05rem; font-weight: 600; color: #3b2606;">
-          "Satu langkah kecil yang dikerjakan tuntas hari ini jauh lebih bernilai daripada rencana sempurna yang tertunda."
-        </blockquote>
-
-        <ul style="margin: 0; padding-left: 20px; line-height: 1.75; color: #3b2606; font-size: 0.98rem;">
-          <li><strong>Genggam Bara Api Sampai Jadi Arang:</strong> Proses membangun usaha dan belajar teknologi butuh ketekunan; jangan cepat menyerah di tengah jalan.</li>
-          <li><strong>Dimana Kakimu Berpijak Disitu Langit Kau Junjung:</strong> Jaga amanah, kejujuran, dan kualitas produk kebanggaan lingkungan sendiri.</li>
-          <li><strong>Riset, Buat, Jual, Ukur:</strong> Kenali kebutuhan pembeli, buat karya yang jujur, tawarkan dengan yakin, lalu ukur hasilnya untuk terus membaik.</li>
-        </ul>
-      </section>
-    </main>
+      <form id="formChatbotLimo">
+        <input id="inputChatbotLimo" type="text" placeholder="Tulis pertanyaan..." autocomplete="off" />
+        <button id="btnKirimChatbotLimo" type="submit">Kirim</button>
+      </form>
+    </div>
+    <button id="btnToggleChatbotLimo" type="button">Chat Layanan Limo</button>
   </div>
 
   <script>
     (function () {
-      const daftarMotivasi = [
-        '"Satu langkah kecil yang dikerjakan tuntas hari ini jauh lebih bernilai daripada rencana sempurna yang tertunda."',
-        '"Genggam bara api sampai jadi arang—ketekunan hari ini adalah pondasi rezeki dan kemandirian esok hari."',
-        '"Dimana kakimu berpijak disitu langit kau junjung—tumbuh bersama tetangga dan UMKM sekitar membuat langkah makin kuat."',
-        '"Tidak perlu langsung mahir semua sekaligus; cukup mulai dari satu produk, satu cerita, dan satu postingan yang tulus."'
-      ];
+      const btnToggle = document.getElementById("btnToggleChatbotLimo");
+      const btnTutup = document.getElementById("btnTutupChatbotLimo");
+      const panel = document.getElementById("panelChatbotLimo");
+      const form = document.getElementById("formChatbotLimo");
+      const input = document.getElementById("inputChatbotLimo");
+      const riwayat = document.getElementById("riwayatChatbotLimo");
 
-      let indeks = 0;
-      const tombol = document.getElementById("btnGantiMotivasi");
-      const kutipan = document.getElementById("teksMotivasiUtama");
+      if (!btnToggle || !btnTutup || !panel || !form || !input || !riwayat) return;
 
-      if (tombol && kutipan) {
-        tombol.addEventListener("click", function () {
-          indeks = (indeks + 1) % daftarMotivasi.length;
-          kutipan.textContent = daftarMotivasi[indeks];
-        });
+      btnToggle.addEventListener("click", function () {
+        const sedangBuka = panel.style.display === "block";
+        panel.style.display = sedangBuka ? "none" : "block";
+        if (!sedangBuka) input.focus();
+      });
+
+      btnTutup.addEventListener("click", function () {
+        panel.style.display = "none";
+      });
+
+      function tambahPesan(teks, dariUser) {
+        const div = document.createElement("div");
+        div.style.padding = "8px 10px";
+        div.style.borderRadius = "9px";
+        div.style.whiteSpace = "pre-wrap";
+        div.style.maxWidth = "90%";
+        if (dariUser) {
+          div.style.alignSelf = "flex-end";
+          div.style.background = "#111827";
+          div.style.color = "#ffffff";
+        } else {
+          div.style.alignSelf = "flex-start";
+          div.style.background = "#fef08a";
+          div.style.color = "#111827";
+          div.style.border = "1px solid #ca8a04";
+        }
+        div.textContent = String(teks || "").replace(/\*\*/g, "");
+        riwayat.appendChild(div);
+        riwayat.scrollTop = riwayat.scrollHeight;
+        return div;
       }
+
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const pesan = input.value.trim();
+        if (!pesan) return;
+
+        tambahPesan(pesan, true);
+        input.value = "";
+        const balasanEl = tambahPesan("Sedang memproses...", false);
+
+        try {
+          const res = await fetch("/api/arsitek-keajaiban", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              mode: "chat-marketplace-limo",
+              prompt: pesan
+            })
+          });
+          const data = await res.json();
+          const teksBalasan = (data && (data.hasil || data.response || data.error)) || "Belum ada balasan.";
+          balasanEl.textContent = String(teksBalasan).replace(/\*\*/g, "");
+        } catch (_err) {
+          balasanEl.textContent = "Server lokal belum merespons. Pastikan node app.js dan Ollama aktif.";
+        }
+        riwayat.scrollTop = riwayat.scrollHeight;
+      });
     })();
   </script>
 </body>

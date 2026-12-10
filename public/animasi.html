@@ -3,261 +3,454 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Studio Animasi UMKM</title>
-  <link rel="stylesheet" href="studio-common.css" />
+  <title>Studio Animasi - Portal UMKM Kecamatan Limo</title>
   <style>
-    :root {
-      --bg-lembut: #fffbeb;
-      --kartu: #ffffff;
-      --teks: #0f172a;
-      --muted: #475569;
-      --aksen: #d97706;
-      --aksen-gelap: #92400e;
-      --garis: #fde68a;
-      --hijau-bg: #dcfce7;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 12px 14px 32px;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg-lembut);
-      color: var(--teks);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #fef9c3;
+      color: #111827;
       font-size: 16px;
       line-height: 1.5;
     }
-
-    .box {
-      max-width: 640px;
+    .topbar {
+      background: #fde047;
+      border-bottom: 2px solid #111827;
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .topbar-inner {
+      max-width: 1120px;
       margin: 0 auto;
-      background: var(--kartu);
-      border: 2px solid var(--garis);
-      border-radius: 16px;
-      padding: 16px;
-      box-shadow: 0 3px 10px rgba(217, 119, 6, 0.08);
-    }
-
-    .top {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
       flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
-
-    .top-judul {
+    .brand {
       font-size: 18px;
       font-weight: 800;
-      color: var(--aksen-gelap);
+      color: #111827;
+      text-decoration: none;
+      white-space: nowrap;
     }
-
-    .status-api {
-      font-size: 12px;
-      font-weight: 700;
-      padding: 5px 10px;
+    .nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      background: #fffef2;
+      color: #111827;
+      border: 1.5px solid #111827;
       border-radius: 999px;
-      background: var(--hijau-bg);
-      color: #166534;
+      padding: 5px 11px;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.25;
+      white-space: nowrap;
     }
-
-    .btn {
-      min-height: 44px;
-      padding: 9px 15px;
-      border-radius: 12px;
-      border: none;
-      background: var(--aksen);
-      color: #ffffff;
+    .nav-btn.aktif,
+    .nav-btn:hover {
+      background: #111827;
+      color: #fef08a;
+    }
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px 16px 100px;
+    }
+    .kartu {
+      background: #fffef2;
+      border: 2px solid #111827;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .kartu h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      font-weight: 900;
+    }
+    .kartu p {
+      margin: 0 0 14px;
+      color: #374151;
+    }
+    .grid-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .field {
+      margin-bottom: 12px;
+    }
+    .field label {
+      display: block;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 5px;
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
       font-size: 15px;
+      font-family: inherit;
+      border: 1.5px solid #111827;
+      border-radius: 10px;
+      background: #ffffff;
+      color: #111827;
+    }
+    .field textarea {
+      min-height: 105px;
+      resize: vertical;
+    }
+    .bar-aksi {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .btn-utama {
+      background: #111827;
+      color: #fef08a;
+      border: 1.5px solid #111827;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-utama:hover {
+      background: #f59e0b;
+      color: #111827;
+    }
+    .btn-kedua {
+      background: #fde047;
+      color: #111827;
+      border: 1.5px solid #111827;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
     }
-
-    .btn:hover {
-      background: var(--aksen-gelap);
+    .hasil-box {
+      background: #fef08a;
+      border: 2px solid #111827;
+      border-radius: 14px;
+      padding: 16px;
+      white-space: pre-wrap;
+      font-size: 15px;
+      min-height: 140px;
     }
 
-    .btn-balik {
-      background: #fef3c7;
-      color: var(--aksen-gelap);
-      border: 1.5px solid var(--aksen);
+    /* Chat Bot Layanan */
+    #chatbotLimoWrapper {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 9999;
     }
-
-    .btn-kedua {
-      background: #f1f5f9;
-      color: var(--teks);
-      border: 1px solid #cbd5e1;
-    }
-
-    .preset-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-
-    .preset-btn {
-      min-height: 36px;
-      padding: 6px 10px;
+    #btnToggleChatbotLimo {
+      background: #f59e0b;
+      color: #111827;
+      border: 2px solid #111827;
       border-radius: 999px;
-      border: 1px solid var(--garis);
-      background: #fffbeb;
-      color: var(--aksen-gelap);
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    }
+    #panelChatbotLimo {
+      display: none;
+      width: 320px;
+      max-width: calc(100vw - 32px);
+      background: #fef9c3;
+      color: #111827;
+      border: 2px solid #111827;
+      border-radius: 14px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+    }
+    .chat-header {
+      background: #fde047;
+      padding: 10px 12px;
+      border-bottom: 2px solid #111827;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    #btnTutupChatbotLimo {
+      background: #111827;
+      color: #fef08a;
+      border: none;
+      border-radius: 6px;
+      padding: 3px 9px;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
     }
-
-    label {
-      display: block;
-      font-weight: 700;
-      margin: 10px 0 4px;
+    #riwayatChatbotLimo {
+      height: 220px;
+      overflow-y: auto;
+      padding: 10px;
+      background: #fffef2;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
       font-size: 14px;
     }
-
-    input[type="text"],
-    select,
-    textarea {
-      width: 100%;
-      min-height: 44px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1.5px solid #94a3b8;
-      font-size: 16px;
-      font-family: inherit;
-      background-color: #ffffff !important;
-      color: #0f172a !important;
-      -webkit-text-fill-color: #0f172a !important;
-      opacity: 1 !important;
-    }
-
-    textarea {
-      min-height: 92px;
-      resize: vertical;
-    }
-
-    .aksi-row {
+    #formChatbotLimo {
       display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 12px;
+      gap: 6px;
+      padding: 8px;
+      background: #fef9c3;
+      border-top: 2px solid #111827;
     }
-
-    .hasil {
-      margin-top: 12px;
-      padding: 12px;
-      border-radius: 12px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      white-space: pre-wrap;
-      font-size: 15px;
+    #inputChatbotLimo {
+      flex: 1;
+      padding: 8px 10px;
+      font-size: 14px;
+      border: 1.5px solid #111827;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #111827;
+    }
+    #btnKirimChatbotLimo {
+      background: #111827;
+      color: #fef08a;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
     }
   </style>
 </head>
 <body>
-  <div class="box">
-    <div class="top">
-      <div class="top-judul">🎬 Studio Animasi UMKM</div>
-      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-        <span id="statusApiAnimasi" class="status-api">● Cek API...</span>
-        <button type="button" id="btnKembali" class="btn btn-balik">← Kembali ke Portal</button>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">Portal UMKM Kecamatan Limo</a>
+      <nav class="nav-group" aria-label="Navigasi Utama">
+        <a class="nav-btn" href="/">Beranda</a>
+        <a class="nav-btn" href="/marketplace-limo.html">Marketplace UMKM Limo</a>
+        <a class="nav-btn" href="/kreasi.html">Kreasi AI Studio</a>
+        <a class="nav-btn" href="/drama.html">Studio Drama</a>
+        <a class="nav-btn aktif" href="/animasi.html">Studio Animasi</a>
+        <a class="nav-btn" href="/musik.html">Studio Music Lab</a>
+        <a class="nav-btn" href="/arsitek.html">Arsitek Keajaiban</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kartu">
+      <h1>Studio Animasi</h1>
+      <p>Rancang storyboard, karakter visual, dan urutan adegan animasi promosi untuk produk UMKM.</p>
+
+      <form id="formAnimasi">
+        <div class="grid-form">
+          <div class="field">
+            <label for="inputProdukAnimasi">Produk / Tema Animasi</label>
+            <input id="inputProdukAnimasi" type="text" placeholder="Contoh: Maskot Tetes Lerak Alami" required />
+          </div>
+          <div class="field">
+            <label for="selectGayaAnimasi">Gaya Visual</label>
+            <select id="selectGayaAnimasi">
+              <option value="2D kartun ceria dan ramah keluarga">2D kartun ceria & ramah keluarga</option>
+              <option value="Ilustrasi datar warna cerah hangat">Ilustrasi datar warna cerah hangat</option>
+              <option value="Karakter maskot lokal yang ekspresif">Karakter maskot lokal ekspresif</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="selectJumlahScene">Jumlah Scene</label>
+            <select id="selectJumlahScene">
+              <option value="3 scene singkat">3 scene singkat</option>
+              <option value="4 scene berurutan">4 scene berurutan</option>
+              <option value="5 scene cerita lengkap">5 scene cerita lengkap</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="inputPesanAnimasi">Pesan Utama & Gerakan Karakter</label>
+          <textarea
+            id="inputPesanAnimasi"
+            placeholder="Contoh: Karakter maskot menunjukkan cara mencuci piring lebih hemat busa alami dan aman di kulit."
+          ></textarea>
+        </div>
+
+        <div class="bar-aksi">
+          <button type="submit" class="btn-utama" id="btnBuatAnimasi">Buat Konsep Animasi</button>
+          <button type="button" class="btn-kedua" id="btnSalinAnimasi">Salin Konsep</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="kartu">
+      <h2 style="margin:0 0 10px;font-size:19px;font-weight:800;">Storyboard & Prompt Animasi</h2>
+      <div id="hasilAnimasi" class="hasil-box">Konsep animasi akan muncul di sini setelah tombol "Buat Konsep Animasi" ditekan.</div>
+    </section>
+  </main>
+
+  <div id="chatbotLimoWrapper">
+    <div id="panelChatbotLimo">
+      <div class="chat-header">
+        <span>Chat Layanan Limo</span>
+        <button id="btnTutupChatbotLimo" type="button">X</button>
       </div>
+      <div id="riwayatChatbotLimo">
+        <div style="background:#fef08a;border:1px solid #ca8a04;border-radius:8px;padding:8px;">
+          Halo! Ada yang ingin didiskusikan untuk ide animasi atau UMKM Kecamatan Limo?
+        </div>
+      </div>
+      <form id="formChatbotLimo">
+        <input id="inputChatbotLimo" type="text" placeholder="Tulis pertanyaan..." autocomplete="off" />
+        <button id="btnKirimChatbotLimo" type="submit">Kirim</button>
+      </form>
     </div>
-
-    <div class="preset-row">
-      <button type="button" class="preset-btn" data-gaya="2D kartun hangat warna kuning-oranye" data-alur="Tokoh warga Limo mengenalkan produk rumahan yang bersih dan praktis dengan cerita singkat 15 detik.">Contoh 1: Produk Rumah Tangga</button>
-      <button type="button" class="preset-btn" data-gaya="Animasi ceria ekspresif ramah keluarga" data-alur="Karakter menyapa pembeli saat jam makan siang, menonjolkan rasa segar dan porsi pas.">Contoh 2: Kuliner Harian</button>
-    </div>
-
-    <label for="karakterAnimasi">Karakter &amp; Gaya Visual Animasi</label>
-    <input id="karakterAnimasi" type="text" value="Karakter ramah 2D ceria warna hangat" />
-
-    <label for="alurAnimasi">Cerita / Adegan Produk UMKM</label>
-    <textarea id="alurAnimasi" placeholder="Contoh: Karakter mengenalkan produk UMKM ke tetangga dengan cara singkat dan jelas."></textarea>
-
-    <div class="aksi-row">
-      <button type="button" id="btnBuatAnimasi" class="btn">Buat Storyboard &amp; Prompt Animasi</button>
-      <button type="button" id="btnSalinAnimasi" class="btn btn-kedua">Salin Hasil</button>
-    </div>
-
-    <div id="hasilAnimasi" class="hasil">Isi cerita animasi lalu klik "Buat Storyboard &amp; Prompt Animasi".</div>
+    <button id="btnToggleChatbotLimo" type="button">Chat Layanan Limo</button>
   </div>
 
-  <script src="studio-nav.js"></script>
   <script>
     (function () {
-      const STORAGE_KEY = "umkm_api_key_v1";
-      const statusEl = document.getElementById("statusApiAnimasi");
+      const form = document.getElementById("formAnimasi");
+      const btnBuat = document.getElementById("btnBuatAnimasi");
+      const btnSalin = document.getElementById("btnSalinAnimasi");
       const hasilEl = document.getElementById("hasilAnimasi");
 
-      document.getElementById("btnKembali")?.addEventListener("click", () => {
-        if (window.parent && window.parent !== window) {
-          window.parent.postMessage({ action: "kembali-portal" }, "*");
-        } else {
-          window.location.href = "index.html";
-        }
-      });
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const produk = document.getElementById("inputProdukAnimasi").value.trim();
+        const gaya = document.getElementById("selectGayaAnimasi").value;
+        const jumlahScene = document.getElementById("selectJumlahScene").value;
+        const pesan = document.getElementById("inputPesanAnimasi").value.trim();
 
-      document.querySelectorAll(".preset-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          document.getElementById("karakterAnimasi").value = btn.dataset.gaya || "";
-          document.getElementById("alurAnimasi").value = btn.dataset.alur || "";
-        });
-      });
+        if (!produk) return;
 
-      async function cekApi() {
-        const lokalKey = (localStorage.getItem(STORAGE_KEY) || "").trim();
-        try {
-          const res = await fetch("/api/status");
-          const data = await res.json();
-          if (data && (data.serverApiKeyActive || lokalKey)) {
-            statusEl.textContent = "● ✓ API Aktif";
-            return;
-          }
-        } catch (_) {}
-        statusEl.textContent = lokalKey ? "● ✓ API Lokal" : "● Mode Cepat Lokal";
-      }
+        btnBuat.disabled = true;
+        btnBuat.textContent = "Menyusun scene...";
+        hasilEl.textContent = "Menghubungi asisten AI lokal (llama3.2)...";
 
-      document.getElementById("btnBuatAnimasi")?.addEventListener("click", async () => {
-        const gaya = (document.getElementById("karakterAnimasi")?.value || "2D ceria").trim();
-        const alur = (document.getElementById("alurAnimasi")?.value || "").trim();
-        if (!alur) {
-          hasilEl.textContent = "Tuliskan dulu cerita atau adegan animasinya.";
-          return;
-        }
-        hasilEl.textContent = "Menyusun konsep storyboard animasi...";
-        const prompt = `Buatkan storyboard animasi pendek 3 adegan untuk UMKM di Indonesia dengan gaya: ${gaya}. Cerita: ${alur}. Sertakan visual, narasi singkat, dan prompt gambar per adegan.`;
-        const apiKey = (localStorage.getItem(STORAGE_KEY) || "").trim();
+        const prompt =
+          "Buatkan konsep storyboard animasi promosi UMKM.\n" +
+          "Produk/Tema: " + produk +
+          "\nGaya visual: " + gaya +
+          "\nJumlah scene: " + jumlahScene +
+          "\nPesan & gerakan: " + (pesan || "Menampilkan keunggulan produk dengan jelas dan menarik.") +
+          "\nTuliskan rincian tiap scene (visual/gerakan, teks layar, dan audio/narasi) serta ajakan/CTA di akhir.";
 
         try {
-          const res = await fetch("/api/generate", {
+          const res = await fetch("/api/arsitek-keajaiban", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ prompt, apiKey }),
+            body: JSON.stringify({
+              mode: "animasi",
+              produk,
+              prompt
+            })
           });
           const data = await res.json();
-          hasilEl.textContent = res.ok && data.text
-            ? data.text
-            : `Storyboard Animasi (${gaya}):\n• Scene 1 (Hook): Perkenalkan karakter & situasi sehari-hari.\n• Scene 2 (Aksi): ${alur}\n• Scene 3 (Penutup): Tampilkan produk & ajakan order singkat.\n• Prompt Gambar: ${gaya}, ${alur}, pencahayaan terang, komposisi bersih.`;
-        } catch (_) {
-          hasilEl.textContent = `Storyboard Animasi (${gaya}):\n• Scene 1: Pembuka menarik.\n• Scene 2: ${alur}\n• Scene 3: Ajakan menghubungi penjual.`;
+          const teks = (data && (data.hasil || data.response || data.error)) || "Tidak ada hasil.";
+          hasilEl.textContent = String(teks).replace(/\*\*/g, "");
+        } catch (_err) {
+          hasilEl.textContent = "Gagal terhubung ke server lokal. Pastikan node app.js dan Ollama berjalan.";
+        } finally {
+          btnBuat.disabled = false;
+          btnBuat.textContent = "Buat Konsep Animasi";
         }
       });
 
-      document.getElementById("btnSalinAnimasi")?.addEventListener("click", async () => {
-        const teks = hasilEl?.textContent || "";
+      btnSalin.addEventListener("click", function () {
+        const teks = hasilEl.textContent || "";
         if (!teks.trim()) return;
-        try {
-          await navigator.clipboard.writeText(teks);
-          alert("Storyboard animasi berhasil disalin.");
-        } catch (_) {}
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(teks).then(function () {
+            alert("Konsep animasi berhasil disalin.");
+          }).catch(function () {});
+        }
       });
 
-      cekApi();
+      // Chat Bot Layanan Limo
+      const btnToggle = document.getElementById("btnToggleChatbotLimo");
+      const btnTutup = document.getElementById("btnTutupChatbotLimo");
+      const panel = document.getElementById("panelChatbotLimo");
+      const formChat = document.getElementById("formChatbotLimo");
+      const inputChat = document.getElementById("inputChatbotLimo");
+      const riwayatChat = document.getElementById("riwayatChatbotLimo");
+
+      btnToggle.addEventListener("click", function () {
+        const buka = panel.style.display === "block";
+        panel.style.display = buka ? "none" : "block";
+        if (!buka) inputChat.focus();
+      });
+
+      btnTutup.addEventListener("click", function () {
+        panel.style.display = "none";
+      });
+
+      function tambahPesanChat(teks, dariUser) {
+        const div = document.createElement("div");
+        div.style.padding = "8px 10px";
+        div.style.borderRadius = "9px";
+        div.style.whiteSpace = "pre-wrap";
+        div.style.maxWidth = "90%";
+        if (dariUser) {
+          div.style.alignSelf = "flex-end";
+          div.style.background = "#111827";
+          div.style.color = "#ffffff";
+        } else {
+          div.style.alignSelf = "flex-start";
+          div.style.background = "#fef08a";
+          div.style.color = "#111827";
+          div.style.border = "1px solid #ca8a04";
+        }
+        div.textContent = String(teks || "").replace(/\*\*/g, "");
+        riwayatChat.appendChild(div);
+        riwayatChat.scrollTop = riwayatChat.scrollHeight;
+        return div;
+      }
+
+      formChat.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const pesan = inputChat.value.trim();
+        if (!pesan) return;
+        tambahPesanChat(pesan, true);
+        inputChat.value = "";
+        const out = tambahPesanChat("Sedang memproses...", false);
+        try {
+          const res = await fetch("/api/arsitek-keajaiban", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              mode: "chat-marketplace-limo",
+              prompt: pesan
+            })
+          });
+          const data = await res.json();
+          const hasil = (data && (data.hasil || data.response || data.error)) || "Belum ada balasan.";
+          out.textContent = String(hasil).replace(/\*\*/g, "");
+        } catch (_err) {
+          out.textContent = "Server lokal belum merespons. Pastikan node app.js dan Ollama aktif.";
+        }
+        riwayatChat.scrollTop = riwayatChat.scrollHeight;
+      });
     })();
   </script>
 </body>

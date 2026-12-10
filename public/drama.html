@@ -1,445 +1,452 @@
 <!DOCTYPE html>
 <html lang="id">
-  <link rel="stylesheet" href="/studio-common.css" />
-<script src="/studio-nav.js" defer></script>
 <head>
   <meta charset="UTF-8" />
-
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Studio Drama & Iklan Video UMKM — Portal UMKM Kecamatan Limo</title>
+  <title>Studio Drama - Portal UMKM Kecamatan Limo</title>
   <style>
-    :root {
-      --bg: #fffdf4;
-      --surface: #ffffff;
-      --ink: #1e293b;
-      --muted: #475569;
-      --line: #e6dec8;
-      --brand: #c26d1f;
-      --brand-dark: #9a5212;
-      --ok: #15803d;
-    }
     * { box-sizing: border-box; }
-    html, body {
+    body {
       margin: 0;
-      padding: 0;
-      height: 100%;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      display: flex;
-      flex-direction: column;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #fef9c3;
+      color: #111827;
+      font-size: 16px;
+      line-height: 1.5;
     }
     .topbar {
+      background: #fde047;
+      border-bottom: 2px solid #111827;
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px 16px;
-      background: var(--surface);
-      border-bottom: 1px solid var(--line);
-      flex-shrink: 0;
     }
     .brand {
-      display: flex;
-      flex-direction: column;
+      font-size: 18px;
+      font-weight: 800;
+      color: #111827;
+      text-decoration: none;
+      white-space: nowrap;
     }
-    .brand strong {
-      font-size: 1.05rem;
-      line-height: 1.3;
-    }
-    .brand span {
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-    .actions {
+    .nav-group {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
-    .badge-ok {
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--ok);
-      color: #ffffff;
-      font-size: 0.82rem;
-      font-weight: 700;
-    }
-    .btn {
+    .nav-btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 8px 13px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: #fef8e2;
-      color: var(--ink);
-      font-size: 0.88rem;
-      font-weight: 600;
       text-decoration: none;
+      background: #fffef2;
+      color: #111827;
+      border: 1.5px solid #111827;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    .nav-btn.aktif,
+    .nav-btn:hover {
+      background: #111827;
+      color: #fef08a;
+    }
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px 16px 100px;
+    }
+    .kartu {
+      background: #fffef2;
+      border: 2px solid #111827;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .kartu h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      font-weight: 900;
+    }
+    .kartu p {
+      margin: 0 0 14px;
+      color: #374151;
+    }
+    .grid-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .field {
+      margin-bottom: 12px;
+    }
+    .field label {
+      display: block;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 5px;
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 15px;
+      font-family: inherit;
+      border: 1.5px solid #111827;
+      border-radius: 10px;
+      background: #ffffff;
+      color: #111827;
+    }
+    .field textarea {
+      min-height: 105px;
+      resize: vertical;
+    }
+    .bar-aksi {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .btn-utama {
+      background: #111827;
+      color: #fef08a;
+      border: 1.5px solid #111827;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 15px;
+      font-weight: 800;
       cursor: pointer;
     }
-    .btn-primary {
-      background: var(--brand);
-      border-color: var(--brand);
-      color: #ffffff;
+    .btn-utama:hover {
+      background: #f59e0b;
+      color: #111827;
     }
-    .btn-primary:hover {
-      background: var(--brand-dark);
+    .btn-kedua {
+      background: #fde047;
+      color: #111827;
+      border: 1.5px solid #111827;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
     }
-    .frame-wrap {
-      position: relative;
-      flex: 1 1 auto;
-      width: 100%;
-      min-height: 78vh;
-      background: #ffffff;
+    .hasil-box {
+      background: #fef08a;
+      border: 2px solid #111827;
+      border-radius: 14px;
+      padding: 16px;
+      white-space: pre-wrap;
+      font-size: 15px;
+      min-height: 140px;
     }
-    iframe {
-      display: block;
-      width: 100%;
-      height: 100%;
-      min-height: 78vh;
+
+    /* Chat Bot Layanan */
+    #chatbotLimoWrapper {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 9999;
+    }
+    #btnToggleChatbotLimo {
+      background: #f59e0b;
+      color: #111827;
+      border: 2px solid #111827;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    }
+    #panelChatbotLimo {
+      display: none;
+      width: 320px;
+      max-width: calc(100vw - 32px);
+      background: #fef9c3;
+      color: #111827;
+      border: 2px solid #111827;
+      border-radius: 14px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+    }
+    .chat-header {
+      background: #fde047;
+      padding: 10px 12px;
+      border-bottom: 2px solid #111827;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    #btnTutupChatbotLimo {
+      background: #111827;
+      color: #fef08a;
       border: none;
+      border-radius: 6px;
+      padding: 3px 9px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    #riwayatChatbotLimo {
+      height: 220px;
+      overflow-y: auto;
+      padding: 10px;
+      background: #fffef2;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
+    }
+    #formChatbotLimo {
+      display: flex;
+      gap: 6px;
+      padding: 8px;
+      background: #fef9c3;
+      border-top: 2px solid #111827;
+    }
+    #inputChatbotLimo {
+      flex: 1;
+      padding: 8px 10px;
+      font-size: 14px;
+      border: 1.5px solid #111827;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #111827;
+    }
+    #btnKirimChatbotLimo {
+      background: #111827;
+      color: #fef08a;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
     }
   </style>
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">
-      <strong>Drama &amp; Iklan Video UMKM</strong>
-      <span>Portal Digital UMKM Kecamatan Limo </span>
-    </div>
-    <div class="actions">
-      <span class="badge-ok">● Terhubung ke Studio Drama</span>
-      <button type="button" id="btnReloadFrame" class="btn">Muat Ulang</button>
-      <a href="https://drama-iklan-umkm-production.up.railway.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Buka Layar Penuh ↗</a>
+    <div class="topbar-inner">
+      <a class="brand" href="/">Portal UMKM Kecamatan Limo</a>
+      <nav class="nav-group" aria-label="Navigasi Utama">
+        <a class="nav-btn" href="/">Beranda</a>
+        <a class="nav-btn" href="/marketplace-limo.html">Marketplace UMKM Limo</a>
+        <a class="nav-btn" href="/kreasi.html">Kreasi AI Studio</a>
+        <a class="nav-btn aktif" href="/drama.html">Studio Drama</a>
+        <a class="nav-btn" href="/animasi.html">Studio Animasi</a>
+        <a class="nav-btn" href="/musik.html">Studio Music Lab</a>
+        <a class="nav-btn" href="/arsitek.html">Arsitek Keajaiban</a>
+      </nav>
     </div>
   </header>
 
-  <main class="frame-wrap">
-    <iframe
-      id="dramaAppFrame"
-      src="https://drama-iklan-umkm-production.up.railway.app"
-      title="Aplikasi Studio Drama & Iklan Video UMKM"
-      allow="clipboard-read; clipboard-write; microphone; camera"
-      loading="eager"
-    ></iframe>
+  <main class="container">
+    <section class="kartu">
+      <h1>Studio Drama</h1>
+      <p>Susun cerita iklan singkat dan adegan per 10 detik (Hook, 3 Poin, dan Ajakan/CTA) untuk produk UMKM.</p>
+
+      <form id="formDrama">
+        <div class="grid-form">
+          <div class="field">
+            <label for="inputProdukDrama">Produk / Usaha</label>
+            <input id="inputProdukDrama" type="text" placeholder="Contoh: Sabun Cuci Piring Lerak" required />
+          </div>
+          <div class="field">
+            <label for="selectDurasiDrama">Pola Durasi / Adegan</label>
+            <select id="selectDurasiDrama">
+              <option value="3 adegan masing-masing 10 detik (total 30 detik)">3 adegan x 10 detik (30 detik)</option>
+              <option value="4 adegan masing-masing 10 detik (total 40 detik)">4 adegan x 10 detik (40 detik)</option>
+              <option value="Video pendek 15-20 detik langsung ke inti">Video pendek 15-20 detik</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="inputTokohDrama">Tokoh / Suasana</label>
+            <input id="inputTokohDrama" type="text" placeholder="Contoh: Ibu rumah tangga di dapur rumah" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="inputAlurDrama">Situasi Masalah & Solusi Produk</label>
+          <textarea
+            id="inputAlurDrama"
+            placeholder="Contoh: Piring berminyak menumpuk, tangan terasa kasar, lalu beralih ke sabun lerak yang bersih dan lembut."
+          ></textarea>
+        </div>
+
+        <div class="bar-aksi">
+          <button type="submit" class="btn-utama" id="btnBuatDrama">Buat Naskah Drama</button>
+          <button type="button" class="btn-kedua" id="btnSalinDrama">Salin Naskah</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="kartu">
+      <h2 style="margin:0 0 10px;font-size:19px;font-weight:800;">Naskah & Adegan Drama</h2>
+      <div id="hasilDrama" class="hasil-box">Naskah drama akan muncul di sini setelah tombol "Buat Naskah Drama" ditekan.</div>
+    </section>
   </main>
 
-  <script>
-    document.getElementById("btnReloadFrame")?.addEventListener("click", function () {
-      const frame = document.getElementById("dramaAppFrame");
-      if (frame) {
-        frame.src = "https://drama-iklan-umkm-production.up.railway.app?t=" + Date.now();
-      }
-    });
-  </script>
-=======
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0f766e" />
-  <title>Kreasi Video Studio UMKM</title>
-  <link rel="stylesheet" href="/src/style.css" />
-</head>
-<body class="light-theme">
-  <div class="app-shell">
-    <!-- SIDEBAR (DESKTOP) / DRAWER MENU (HP) -->
-    <aside class="sidebar" id="sidebarMenu">
-      <div class="brand">
-        <div class="brand-icon">▶</div>
-        <div>
-          <h1>KREASI VIDEO STUDIO</h1>
-          <span>UMKM KECAMATAN LIMO</span>
-        </div>
-        <button id="closeSidebarBtn" class="mobile-only close-menu-btn">✕</button>
+  <div id="chatbotLimoWrapper">
+    <div id="panelChatbotLimo">
+      <div class="chat-header">
+        <span>Chat Layanan Limo</span>
+        <button id="btnTutupChatbotLimo" type="button">X</button>
       </div>
-
-      <nav class="nav-group">
-        <p class="nav-label">WORKSPACE</p>
-        <button class="nav-btn active" data-tab="editor">🎬 Studio Editor</button>
-        <button class="nav-btn" data-tab="templates">📋 Template UMKM</button>
-        <button class="nav-btn" data-tab="mymedia">📁 Media Saya</button>
-      </nav>
-
-      <nav class="nav-group">
-        <p class="nav-label">PENGATURAN</p>
-        <button class="nav-btn" id="toggleThemeBtn">🌙 Mode Gelap</button>
-        <button class="nav-btn" data-tab="guide">💡 Panduan Cepat</button>
-      </nav>
-
-      <div class="sidebar-footer">
-        <div class="badge-free">Studio Gratis UMKM</div>
-        <p>"Belajar berbagi berkarya bersama satukan hati menggapai cita"</p>
-        <small>VERSI 2.2 • LIMO DEPOK</small>
+      <div id="riwayatChatbotLimo">
+        <div style="background:#fef08a;border:1px solid #ca8a04;border-radius:8px;padding:8px;">
+          Halo! Butuh bantuan menyusun adegan drama iklan atau info UMKM Limo?
+        </div>
       </div>
-    </aside>
-
-    <!-- MAIN CONTENT -->
-    <main class="main-area">
-      <!-- TOP BAR: SATU TOMBOL PORTAL DI POJOK KIRI ATAS -->
-      <header class="topbar">
-        <div class="topbar-left">
-          <button id="openSidebarBtn" class="btn btn-secondary btn-sm mobile-only">☰ Menu</button>
-          <a href="https://kreasi-ai-studio-umkm-production.up.railway.app/" target="_blank" rel="noopener" class="btn btn-portal btn-sm">🏠 Portal UMKM Limo</a>
-          <div>
-            <span class="sub-tag">UMKM KECAMATAN LIMO</span>
-            <h2>Kreasi Video Studio</h2>
-          </div>
-        </div>
-        <div class="topbar-actions">
-          <span class="status-pill" id="studioStatus">● Siap</span>
-          <input type="text" id="projectName" class="project-input" value="Video Promosi UMKM" title="Nama Proyek" />
-          <button id="newProject" class="btn btn-secondary btn-sm">Baru</button>
-          <button id="exportVideo" class="btn btn-primary btn-sm">⬇ Ekspor</button>
-        </div>
-      </header>
-
-      <!-- TAB: STUDIO EDITOR -->
-      <section id="tab-editor" class="tab-content active">
-        <div class="workspace-grid">
-          <!-- MONITOR PRATINJAU -->
-          <div class="panel preview-panel">
-            <div class="panel-header">
-              <h3>● Layar Pratinjau</h3>
-              <select id="aspectRatio" class="select-control compact-select">
-                <option value="9:16" selected>9:16 HP (TikTok/Reels/WA)</option>
-                <option value="1:1">1:1 Persegi (IG/Status)</option>
-                <option value="16:9">16:9 Landscape (YouTube)</option>
-              </select>
-            </div>
-
-            <div class="canvas-wrapper">
-              <canvas id="previewCanvas" width="360" height="640"></canvas>
-            </div>
-
-            <div class="player-bar">
-              <button id="playPauseBtn" class="btn btn-primary">▶ Putar</button>
-              <button id="stopBtn" class="btn btn-secondary">⏹</button>
-              <span id="timeDisplay" class="time-text">00:00 / 00:00</span>
-              <input type="range" id="seekBar" min="0" max="100" value="0" class="seek-slider" />
-            </div>
-          </div>
-
-          <!-- SWITCHER TAB KHUSUS LAYAR HP -->
-          <div class="mobile-panel-switcher mobile-only">
-            <button class="m-tab-btn active" data-mpanel="media-panel">1. 📂 Media</button>
-            <button class="m-tab-btn" data-mpanel="inspector-panel">2. ✏️ Teks & Logo</button>
-            <button class="m-tab-btn" data-mpanel="timeline-panel">3. 🎞 Timeline</button>
-          </div>
-
-          <!-- KOLOM 1: PERPUSTAKAAN MEDIA -->
-          <div class="panel media-panel mobile-panel active">
-            <div class="panel-header">
-              <h3>Perpustakaan Media</h3>
-              <span class="count-badge" id="mediaCount">0</span>
-            </div>
-
-            <div class="filter-tabs">
-              <button class="filter-btn active" data-filter="all">Semua</button>
-              <button class="filter-btn" data-filter="video">Video</button>
-              <button class="filter-btn" data-filter="image">Foto</button>
-              <button class="filter-btn" data-filter="audio">Audio</button>
-            </div>
-
-            <label class="upload-box" for="mediaUpload">
-              <span class="plus-icon">+</span>
-              <strong>Pilih Video, Foto, atau Musik</strong>
-              <small>Ketuk di sini untuk ambil dari Galeri HP</small>
-              <input type="file" id="mediaUpload" accept="video/*,image/*,audio/*" multiple hidden />
-            </label>
-
-            <div id="mediaList" class="media-list"></div>
-          </div>
-
-          <!-- KOLOM 3: TEKS PROMOSI, LOGO & STIKER LEGALITAS -->
-          <div class="panel inspector-panel mobile-panel">
-            <div class="panel-header">
-              <h3>Teks Promosi</h3>
-            </div>
-
-            <div class="form-group">
-              <label>Tulisan pada video</label>
-              <textarea id="promoText" rows="2" placeholder="Contoh: Promo Spesial Hari Ini! Pesan WA 0812..."></textarea>
-            </div>
-
-            <div class="form-row">
-              <div class="form-group">
-                <label>Posisi Teks</label>
-                <select id="textPosition" class="select-control">
-                  <option value="bottom" selected>Bawah</option>
-                  <option value="center">Tengah</option>
-                  <option value="top">Atas</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label>Warna Tulisan</label>
-                <input type="color" id="textColor" value="#ffffff" class="color-picker" />
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label>Ukuran Tulisan: <span id="fontSizeVal">28</span>px</label>
-              <input type="range" id="fontSize" min="16" max="54" value="28" />
-            </div>
-
-            <div class="form-check">
-              <input type="checkbox" id="textBgToggle" checked />
-              <label for="textBgToggle">Kotak latar teks agar jelas terbaca</label>
-            </div>
-
-            <div class="btn-row">
-              <button id="applyTextBtn" class="btn btn-primary">Terapkan Teks</button>
-              <button id="clearTextBtn" class="btn btn-secondary">Hapus Teks</button>
-            </div>
-
-            <hr class="divider" />
-
-            <!-- LOGO MEREK & STIKER HALAL / PIRT -->
-            <div class="panel-header">
-              <h3>Logo Merek & Stiker Halal/PIRT</h3>
-            </div>
-
-            <div class="form-row">
-              <div class="form-group">
-                <label>Stiker Legalitas</label>
-                <select id="badgePreset" class="select-control">
-                  <option value="none" selected>Tanpa Stiker</option>
-                  <option value="halal">✅ HALAL INDONESIA</option>
-                  <option value="pirt">🏅 P-IRT TERDAFTAR</option>
-                  <option value="halal_pirt">🛡️ HALAL & P-IRT</option>
-                  <option value="nib">📋 NIB RESMI UMKM</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label>Pojok Layar</label>
-                <select id="badgeCorner" class="select-control">
-                  <option value="top-right" selected>Kanan Atas</option>
-                  <option value="top-left">Kiri Atas</option>
-                  <option value="bottom-right">Kanan Bawah</option>
-                  <option value="bottom-left">Kiri Bawah</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label>Upload Logo Merek (PNG/JPG)</label>
-              <div class="logo-upload-row">
-                <label class="btn btn-secondary" for="logoUpload" style="flex:1;text-align:center;">🖼️ Pilih Logo</label>
-                <input type="file" id="logoUpload" accept="image/*" hidden />
-                <button id="removeLogoBtn" class="btn btn-danger">Hapus</button>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label>Ukuran Logo / Stiker: <span id="badgeScaleVal">100</span>%</label>
-              <input type="range" id="badgeScale" min="60" max="150" value="100" />
-            </div>
-
-            <hr class="divider" />
-
-            <div class="panel-header">
-              <h3>Pengaturan Klip Terpilih</h3>
-            </div>
-            <div id="clipInspector" class="clip-inspector">
-              <p class="muted-text">Ketuk salah satu klip di Timeline untuk mengatur kecepatan, volume, atau potong durasi.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- TIMELINE EDITING -->
-        <div class="panel timeline-panel mobile-panel">
-          <div class="timeline-header">
-            <div>
-              <h3>Timeline Editing</h3>
-              <small>Susun urutan klip lalu gabungkan video (suara otomatis ikut tergabung)</small>
-            </div>
-            <div class="timeline-tools">
-              <button id="moveLeftBtn" class="btn btn-secondary btn-sm">⬅ Kiri</button>
-              <button id="moveRightBtn" class="btn btn-secondary btn-sm">Kanan ➡</button>
-              <button id="removeClipBtn" class="btn btn-danger btn-sm">🗑 Hapus</button>
-              <button id="mergeVideoBtn" class="btn btn-merge btn-sm">🎞 Gabungkan Video</button>
-            </div>
-          </div>
-
-          <div class="tracks-container">
-            <div class="track-row">
-              <div class="track-label video-label">VIDEO</div>
-              <div id="videoTrack" class="track-items">
-                <span class="empty-track">Belum ada klip. Ketuk "+ Timeline" di menu Media.</span>
-              </div>
-            </div>
-
-            <div class="track-row">
-              <div class="track-label text-label">TEKS/LOGO</div>
-              <div id="textTrack" class="track-items">
-                <span class="empty-track" id="textTrackPreview">Lapisan teks promosi & stiker (kosong)</span>
-              </div>
-            </div>
-
-            <div class="track-row">
-              <div class="track-label audio-label">AUDIO</div>
-              <div id="audioTrack" class="track-items">
-                <span class="empty-track">Belum ada musik latar (suara klip video tetap aktif).</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB: TEMPLATE UMKM -->
-      <section id="tab-templates" class="tab-content">
-        <div class="panel">
-          <h3>Template Alur Video Promosi UMKM</h3>
-          <p class="muted-text">Ketuk salah satu template di bawah untuk otomatis mengisi teks promosi siap pakai.</p>
-          <div class="template-grid">
-            <div class="template-card">
-              <h4>1. Rumus Masalah – Solusi – Ajakan</h4>
-              <p>Cocok untuk sabun cuci piring, herbal, dan kebutuhan rumah tangga.</p>
-              <button class="btn btn-primary apply-tpl" data-text="Noda membandel bikin capek? Pakai yang alami & hemat! Order sekarang via WA!">Gunakan Teks Ini</button>
-            </div>
-            <div class="template-card">
-              <h4>2. Promo Kuliner & Minuman Segar</h4>
-              <p>Cocok untuk camilan, minuman dingin, dan kuliner lokal.</p>
-              <button class="btn btn-primary apply-tpl" data-text="Lagi haus atau lapar? Cobain sekarang, segar & bikin nagih! Bisa pesan antar!">Gunakan Teks Ini</button>
-            </div>
-            <div class="template-card">
-              <h4>3. Promo Diskon Terbatas</h4>
-              <p>Cocok untuk flash sale akhir pekan atau stok terbatas.</p>
-              <button class="btn btn-primary apply-tpl" data-text="PROMO HARI INI! Beli 2 Lebih Hemat. Stok terbatas, pesan sekarang!">Gunakan Teks Ini</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB: MEDIA SAYA -->
-      <section id="tab-mymedia" class="tab-content">
-        <div class="panel">
-          <h3>Daftar File Media Terunggah</h3>
-          <p class="muted-text">Semua file diproses langsung di HP/browser Anda (hemat kuota internet).</p>
-          <div id="allMediaSummary" class="media-summary-list"></div>
-        </div>
-      </section>
-
-      <!-- TAB: PANDUAN -->
-      <section id="tab-guide" class="tab-content">
-        <div class="panel">
-          <h3>Panduan Praktis (4 Langkah)</h3>
-          <ol class="guide-list">
-            <li><strong>Pilih Media:</strong> Ketuk kotak <em>Pilih Video, Foto, atau Musik</em> lalu ketuk <em>+ Timeline</em>.</li>
-            <li><strong>Pasang Teks & Stiker:</strong> Tulis kalimat promo dan pilih stiker Halal/P-IRT atau logo merek.</li>
-            <li><strong>Atur Urutan:</strong> Geser urutan klip di Timeline lalu ketuk <strong>🎞 Gabungkan Video</strong>.</li>
-            <li><strong>Simpan Video:</strong> File hasil gabungan beserta suaranya akan otomatis terunduh.</li>
-          </ol>
-        </div>
-      </section>
-
-      <footer class="motivational-banner">
-        ✨ Belajar berbagi berkarya bersama satukan hati menggapai cita — UMKM Kecamatan Limo ✨
-      </footer>
-    </main>
+      <form id="formChatbotLimo">
+        <input id="inputChatbotLimo" type="text" placeholder="Tulis pertanyaan..." autocomplete="off" />
+        <button id="btnKirimChatbotLimo" type="submit">Kirim</button>
+      </form>
+    </div>
+    <button id="btnToggleChatbotLimo" type="button">Chat Layanan Limo</button>
   </div>
 
-  <script type="module" src="/src/main.js"></script>
->>>>>>> 5e6dc9d (Hapus bagian Buka Marketplace WUB dan rapikan portal)
+  <script>
+    (function () {
+      const form = document.getElementById("formDrama");
+      const btnBuat = document.getElementById("btnBuatDrama");
+      const btnSalin = document.getElementById("btnSalinDrama");
+      const hasilEl = document.getElementById("hasilDrama");
+
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const produk = document.getElementById("inputProdukDrama").value.trim();
+        const durasi = document.getElementById("selectDurasiDrama").value;
+        const tokoh = document.getElementById("inputTokohDrama").value.trim();
+        const alur = document.getElementById("inputAlurDrama").value.trim();
+
+        if (!produk) return;
+
+        btnBuat.disabled = true;
+        btnBuat.textContent = "Menyusun naskah...";
+        hasilEl.textContent = "Menghubungi asisten AI lokal (llama3.2)...";
+
+        const prompt =
+          "Produk: " + produk +
+          "\nDurasi/Struktur: " + durasi +
+          "\nTokoh/Suasana: " + (tokoh || "Warga sekitar Kecamatan Limo") +
+          "\nSituasi & Alur: " + (alur || "Menunjukkan manfaat produk secara hangat dan jelas.") +
+          "\nSertakan Hook pembuka, 3 Poin utama per adegan (visual, dialog/narasi, suara/efek), dan CTA penutup.";
+
+        try {
+          const res = await fetch("/api/arsitek-keajaiban", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              mode: "drama",
+              produk,
+              prompt
+            })
+          });
+          const data = await res.json();
+          const teks = (data && (data.hasil || data.response || data.error)) || "Tidak ada hasil.";
+          hasilEl.textContent = String(teks).replace(/\*\*/g, "");
+        } catch (_err) {
+          hasilEl.textContent = "Gagal terhubung ke server lokal. Pastikan node app.js dan Ollama berjalan.";
+        } finally {
+          btnBuat.disabled = false;
+          btnBuat.textContent = "Buat Naskah Drama";
+        }
+      });
+
+      btnSalin.addEventListener("click", function () {
+        const teks = hasilEl.textContent || "";
+        if (!teks.trim()) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(teks).then(function () {
+            alert("Naskah berhasil disalin.");
+          }).catch(function () {});
+        }
+      });
+
+      // Chat Bot Layanan Limo
+      const btnToggle = document.getElementById("btnToggleChatbotLimo");
+      const btnTutup = document.getElementById("btnTutupChatbotLimo");
+      const panel = document.getElementById("panelChatbotLimo");
+      const formChat = document.getElementById("formChatbotLimo");
+      const inputChat = document.getElementById("inputChatbotLimo");
+      const riwayatChat = document.getElementById("riwayatChatbotLimo");
+
+      btnToggle.addEventListener("click", function () {
+        const buka = panel.style.display === "block";
+        panel.style.display = buka ? "none" : "block";
+        if (!buka) inputChat.focus();
+      });
+
+      btnTutup.addEventListener("click", function () {
+        panel.style.display = "none";
+      });
+
+      function tambahPesanChat(teks, dariUser) {
+        const div = document.createElement("div");
+        div.style.padding = "8px 10px";
+        div.style.borderRadius = "9px";
+        div.style.whiteSpace = "pre-wrap";
+        div.style.maxWidth = "90%";
+        if (dariUser) {
+          div.style.alignSelf = "flex-end";
+          div.style.background = "#111827";
+          div.style.color = "#ffffff";
+        } else {
+          div.style.alignSelf = "flex-start";
+          div.style.background = "#fef08a";
+          div.style.color = "#111827";
+          div.style.border = "1px solid #ca8a04";
+        }
+        div.textContent = String(teks || "").replace(/\*\*/g, "");
+        riwayatChat.appendChild(div);
+        riwayatChat.scrollTop = riwayatChat.scrollHeight;
+        return div;
+      }
+
+      formChat.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const pesan = inputChat.value.trim();
+        if (!pesan) return;
+        tambahPesanChat(pesan, true);
+        inputChat.value = "";
+        const out = tambahPesanChat("Sedang memproses...", false);
+        try {
+          const res = await fetch("/api/arsitek-keajaiban", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              mode: "chat-marketplace-limo",
+              prompt: pesan
+            })
+          });
+          const data = await res.json();
+          const hasil = (data && (data.hasil || data.response || data.error)) || "Belum ada balasan.";
+          out.textContent = String(hasil).replace(/\*\*/g, "");
+        } catch (_err) {
+          out.textContent = "Server lokal belum merespons. Pastikan node app.js dan Ollama aktif.";
+        }
+        riwayatChat.scrollTop = riwayatChat.scrollHeight;
+      });
+    })();
+  </script>
 </body>
 </html>

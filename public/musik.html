@@ -3,261 +3,453 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Studio Music Lab UMKM</title>
-  <link rel="stylesheet" href="studio-common.css" />
+  <title>Studio Music Lab - Portal UMKM Kecamatan Limo</title>
   <style>
-    :root {
-      --bg-lembut: #fffbeb;
-      --kartu: #ffffff;
-      --teks: #0f172a;
-      --muted: #475569;
-      --aksen: #d97706;
-      --aksen-gelap: #92400e;
-      --garis: #fde68a;
-      --hijau-bg: #dcfce7;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 12px 14px 32px;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg-lembut);
-      color: var(--teks);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #fef9c3;
+      color: #111827;
       font-size: 16px;
       line-height: 1.5;
     }
-
-    .box {
-      max-width: 640px;
+    .topbar {
+      background: #fde047;
+      border-bottom: 2px solid #111827;
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .topbar-inner {
+      max-width: 1120px;
       margin: 0 auto;
-      background: var(--kartu);
-      border: 2px solid var(--garis);
-      border-radius: 16px;
-      padding: 16px;
-      box-shadow: 0 3px 10px rgba(217, 119, 6, 0.08);
-    }
-
-    .top {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
       flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
-
-    .top-judul {
+    .brand {
       font-size: 18px;
       font-weight: 800;
-      color: var(--aksen-gelap);
+      color: #111827;
+      text-decoration: none;
+      white-space: nowrap;
     }
-
-    .status-api {
-      font-size: 12px;
-      font-weight: 700;
-      padding: 5px 10px;
+    .nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      background: #fffef2;
+      color: #111827;
+      border: 1.5px solid #111827;
       border-radius: 999px;
-      background: var(--hijau-bg);
-      color: #166534;
+      padding: 5px 11px;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.25;
+      white-space: nowrap;
     }
-
-    .btn {
-      min-height: 44px;
-      padding: 9px 15px;
-      border-radius: 12px;
-      border: none;
-      background: var(--aksen);
-      color: #ffffff;
+    .nav-btn.aktif,
+    .nav-btn:hover {
+      background: #111827;
+      color: #fef08a;
+    }
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px 16px 100px;
+    }
+    .kartu {
+      background: #fffef2;
+      border: 2px solid #111827;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .kartu h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      font-weight: 900;
+    }
+    .kartu p {
+      margin: 0 0 14px;
+      color: #374151;
+    }
+    .grid-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .field {
+      margin-bottom: 12px;
+    }
+    .field label {
+      display: block;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 5px;
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
       font-size: 15px;
+      font-family: inherit;
+      border: 1.5px solid #111827;
+      border-radius: 10px;
+      background: #ffffff;
+      color: #111827;
+    }
+    .field textarea {
+      min-height: 105px;
+      resize: vertical;
+    }
+    .bar-aksi {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .btn-utama {
+      background: #111827;
+      color: #fef08a;
+      border: 1.5px solid #111827;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-utama:hover {
+      background: #f59e0b;
+      color: #111827;
+    }
+    .btn-kedua {
+      background: #fde047;
+      color: #111827;
+      border: 1.5px solid #111827;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
     }
-
-    .btn:hover {
-      background: var(--aksen-gelap);
+    .hasil-box {
+      background: #fef08a;
+      border: 2px solid #111827;
+      border-radius: 14px;
+      padding: 16px;
+      white-space: pre-wrap;
+      font-size: 15px;
+      min-height: 140px;
     }
 
-    .btn-balik {
-      background: #fef3c7;
-      color: var(--aksen-gelap);
-      border: 1.5px solid var(--aksen);
+    /* Chat Bot Layanan */
+    #chatbotLimoWrapper {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 9999;
     }
-
-    .btn-kedua {
-      background: #f1f5f9;
-      color: var(--teks);
-      border: 1px solid #cbd5e1;
-    }
-
-    .preset-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-
-    .preset-btn {
-      min-height: 36px;
-      padding: 6px 10px;
+    #btnToggleChatbotLimo {
+      background: #f59e0b;
+      color: #111827;
+      border: 2px solid #111827;
       border-radius: 999px;
-      border: 1px solid var(--garis);
-      background: #fffbeb;
-      color: var(--aksen-gelap);
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    }
+    #panelChatbotLimo {
+      display: none;
+      width: 320px;
+      max-width: calc(100vw - 32px);
+      background: #fef9c3;
+      color: #111827;
+      border: 2px solid #111827;
+      border-radius: 14px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+    }
+    .chat-header {
+      background: #fde047;
+      padding: 10px 12px;
+      border-bottom: 2px solid #111827;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    #btnTutupChatbotLimo {
+      background: #111827;
+      color: #fef08a;
+      border: none;
+      border-radius: 6px;
+      padding: 3px 9px;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
     }
-
-    label {
-      display: block;
-      font-weight: 700;
-      margin: 10px 0 4px;
+    #riwayatChatbotLimo {
+      height: 220px;
+      overflow-y: auto;
+      padding: 10px;
+      background: #fffef2;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
       font-size: 14px;
     }
-
-    input[type="text"],
-    select,
-    textarea {
-      width: 100%;
-      min-height: 44px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1.5px solid #94a3b8;
-      font-size: 16px;
-      font-family: inherit;
-      background-color: #ffffff !important;
-      color: #0f172a !important;
-      -webkit-text-fill-color: #0f172a !important;
-      opacity: 1 !important;
-    }
-
-    textarea {
-      min-height: 92px;
-      resize: vertical;
-    }
-
-    .aksi-row {
+    #formChatbotLimo {
       display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 12px;
+      gap: 6px;
+      padding: 8px;
+      background: #fef9c3;
+      border-top: 2px solid #111827;
     }
-
-    .hasil {
-      margin-top: 12px;
-      padding: 12px;
-      border-radius: 12px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      white-space: pre-wrap;
-      font-size: 15px;
+    #inputChatbotLimo {
+      flex: 1;
+      padding: 8px 10px;
+      font-size: 14px;
+      border: 1.5px solid #111827;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #111827;
+    }
+    #btnKirimChatbotLimo {
+      background: #111827;
+      color: #fef08a;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
     }
   </style>
 </head>
 <body>
-  <div class="box">
-    <div class="top">
-      <div class="top-judul">🎵 Studio Music Lab UMKM</div>
-      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-        <span id="statusApiMusik" class="status-api">● Cek API...</span>
-        <button type="button" id="btnKembali" class="btn btn-balik">← Kembali ke Portal</button>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">Portal UMKM Kecamatan Limo</a>
+      <nav class="nav-group" aria-label="Navigasi Utama">
+        <a class="nav-btn" href="/">Beranda</a>
+        <a class="nav-btn" href="/marketplace-limo.html">Marketplace UMKM Limo</a>
+        <a class="nav-btn" href="/kreasi.html">Kreasi AI Studio</a>
+        <a class="nav-btn" href="/drama.html">Studio Drama</a>
+        <a class="nav-btn" href="/animasi.html">Studio Animasi</a>
+        <a class="nav-btn aktif" href="/musik.html">Studio Music Lab</a>
+        <a class="nav-btn" href="/arsitek.html">Arsitek Keajaiban</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kartu">
+      <h1>Studio Music Lab</h1>
+      <p>Tulis lirik, jingle promosi, dan arahan nuansa musik untuk UMKM dan kegiatan lokal Kecamatan Limo.</p>
+
+      <form id="formMusik">
+        <div class="grid-form">
+          <div class="field">
+            <label for="inputJudulMusik">Judul / Topik Lagu atau Jingle</label>
+            <input id="inputJudulMusik" type="text" placeholder="Contoh: Semangat UMKM Limo Berkarya" required />
+          </div>
+          <div class="field">
+            <label for="selectGenreMusik">Nuansa / Gaya Musik</label>
+            <select id="selectGenreMusik">
+              <option value="Pop ceria dan mudah diingat">Pop ceria & mudah diingat</option>
+              <option value="Akustik hangat santai">Akustik hangat & santai</option>
+              <option value="Pop-rock penuh semangat">Pop-rock penuh semangat</option>
+              <option value="Dangdut koplo meriah">Dangdut koplo meriah</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="selectBentukMusik">Bentuk Karya</label>
+            <select id="selectBentukMusik">
+              <option value="Jingle iklan singkat (30-45 detik)">Jingle iklan singkat</option>
+              <option value="Lagu lengkap (Bait, Reff, Bridge, Outro)">Lagu lengkap (Bait & Reff)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="inputPesanMusik">Pesan Utama & Nama Usaha / Wilayah</label>
+          <textarea
+            id="inputPesanMusik"
+            placeholder="Contoh: Mengajak warga Limo, Meruyung, Grogol, dan Krukut belanja produk lokal dan terus berinovasi."
+          ></textarea>
+        </div>
+
+        <div class="bar-aksi">
+          <button type="submit" class="btn-utama" id="btnBuatMusik">Buat Lirik & Konsep Musik</button>
+          <button type="button" class="btn-kedua" id="btnSalinMusik">Salin Lirik</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="kartu">
+      <h2 style="margin:0 0 10px;font-size:19px;font-weight:800;">Lirik & Panduan Aransemen</h2>
+      <div id="hasilMusik" class="hasil-box">Lirik dan konsep musik akan muncul di sini setelah tombol "Buat Lirik & Konsep Musik" ditekan.</div>
+    </section>
+  </main>
+
+  <div id="chatbotLimoWrapper">
+    <div id="panelChatbotLimo">
+      <div class="chat-header">
+        <span>Chat Layanan Limo</span>
+        <button id="btnTutupChatbotLimo" type="button">X</button>
       </div>
+      <div id="riwayatChatbotLimo">
+        <div style="background:#fef08a;border:1px solid #ca8a04;border-radius:8px;padding:8px;">
+          Halo! Ada yang bisa dibantu seputar lirik jingle, lagu, atau UMKM Limo?
+        </div>
+      </div>
+      <form id="formChatbotLimo">
+        <input id="inputChatbotLimo" type="text" placeholder="Tulis pertanyaan..." autocomplete="off" />
+        <button id="btnKirimChatbotLimo" type="submit">Kirim</button>
+      </form>
     </div>
-
-    <div class="preset-row">
-      <button type="button" class="preset-btn" data-genre="Ceria upbeat akustik / jingle iklan mudah diingat" data-tema="Jingle produk UMKM yang segar, bersih, dan ramah untuk keluarga.">Contoh 1: Jingle Iklan</button>
-      <button type="button" class="preset-btn" data-genre="Semangat pop-rock / reggae-rock penuh energi" data-tema="Lagu penyemangat wirausaha UMKM agar terus berkarya dan tumbuh.">Contoh 2: Lagu Semangat</button>
-    </div>
-
-    <label for="genreMusik">Genre / Nuansa Musik</label>
-    <input id="genreMusik" type="text" value="Ceria upbeat akustik / jingle iklan mudah diingat" />
-
-    <label for="temaLagu">Nama Usaha / Pesan Lagu &amp; Jingle</label>
-    <textarea id="temaLagu" placeholder="Contoh: Jingle usaha rumahan yang ramah, segar, dan mudah diingat pembeli."></textarea>
-
-    <div class="aksi-row">
-      <button type="button" id="btnBuatLirik" class="btn">Buat Lirik &amp; Prompt Musik</button>
-      <button type="button" id="btnSalinMusik" class="btn btn-kedua">Salin Hasil</button>
-    </div>
-
-    <div id="hasilMusik" class="hasil">Isi tema lagu/jingle lalu klik "Buat Lirik &amp; Prompt Musik".</div>
+    <button id="btnToggleChatbotLimo" type="button">Chat Layanan Limo</button>
   </div>
 
-  <script src="studio-nav.js"></script>
   <script>
     (function () {
-      const STORAGE_KEY = "umkm_api_key_v1";
-      const statusEl = document.getElementById("statusApiMusik");
+      const form = document.getElementById("formMusik");
+      const btnBuat = document.getElementById("btnBuatMusik");
+      const btnSalin = document.getElementById("btnSalinMusik");
       const hasilEl = document.getElementById("hasilMusik");
 
-      document.getElementById("btnKembali")?.addEventListener("click", () => {
-        if (window.parent && window.parent !== window) {
-          window.parent.postMessage({ action: "kembali-portal" }, "*");
-        } else {
-          window.location.href = "index.html";
-        }
-      });
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const judul = document.getElementById("inputJudulMusik").value.trim();
+        const genre = document.getElementById("selectGenreMusik").value;
+        const bentuk = document.getElementById("selectBentukMusik").value;
+        const pesan = document.getElementById("inputPesanMusik").value.trim();
 
-      document.querySelectorAll(".preset-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          document.getElementById("genreMusik").value = btn.dataset.genre || "";
-          document.getElementById("temaLagu").value = btn.dataset.tema || "";
-        });
-      });
+        if (!judul) return;
 
-      async function cekApi() {
-        const lokalKey = (localStorage.getItem(STORAGE_KEY) || "").trim();
-        try {
-          const res = await fetch("/api/status");
-          const data = await res.json();
-          if (data && (data.serverApiKeyActive || lokalKey)) {
-            statusEl.textContent = "● ✓ API Aktif";
-            return;
-          }
-        } catch (_) {}
-        statusEl.textContent = lokalKey ? "● ✓ API Lokal" : "● Mode Cepat Lokal";
-      }
+        btnBuat.disabled = true;
+        btnBuat.textContent = "Menyusun lirik...";
+        hasilEl.textContent = "Menghubungi asisten AI lokal (llama3.2)...";
 
-      document.getElementById("btnBuatLirik")?.addEventListener("click", async () => {
-        const genre = (document.getElementById("genreMusik")?.value || "Upbeat ceria").trim();
-        const tema = (document.getElementById("temaLagu")?.value || "").trim();
-        if (!tema) {
-          hasilEl.textContent = "Tuliskan dulu nama usaha atau pesan lagu/jinglenya.";
-          return;
-        }
-        hasilEl.textContent = "Menyusun lirik & prompt musik...";
-        const prompt = `Buatkan lirik jingle/lagu pendek berbahasa Indonesia untuk UMKM dengan nuansa: ${genre}. Tema: ${tema}. Sertakan bait singkat, chorus/hook yang mudah diingat, dan prompt musik untuk generator AI.`;
-        const apiKey = (localStorage.getItem(STORAGE_KEY) || "").trim();
+        const prompt =
+          "Judul/Topik: " + judul +
+          "\nBentuk karya: " + bentuk +
+          "\nNuansa/Gaya musik: " + genre +
+          "\nPesan & detail: " + (pesan || "Semangat berkarya dan memajukan UMKM Kecamatan Limo.") +
+          "\nTuliskan struktur lirik yang rapi serta catatan tempo/instrumen singkat.";
 
         try {
-          const res = await fetch("/api/generate", {
+          const res = await fetch("/api/arsitek-keajaiban", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ prompt, apiKey }),
+            body: JSON.stringify({
+              mode: "musik",
+              produk: judul,
+              prompt
+            })
           });
           const data = await res.json();
-          hasilEl.textContent = res.ok && data.text
-            ? data.text
-            : `Jingle (${genre}):\n• Bait: ${tema}\n• Hook: Segar, dekat di hati, pilihan tepat setiap hari!\n• Prompt AI Musik: ${genre}, ${tema}, vokal ramah jelas.`;
-        } catch (_) {
-          hasilEl.textContent = `Jingle (${genre}):\n• Tema: ${tema}\n• Hook: Mudah diingat dan penuh semangat.`;
+          const teks = (data && (data.hasil || data.response || data.error)) || "Tidak ada hasil.";
+          hasilEl.textContent = String(teks).replace(/\*\*/g, "");
+        } catch (_err) {
+          hasilEl.textContent = "Gagal terhubung ke server lokal. Pastikan node app.js dan Ollama berjalan.";
+        } finally {
+          btnBuat.disabled = false;
+          btnBuat.textContent = "Buat Lirik & Konsep Musik";
         }
       });
 
-      document.getElementById("btnSalinMusik")?.addEventListener("click", async () => {
-        const teks = hasilEl?.textContent || "";
+      btnSalin.addEventListener("click", function () {
+        const teks = hasilEl.textContent || "";
         if (!teks.trim()) return;
-        try {
-          await navigator.clipboard.writeText(teks);
-          alert("Lirik & prompt musik berhasil disalin.");
-        } catch (_) {}
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(teks).then(function () {
+            alert("Lirik berhasil disalin.");
+          }).catch(function () {});
+        }
       });
 
-      cekApi();
+      // Chat Bot Layanan Limo
+      const btnToggle = document.getElementById("btnToggleChatbotLimo");
+      const btnTutup = document.getElementById("btnTutupChatbotLimo");
+      const panel = document.getElementById("panelChatbotLimo");
+      const formChat = document.getElementById("formChatbotLimo");
+      const inputChat = document.getElementById("inputChatbotLimo");
+      const riwayatChat = document.getElementById("riwayatChatbotLimo");
+
+      btnToggle.addEventListener("click", function () {
+        const buka = panel.style.display === "block";
+        panel.style.display = buka ? "none" : "block";
+        if (!buka) inputChat.focus();
+      });
+
+      btnTutup.addEventListener("click", function () {
+        panel.style.display = "none";
+      });
+
+      function tambahPesanChat(teks, dariUser) {
+        const div = document.createElement("div");
+        div.style.padding = "8px 10px";
+        div.style.borderRadius = "9px";
+        div.style.whiteSpace = "pre-wrap";
+        div.style.maxWidth = "90%";
+        if (dariUser) {
+          div.style.alignSelf = "flex-end";
+          div.style.background = "#111827";
+          div.style.color = "#ffffff";
+        } else {
+          div.style.alignSelf = "flex-start";
+          div.style.background = "#fef08a";
+          div.style.color = "#111827";
+          div.style.border = "1px solid #ca8a04";
+        }
+        div.textContent = String(teks || "").replace(/\*\*/g, "");
+        riwayatChat.appendChild(div);
+        riwayatChat.scrollTop = riwayatChat.scrollHeight;
+        return div;
+      }
+
+      formChat.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const pesan = inputChat.value.trim();
+        if (!pesan) return;
+        tambahPesanChat(pesan, true);
+        inputChat.value = "";
+        const out = tambahPesanChat("Sedang memproses...", false);
+        try {
+          const res = await fetch("/api/arsitek-keajaiban", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              mode: "chat-marketplace-limo",
+              prompt: pesan
+            })
+          });
+          const data = await res.json();
+          const hasil = (data && (data.hasil || data.response || data.error)) || "Belum ada balasan.";
+          out.textContent = String(hasil).replace(/\*\*/g, "");
+        } catch (_err) {
+          out.textContent = "Server lokal belum merespons. Pastikan node app.js dan Ollama aktif.";
+        }
+        riwayatChat.scrollTop = riwayatChat.scrollHeight;
+      });
     })();
   </script>
 </body>

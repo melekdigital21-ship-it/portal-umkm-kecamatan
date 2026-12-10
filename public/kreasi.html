@@ -1,1171 +1,456 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kreasi AI Studio UMKM</title>
-  <link rel="stylesheet" href="studio-common.css" />
+  <title>Kreasi AI Studio - Portal UMKM Kecamatan Limo</title>
   <style>
-    :root {
-      --bg-utama: #f8fafc;
-      --kartu: #ffffff;
-      --teks: #0f172a;
-      --muted: #475569;
-      --biru: #0284c7;
-      --biru-gelap: #0369a1;
-      --merah: #e11d48;
-      --kuning-bg: #fffbeb;
-      --kuning-border: #fde68a;
-      --kuning-teks: #92400e;
-      --hijau-bg: #dcfce7;
-      --hijau-teks: #166534;
-      --garis: #e2e8f0;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 0 0 88px;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg-utama);
-      color: var(--teks);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #fef9c3;
+      color: #111827;
       font-size: 16px;
       line-height: 1.5;
     }
-
-    .app-wrap {
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 12px 14px 24px;
-    }
-
     .topbar {
+      background: #fde047;
+      border-bottom: 2px solid #111827;
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 14px;
     }
-
-    .btn-icon-menu {
-      min-width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      border: 1px solid var(--garis);
-      background: var(--kartu);
-      color: var(--teks);
-      font-size: 20px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .brand-tag {
-      font-size: 13px;
+    .brand {
+      font-size: 18px;
       font-weight: 800;
-      color: var(--biru-gelap);
-      text-align: center;
-      letter-spacing: 0.3px;
+      color: #111827;
+      text-decoration: none;
+      white-space: nowrap;
     }
-
-    .api-pill {
-      display: inline-flex;
+    .nav-group {
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 6px;
-      padding: 7px 12px;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      background: #fffef2;
+      color: #111827;
+      border: 1.5px solid #111827;
       border-radius: 999px;
-      border: 1px solid #bbf7d0;
-      background: var(--hijau-bg);
-      color: var(--hijau-teks);
+      padding: 5px 11px;
       font-size: 13px;
       font-weight: 700;
-      cursor: pointer;
+      line-height: 1.25;
+      white-space: nowrap;
     }
-
-    .api-pill.offline {
-      border-color: #fde68a;
-      background: var(--kuning-bg);
-      color: var(--kuning-teks);
+    .nav-btn.aktif,
+    .nav-btn:hover {
+      background: #111827;
+      color: #fef08a;
     }
-
-    .hero-greet h1 {
-      margin: 0 0 4px;
-      font-size: 26px;
-      line-height: 1.2;
-      font-weight: 800;
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px 16px 100px;
     }
-
-    .hero-greet .sub-judul {
-      margin: 0 0 14px;
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--biru);
-    }
-
-    .hero-banner {
-      border-radius: 18px;
-      padding: 20px 16px;
-      text-align: center;
-      background: linear-gradient(135deg, #eff6ff 0%, #fffbeb 55%, #fefce8 100%);
-      border: 1px solid var(--garis);
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    .kartu {
+      background: #fffef2;
+      border: 2px solid #111827;
+      border-radius: 16px;
+      padding: 18px;
       margin-bottom: 16px;
     }
-
-    .hero-banner h2 {
-      margin: 0 0 12px;
-      font-size: 21px;
-      line-height: 1.3;
-      font-weight: 800;
-      color: var(--teks);
+    .kartu h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      font-weight: 900;
     }
-
-    .btn-cta-gelap {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 46px;
-      padding: 10px 20px;
-      border-radius: 12px;
-      border: none;
-      background: #1e293b;
-      color: #ffffff;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
+    .kartu p {
+      margin: 0 0 14px;
+      color: #374151;
     }
-
-    .menu-grid-4 {
+    .grid-form {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .tile-btn {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      width: 100%;
-      min-height: 74px;
-      padding: 12px;
-      border-radius: 16px;
-      background: var(--kartu);
-      border: 2px solid var(--merah);
-      color: var(--teks);
-      text-align: left;
-      font-size: 15px;
-      font-weight: 800;
-      line-height: 1.25;
-      cursor: pointer;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-    }
-
-    .tile-btn.kuning { border-color: #eab308; }
-    .tile-btn.hijau { border-color: #22c55e; }
-    .tile-btn.biru { border-color: #0284c7; }
-
-    .tile-icon {
-      flex: 0 0 38px;
-      height: 38px;
-      border-radius: 10px;
-      display: grid;
-      place-items: center;
-      font-size: 18px;
-      background: #ffe4e6;
-    }
-
-    .tile-btn.kuning .tile-icon { background: #fef9c3; }
-    .tile-btn.hijau .tile-icon { background: #dcfce7; }
-    .tile-btn.biru .tile-icon { background: #e0f2fe; }
-
-    .btn-lebar-sekunder {
-      width: 100%;
-      min-height: 50px;
-      border-radius: 14px;
-      border: 2px solid #0284c7;
-      background: #f0f9ff;
-      color: var(--biru-gelap);
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-      margin-bottom: 10px;
-    }
-
-    .btn-legalitas-lebar {
-      width: 100%;
-      min-height: 50px;
-      border-radius: 14px;
-      border: 2px solid #d97706;
-      background: var(--kuning-bg);
-      color: var(--kuning-teks);
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-      margin-bottom: 14px;
-    }
-
-    .quote-limo {
-      background: var(--kuning-bg);
-      border: 1px solid var(--kuning-border);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-
-    .quote-limo .tag-limo {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--kuning-teks);
-      margin-bottom: 6px;
-    }
-
-    .quote-limo p {
-      margin: 0;
-      font-size: 15px;
-      color: #334155;
-    }
-
-    .panel-box {
-      background: var(--kartu);
-      border: 1px solid var(--garis);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-    }
-
-    .panel-box h3 {
-      margin: 0 0 8px;
-      font-size: 18px;
-    }
-
-    .pilar-tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
       margin-bottom: 12px;
     }
-
-    .pilar-btn {
-      min-height: 40px;
-      border-radius: 10px;
-      border: 1.5px solid #cbd5e1;
-      background: #f8fafc;
-      color: var(--teks);
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .pilar-btn.aktif {
-      border-color: var(--biru);
-      background: #e0f2fe;
-      color: var(--biru-gelap);
-    }
-
-    .teori-box {
-      background: #f8fafc;
-      border: 1px solid var(--garis);
-      border-left: 4px solid var(--biru);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 12px;
-      font-size: 14px;
-    }
-
-    .teori-box ul {
-      margin: 6px 0 0;
-      padding-left: 18px;
-    }
-
-    .teori-box li {
-      margin-bottom: 4px;
-    }
-
-    .field-group {
+    .field {
       margin-bottom: 12px;
     }
-
-    .field-group label {
+    .field label {
       display: block;
-      font-size: 14px;
       font-weight: 700;
-      margin-bottom: 4px;
+      font-size: 14px;
+      margin-bottom: 5px;
     }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-
-    @media (min-width: 540px) {
-      .grid-2 {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    input[type="text"],
-    input[type="number"],
-    input[type="password"],
-    input[type="file"],
-    select,
-    textarea {
+    .field input,
+    .field select,
+    .field textarea {
       width: 100%;
-      min-height: 44px;
       padding: 10px 12px;
-      border-radius: 10px;
-      border: 1.5px solid #94a3b8;
-      font-size: 16px;
+      font-size: 15px;
       font-family: inherit;
-      background-color: #ffffff !important;
-      color: #0f172a !important;
-      -webkit-text-fill-color: #0f172a !important;
-      opacity: 1 !important;
+      border: 1.5px solid #111827;
+      border-radius: 10px;
+      background: #ffffff;
+      color: #111827;
     }
-
-    textarea {
-      min-height: 92px;
+    .field textarea {
+      min-height: 110px;
       resize: vertical;
     }
-
+    .bar-aksi {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
     .btn-utama {
-      min-height: 44px;
+      background: #111827;
+      color: #fef08a;
+      border: 1.5px solid #111827;
+      border-radius: 10px;
       padding: 10px 16px;
-      border-radius: 12px;
-      border: none;
-      background: var(--biru);
-      color: #ffffff;
       font-size: 15px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
     }
-
+    .btn-utama:hover {
+      background: #f59e0b;
+      color: #111827;
+    }
     .btn-kedua {
-      min-height: 44px;
+      background: #fde047;
+      color: #111827;
+      border: 1.5px solid #111827;
+      border-radius: 10px;
       padding: 10px 14px;
-      border-radius: 12px;
-      border: 1px solid #cbd5e1;
-      background: #f1f5f9;
-      color: var(--teks);
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
     }
-
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .kpi-card {
-      background: #f8fafc;
-      border: 1px solid var(--garis);
-      border-radius: 12px;
-      padding: 10px 12px;
-    }
-
-    .kpi-card.highlight {
-      background: var(--hijau-bg);
-      border-color: #86efac;
-    }
-
-    .kpi-card.rugi {
-      background: #ffe4e6;
-      border-color: #fda4af;
-    }
-
-    .kpi-label {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    .kpi-val {
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--teks);
-      margin-top: 2px;
-    }
-
     .hasil-box {
-      margin-top: 12px;
-      padding: 12px;
-      border-radius: 12px;
-      background: #f8fafc;
-      border: 1px solid var(--garis);
+      background: #fef08a;
+      border: 2px solid #111827;
+      border-radius: 14px;
+      padding: 16px;
       white-space: pre-wrap;
       font-size: 15px;
+      min-height: 120px;
     }
 
-    .contoh-item {
-      border: 1px solid var(--garis);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 10px;
-      background: var(--kuning-bg);
+    /* Chat Bot Layanan */
+    #chatbotLimoWrapper {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 9999;
     }
-
-    .legal-pills {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .legal-jenis-btn {
-      min-height: 42px;
-      border-radius: 10px;
-      border: 1.5px solid #cbd5e1;
-      background: #f8fafc;
-      color: var(--teks);
+    #btnToggleChatbotLimo {
+      background: #f59e0b;
+      color: #111827;
+      border: 2px solid #111827;
+      border-radius: 999px;
+      padding: 10px 16px;
       font-size: 14px;
       font-weight: 800;
       cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
     }
-
-    .legal-jenis-btn.aktif {
-      border-color: var(--biru);
-      background: #e0f2fe;
-      color: var(--biru-gelap);
-    }
-
-    .link-izin-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .link-izin-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      min-height: 42px;
-      padding: 8px 10px;
-      border-radius: 10px;
-      border: 1px solid #bae6fd;
-      background: #f0f9ff;
-      color: var(--biru-gelap);
-      font-size: 13px;
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    .preview-logo-merek {
-      margin-top: 8px;
-      max-height: 90px;
-      max-width: 100%;
-      border-radius: 10px;
-      border: 1px solid var(--garis);
+    #panelChatbotLimo {
       display: none;
-      object-fit: contain;
-      background: #ffffff;
-      padding: 4px;
+      width: 320px;
+      max-width: calc(100vw - 32px);
+      background: #fef9c3;
+      color: #111827;
+      border: 2px solid #111827;
+      border-radius: 14px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
     }
-
-    .bottom-nav {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 68px;
-      background: var(--kartu);
-      border-top: 1px solid var(--garis);
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      z-index: 50;
-    }
-
-    .bnav-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
+    .chat-header {
+      background: #fde047;
+      padding: 10px 12px;
+      border-bottom: 2px solid #111827;
       display: flex;
-      flex-direction: column;
+      justify-content: space-between;
       align-items: center;
-      justify-content: center;
-      gap: 2px;
-      font-size: 12px;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    #btnTutupChatbotLimo {
+      background: #111827;
+      color: #fef08a;
+      border: none;
+      border-radius: 6px;
+      padding: 3px 9px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
     }
-
-    .bnav-btn.aktif {
-      color: var(--biru);
-      border-top: 3px solid var(--biru);
+    #riwayatChatbotLimo {
+      height: 220px;
+      overflow-y: auto;
+      padding: 10px;
+      background: #fffef2;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
     }
-  #btnStatusApi.online { background-color: #16a34a !important; color: #ffffff !important; border-color: #16a34a !important; }
-</style>
+    #formChatbotLimo {
+      display: flex;
+      gap: 6px;
+      padding: 8px;
+      background: #fef9c3;
+      border-top: 2px solid #111827;
+    }
+    #inputChatbotLimo {
+      flex: 1;
+      padding: 8px 10px;
+      font-size: 14px;
+      border: 1.5px solid #111827;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #111827;
+    }
+    #btnKirimChatbotLimo {
+      background: #111827;
+      color: #fef08a;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
 </head>
 <body>
-  <div class="app-wrap">
-    <div class="topbar">
-      <button type="button" id="btnKembaliInduk" class="btn-icon-menu" title="Kembali ke Portal">☰</button>
-      <div class="brand-tag">KREASI AI STUDIO UMKM<br />KECAMATAN LIMO</div>
-      <button type="button" id="btnStatusApi" class="api-pill offline">● Cek API...</button>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">Portal UMKM Kecamatan Limo</a>
+      <nav class="nav-group" aria-label="Navigasi Utama">
+        <a class="nav-btn" href="/">Beranda</a>
+        <a class="nav-btn" href="/marketplace-limo.html">Marketplace UMKM Limo</a>
+        <a class="nav-btn aktif" href="/kreasi.html">Kreasi AI Studio</a>
+        <a class="nav-btn" href="/drama.html">Studio Drama</a>
+        <a class="nav-btn" href="/animasi.html">Studio Animasi</a>
+        <a class="nav-btn" href="/musik.html">Studio Music Lab</a>
+        <a class="nav-btn" href="/arsitek.html">Arsitek Keajaiban</a>
+      </nav>
     </div>
+  </header>
 
-    <!-- TAB 1: BERANDA -->
-    <section id="tab-beranda" class="tab-view">
-      <div class="hero-greet">
-        <h1>Selamat Datang,<br />Pelaku UMKM Depok!</h1>
-        <div class="sub-judul">Riset • Buat • Jual • Ukur</div>
-      </div>
+  <main class="container">
+    <section class="kartu">
+      <h1>Kreasi AI Studio</h1>
+      <p>Buat caption jualan, ide promosi, dan rencana konten singkat untuk UMKM Kecamatan Limo.</p>
 
-      <div class="hero-banner">
-        <h2>Pondasi Digital Marketing &amp; HPP<br />Teori, Praktik &amp; Hitung Untung</h2>
-        <button type="button" id="btnMulaiBuat" class="btn-cta-gelap">Mulai Praktik &amp; Buat Konten</button>
-      </div>
+      <form id="formKreasi">
+        <div class="grid-form">
+          <div class="field">
+            <label for="inputProdukKreasi">Nama Produk / Usaha</label>
+            <input id="inputProdukKreasi" type="text" placeholder="Contoh: Sabun Cuci Piring Lerak" required />
+          </div>
+          <div class="field">
+            <label for="selectWilayahKreasi">Wilayah / Kelurahan</label>
+            <select id="selectWilayahKreasi">
+              <option value="Kel. Limo, Kec. Limo">Kel. Limo, Kec. Limo</option>
+              <option value="Kel. Meruyung, Kec. Limo">Kel. Meruyung, Kec. Limo</option>
+              <option value="Kel. Grogol, Kec. Limo">Kel. Grogol, Kec. Limo</option>
+              <option value="Kel. Krukut, Kec. Limo">Kel. Krukut, Kec. Limo</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="selectJenisKreasi">Jenis Keluaran</label>
+            <select id="selectJenisKreasi">
+              <option value="Caption WhatsApp & Status">Caption WhatsApp & Status</option>
+              <option value="Ide Promo & Paket Hemat">Ide Promo & Paket Hemat</option>
+              <option value="3 Ide Konten Harian">3 Ide Konten Harian</option>
+            </select>
+          </div>
+        </div>
 
-      <div class="menu-grid-4">
-        <button type="button" class="tile-btn" data-buka-tab="riset">
-          <span class="tile-icon">📐</span>
-          <span>Pondasi &amp;<br />Praktik</span>
-        </button>
+        <div class="field">
+          <label for="inputCatatanKreasi">Keunggulan Produk & Target Pembeli</label>
+          <textarea
+            id="inputCatatanKreasi"
+            placeholder="Contoh: Bahan alami lerak, lembut di tangan, harga terjangkau untuk ibu rumah tangga sekitar Limo."
+          ></textarea>
+        </div>
 
-        <button type="button" class="tile-btn kuning" data-buka-tab="contoh">
-          <span class="tile-icon">💡</span>
-          <span>Contoh<br />UMKM</span>
-        </button>
-
-        <button type="button" class="tile-btn hijau" data-buka-tab="buat">
-          <span class="tile-icon">✍️</span>
-          <span>Buat Konten<br />Jualan</span>
-        </button>
-
-        <button type="button" class="tile-btn biru" data-buka-tab="profil">
-          <span class="tile-icon">👤</span>
-          <span>Profil &amp;<br />API Key</span>
-        </button>
-      </div>
-
-      <button type="button" class="btn-lebar-sekunder" data-buka-tab="hpp">
-        🧮 Kalkulator HPP, Margin Produk &amp; Profit Bulanan
-      </button>
-
-      <button type="button" class="btn-legalitas-lebar" data-buka-tab="legalitas">
-        📄 Legalitas Usaha: NIB • Halal • PIRT • Merek &amp; Logo
-      </button>
-
-      <div class="quote-limo">
-        <div class="tag-limo">☀️ SEMANGAT UMKM KECAMATAN LIMO</div>
-        <p>“Pemasaran yang sehat bukan sekadar ramai ditonton, tetapi jelas HPP-nya, jujur mutunya, dan nyata keuntungan bersihnya.”</p>
-      </div>
+        <div class="bar-aksi">
+          <button type="submit" class="btn-utama" id="btnBuatKreasi">Buat Materi Promosi</button>
+          <button type="button" class="btn-kedua" id="btnSalinKreasi">Salin Hasil</button>
+        </div>
+      </form>
     </section>
 
-    <!-- TAB 2: PONDASI DIGITAL MARKETING (TEORI & PRAKTIK RISET - BUAT - JUAL - UKUR) -->
-    <section id="tab-riset" class="tab-view" hidden>
-      <div class="panel-box">
-        <h3>Pondasi Digital Marketing: Teori &amp; Praktik</h3>
-        <p style="margin:0 0 10px;font-size:14px;color:var(--muted);">Pilih pilar untuk memahami prinsip dasar sekaligus langsung mempraktikkannya pada produk Anda.</p>
-
-        <div class="pilar-tabs" role="group" aria-label="Pilar Digital Marketing">
-          <button type="button" class="pilar-btn aktif" data-pilar="riset">1. Riset</button>
-          <button type="button" class="pilar-btn" data-pilar="buat">2. Buat</button>
-          <button type="button" class="pilar-btn" data-pilar="jual">3. Jual</button>
-          <button type="button" class="pilar-btn" data-pilar="ukur">4. Ukur</button>
-        </div>
-
-        <div id="kotakTeoriPilar" class="teori-box"></div>
-
-        <div class="field-group">
-          <label for="produkPondasi">Nama Produk Praktik</label>
-          <input id="produkPondasi" type="text" placeholder="Contoh: Sabun Cuci Piring Lerak / Sambal Rumahan" />
-        </div>
-        <div class="field-group">
-          <label for="targetPondasi">Siapa Pembeli &amp; Masalah Utamanya?</label>
-          <input id="targetPondasi" type="text" placeholder="Contoh: Ibu rumah tangga butuh produk bersih kesat & hemat" />
-        </div>
-        <div class="field-group">
-          <label for="catatanPraktikPilar">Catatan Praktik / Angka Uji Coba Anda</label>
-          <textarea id="catatanPraktikPilar" placeholder="Contoh: Posting 3 video minggu ini, catat jumlah views, komentar/DM, dan pesanan masuk."></textarea>
-        </div>
-
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" id="btnSimpanPraktikPilar" class="btn-utama">Susun Rencana Praktik</button>
-          <button type="button" id="btnKirimKeKonten" class="btn-kedua">Lanjut ke Buat Konten →</button>
-        </div>
-
-        <div id="hasilPraktikPilar" class="hasil-box">Pilih pilar di atas, isi data produk, lalu klik "Susun Rencana Praktik".</div>
-      </div>
+    <section class="kartu">
+      <h2 style="margin:0 0 10px;font-size:19px;font-weight:800;">Hasil Kreasi</h2>
+      <div id="hasilKreasi" class="hasil-box">Hasil akan tampil di sini setelah tombol "Buat Materi Promosi" ditekan.</div>
     </section>
+  </main>
 
-    <!-- TAB 3: CONTOH UMKM -->
-    <section id="tab-contoh" class="tab-view" hidden>
-      <div class="panel-box">
-        <h3>Contoh Template Promosi UMKM</h3>
-        <div class="contoh-item">
-          <strong>1. Produk Kebersihan Rumah Tangga</strong>
-          <p style="margin:6px 0 8px;font-size:14px;">Teori &amp; Praktik: Tunjukkan masalah minyak/noda membandel di 3 detik pertama, bukti hasil bersih kesat, lalu ajakan pesan yang jelas.</p>
-          <button type="button" class="btn-kedua btn-pakai-contoh" data-produk="Sabun Cuci Piring Lerak & Aroma Nanas Segar" data-manfaat="Bersih kesat angkat minyak, wangi segar, dan lembut di tangan." data-cta="Pesan sekarang via WA atau marketplace resmi kami.">Pakai Template Ini</button>
-        </div>
-        <div class="contoh-item">
-          <strong>2. Kuliner &amp; Minuman Segar Harian</strong>
-          <p style="margin:6px 0 8px;font-size:14px;">Teori &amp; Praktik: Tampilkan tekstur/kesegaran produk secara nyata, jam layanan/pengantaran area sekitar, dan promo/paket harian.</p>
-          <button type="button" class="btn-kedua btn-pakai-contoh" data-produk="Kuliner & Minuman Segar UMKM Limo" data-manfaat="Dibuat segar tiap hari, rasa pas di lidah, harga bersahabat." data-cta="Chat sekarang untuk pemesanan hari ini.">Pakai Template Ini</button>
+  <div id="chatbotLimoWrapper">
+    <div id="panelChatbotLimo">
+      <div class="chat-header">
+        <span>Chat Layanan Limo</span>
+        <button id="btnTutupChatbotLimo" type="button">X</button>
+      </div>
+      <div id="riwayatChatbotLimo">
+        <div style="background:#fef08a;border:1px solid #ca8a04;border-radius:8px;padding:8px;">
+          Halo! Ada yang bisa dibantu seputar ide promosi atau produk UMKM Kecamatan Limo?
         </div>
       </div>
-    </section>
-
-    <!-- TAB 4: BUAT KONTEN -->
-    <section id="tab-buat" class="tab-view" hidden>
-      <div class="panel-box">
-        <h3>Buat Konten Promosi (Hook + 3 Poin + 1 CTA)</h3>
-        <div class="teori-box">
-          <strong>Rumus Praktik Konten Efektif:</strong>
-          <ul>
-            <li><strong>Hook (0–3 detik):</strong> Kalimat pembuka yang menyentuh masalah atau rasa ingin tahu pembeli.</li>
-            <li><strong>3 Poin Utama:</strong> Manfaat nyata, keunggulan/bahan, dan bukti/kepercayaan.</li>
-            <li><strong>1 CTA Jelas:</strong> Satu langkah mudah (klik link, balas WA, atau sebutkan nama produk).</li>
-          </ul>
-        </div>
-        <div class="field-group">
-          <label for="namaProdukKonten">Nama Produk</label>
-          <input id="namaProdukKonten" type="text" placeholder="Contoh: Sabun Lerak / Limo Klin / Cemilan UMKM" />
-        </div>
-        <div class="field-group">
-          <label for="keunggulanKonten">Keunggulan Utama Produk</label>
-          <textarea id="keunggulanKonten" placeholder="Contoh: Bersih kesat, wangi segar, harga terjangkau, cocok dipakai tiap hari."></textarea>
-        </div>
-        <div class="field-group">
-          <label for="ctaKonten">Ajakan Bertindak (CTA)</label>
-          <input id="ctaKonten" type="text" value="Hubungi kami sekarang untuk info & pemesanan!" />
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" id="btnGenerateKonten" class="btn-utama">Generate Konten</button>
-          <button type="button" id="btnSalinKonten" class="btn-kedua">Salin Hasil</button>
-        </div>
-        <div id="hasilKonten" class="hasil-box">Isi nama produk &amp; keunggulan lalu klik "Generate Konten".</div>
-      </div>
-    </section>
-
-    <!-- TAB 5: KALKULATOR HPP, MARGIN PRODUK & PROFIT BULANAN -->
-    <section id="tab-hpp" class="tab-view" hidden>
-      <div class="panel-box">
-        <h3>Kalkulator HPP, Margin &amp; Profit Bulanan</h3>
-        <p style="margin:0 0 12px;font-size:14px;color:var(--muted);">
-          Hitung biaya pokok per unit (HPP), margin keuntungan setiap produk terjual, serta proyeksi profit bersih dalam 1 bulan.
-        </p>
-
-        <div class="field-group">
-          <label for="namaProdukHpp">Nama Produk</label>
-          <input id="namaProdukHpp" type="text" placeholder="Contoh: Sabun Cuci Piring Lerak 500ml" />
-        </div>
-
-        <div class="grid-2">
-          <div class="field-group">
-            <label for="biayaBahanBatch">Total Biaya Bahan &amp; Kemasan per Batch (Rp)</label>
-            <input id="biayaBahanBatch" type="number" min="0" placeholder="Contoh: 200000" />
-          </div>
-          <div class="field-group">
-            <label for="jumlahUnitBatch">Jumlah Unit Dihasilkan per Batch (pcs/unit)</label>
-            <input id="jumlahUnitBatch" type="number" min="1" placeholder="Contoh: 40" />
-          </div>
-        </div>
-
-        <div class="grid-2">
-          <div class="field-group">
-            <label for="hargaJualUnit">Harga Jual per Unit (Rp)</label>
-            <input id="hargaJualUnit" type="number" min="0" placeholder="Contoh: 12000" />
-          </div>
-          <div class="field-group">
-            <label for="terjualPerHari">Rata-rata Unit Terjual per Hari</label>
-            <input id="terjualPerHari" type="number" min="0" step="any" placeholder="Contoh: 10" />
-          </div>
-        </div>
-
-        <div class="grid-2">
-          <div class="field-group">
-            <label for="hariJualBulan">Hari Jual Efektif dalam 1 Bulan</label>
-            <input id="hariJualBulan" type="number" min="1" max="31" value="26" />
-          </div>
-          <div class="field-group">
-            <label for="biayaTetapBulan">Biaya Operasional / Iklan / Ongkir Bulanan (Rp)</label>
-            <input id="biayaTetapBulan" type="number" min="0" value="0" placeholder="Contoh: 150000" />
-          </div>
-        </div>
-
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" id="btnHitungProfitLengkap" class="btn-utama">Hitung HPP, Margin &amp; Profit Bulanan</button>
-          <button type="button" id="btnResetHpp" class="btn-kedua">Reset Angka</button>
-        </div>
-
-        <div class="kpi-grid">
-          <div class="kpi-card">
-            <div class="kpi-label">HPP per Unit</div>
-            <div id="kpiHppUnit" class="kpi-val">Rp 0</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Margin per Produk Terjual</div>
-            <div id="kpiMarginUnit" class="kpi-val">Rp 0 (0%)</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Omzet Estimasi / Bulan</div>
-            <div id="kpiOmzetBulan" class="kpi-val">Rp 0</div>
-          </div>
-          <div id="kpiProfitCard" class="kpi-card highlight">
-            <div class="kpi-label">Profit Bersih / Bulan</div>
-            <div id="kpiProfitBulan" class="kpi-val">Rp 0</div>
-          </div>
-        </div>
-
-        <div id="rincianHppProfit" class="hasil-box">Masukkan biaya bahan/kemasan, jumlah unit, harga jual, dan target terjual per hari untuk melihat rincian margin dan profit bulanan.</div>
-      </div>
-    </section>
-
-    <!-- TAB 6: LEGALITAS -->
-    <section id="tab-legalitas" class="tab-view" hidden>
-      <div class="panel-box">
-        <h3>Legalitas Usaha &amp; Logo Merek</h3>
-        <p style="margin:0 0 10px;font-size:14px;color:var(--muted);">Pilih jenis legalitas, isi nomor dokumen/sertifikat, unggah logo merek, dan buka portal resmi pengurusan perizinan.</p>
-
-        <div class="legal-pills" role="group" aria-label="Pilih Jenis Legalitas">
-          <button type="button" class="legal-jenis-btn aktif" data-legal="NIB">NIB</button>
-          <button type="button" class="legal-jenis-btn" data-legal="Halal">Halal</button>
-          <button type="button" class="legal-jenis-btn" data-legal="PIRT">PIRT</button>
-          <button type="button" class="legal-jenis-btn" data-legal="Merek">Merek</button>
-        </div>
-
-        <div class="field-group">
-          <label for="namaMerekLegal">Nama Merek / Usaha</label>
-          <input id="namaMerekLegal" type="text" placeholder="Contoh: SAPIRCling / Limo Klin / D'nisa Food" />
-        </div>
-
-        <div class="field-group">
-          <label id="labelNomorLegal" for="nomorLegal">Nomor NIB</label>
-          <input id="nomorLegal" type="text" placeholder="Masukkan nomor NIB / Sertifikat Halal / PIRT / Merek" />
-        </div>
-
-        <div class="field-group">
-          <label for="uploadLogoMerek">Upload Logo Merek (JPG/PNG)</label>
-          <input id="uploadLogoMerek" type="file" accept="image/*" />
-          <img id="previewLogoMerek" class="preview-logo-merek" alt="Pratinjau Logo Merek" />
-        </div>
-
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" id="btnSimpanLegalitas" class="btn-utama">Simpan Data Legalitas</button>
-          <button type="button" id="btnHapusLogoMerek" class="btn-kedua">Hapus Logo</button>
-        </div>
-
-        <div id="ringkasanLegalitas" class="hasil-box">Belum ada nomor legalitas tersimpan untuk pilihan aktif.</div>
-
-        <div style="margin-top:14px;">
-          <div style="font-size:14px;font-weight:800;margin-bottom:6px;">Link Pengurusan Perizinan Resmi:</div>
-          <div class="link-izin-grid">
-            <a class="link-izin-btn" href="https://oss.go.id/" target="_blank" rel="noopener noreferrer">OSS (NIB &amp; Izin Usaha)</a>
-            <a class="link-izin-btn" href="https://ptsp.halal.go.id/" target="_blank" rel="noopener noreferrer">BPJPH (Sertifikat Halal)</a>
-            <a class="link-izin-btn" href="https://sppirt.pom.go.id/" target="_blank" rel="noopener noreferrer">SPP-IRT (PIRT Pangan)</a>
-            <a class="link-izin-btn" href="https://dgip.go.id/" target="_blank" rel="noopener noreferrer">DJKI (Pendaftaran Merek)</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 7: PROFIL & API KEY -->
-    <section id="tab-profil" class="tab-view" hidden>
-      <div class="panel-box">
-        <h3>Profil Usaha &amp; Pengaturan API Key</h3>
-        <div class="field-group">
-          <label for="namaUsahaProfil">Nama UMKM / Pengelola</label>
-          <input id="namaUsahaProfil" type="text" placeholder="Contoh: UMKM Limo - WUB 2023" />
-        </div>
-        <div class="field-group">
-          <label for="inputApiKey">Gemini API Key (Opsional jika server sudah pasang)</label>
-          <input id="inputApiKey" type="password" placeholder="AIza..." />
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" id="btnSimpanProfil" class="btn-utama">Simpan Pengaturan</button>
-          <button type="button" id="btnCekUlangApi" class="btn-kedua">Cek Status API</button>
-        </div>
-        <div id="infoProfil" class="hasil-box">Pengaturan disimpan lokal di browser HP/PC Anda.</div>
-      </div>
-    </section>
+      <form id="formChatbotLimo">
+        <input id="inputChatbotLimo" type="text" placeholder="Tulis pertanyaan..." autocomplete="off" />
+        <button id="btnKirimChatbotLimo" type="submit">Kirim</button>
+      </form>
+    </div>
+    <button id="btnToggleChatbotLimo" type="button">Chat Layanan Limo</button>
   </div>
 
-  <nav class="bottom-nav" aria-label="Navigasi Bawah">
-    <button type="button" class="bnav-btn aktif" data-buka-tab="beranda">🏠<span>Beranda</span></button>
-    <button type="button" class="bnav-btn" data-buka-tab="riset">📐<span>Pondasi</span></button>
-    <button type="button" class="bnav-btn" data-buka-tab="buat">✍️<span>Buat</span></button>
-    <button type="button" class="bnav-btn" data-buka-tab="hpp">🧮<span>HPP</span></button>
-    <button type="button" class="bnav-btn" data-buka-tab="legalitas">📄<span>Legalitas</span></button>
-  </nav>
-
-  <script src="studio-nav.js"></script>
   <script>
     (function () {
-      const views = document.querySelectorAll(".tab-view");
-      const navButtons = document.querySelectorAll("[data-buka-tab]");
-      const bnavButtons = document.querySelectorAll(".bnav-btn[data-buka-tab]");
-      const btnStatusApi = document.getElementById("btnStatusApi");
-      const inputApiKey = document.getElementById("inputApiKey");
-      const namaUsahaProfil = document.getElementById("namaUsahaProfil");
-      const infoProfil = document.getElementById("infoProfil");
+      const form = document.getElementById("formKreasi");
+      const btnBuat = document.getElementById("btnBuatKreasi");
+      const btnSalin = document.getElementById("btnSalinKreasi");
+      const hasilEl = document.getElementById("hasilKreasi");
 
-      const STORAGE_KEY = "umkm_api_key_v1";
-      const STORAGE_USAHA = "umkm_nama_usaha_v1";
-      const STORAGE_LEGAL = "umkm_legalitas_v1";
-      const STORAGE_LOGO = "umkm_logo_merek_v1";
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const produk = document.getElementById("inputProdukKreasi").value.trim();
+        const wilayah = document.getElementById("selectWilayahKreasi").value;
+        const jenis = document.getElementById("selectJenisKreasi").value;
+        const catatan = document.getElementById("inputCatatanKreasi").value.trim();
 
-      if (inputApiKey) inputApiKey.value = localStorage.getItem(STORAGE_KEY) || "";
-      if (namaUsahaProfil) namaUsahaProfil.value = localStorage.getItem(STORAGE_USAHA) || "";
+        if (!produk) return;
 
-      function bukaTab(namaTab) {
-        views.forEach((v) => {
-          v.hidden = v.id !== "tab-" + namaTab;
-        });
-        bnavButtons.forEach((b) => {
-          b.classList.toggle("aktif", b.dataset.bukaTab === namaTab);
-        });
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
+        btnBuat.disabled = true;
+        btnBuat.textContent = "Sedang menyusun...";
+        hasilEl.textContent = "Menghubungi asisten AI lokal (llama3.2)...";
 
-      navButtons.forEach((btn) => {
-        btn.addEventListener("click", () => bukaTab(btn.dataset.bukaTab));
-      });
-
-      document.getElementById("btnMulaiBuat")?.addEventListener("click", () => bukaTab("buat"));
-
-      document.getElementById("btnKembaliInduk")?.addEventListener("click", () => {
-        if (window.parent && window.parent !== window) {
-          window.parent.postMessage({ action: "kembali-portal" }, "*");
-        } else {
-          bukaTab("beranda");
-        }
-      });
-
-      async function cekStatusApi() {
-        const lokalKey = (localStorage.getItem(STORAGE_KEY) || "").trim();
-        let serverActive = false;
-        try {
-          const res = await fetch("/api/status");
-          if (res.ok) {
-            const data = await res.json();
-            serverActive = Boolean(data && (data.serverApiKeyActive || data.hasServerKey || data.serverApiKeyConfigured));
-          }
-        } catch (_) {}
-
-        if (!btnStatusApi) return;
-
-        if (lokalKey || serverActive) {
-          btnStatusApi.textContent = serverActive && !lokalKey ? "API Server Aktif" : "API Aktif";
-          btnStatusApi.classList.remove("offline");
-          btnStatusApi.classList.add("online");
-          btnStatusApi.style.setProperty("background-color", "#16a34a", "important");
-          btnStatusApi.style.setProperty("color", "#ffffff", "important");
-          btnStatusApi.style.setProperty("border-color", "#16a34a", "important");
-        } else {
-          btnStatusApi.textContent = "Atur API Key";
-          btnStatusApi.classList.remove("online");
-          btnStatusApi.classList.add("offline");
-          btnStatusApi.style.removeProperty("background-color");
-          btnStatusApi.style.removeProperty("color");
-          btnStatusApi.style.removeProperty("border-color");
-        }
-      }
-      btnStatusApi?.addEventListener("click", () => bukaTab("profil"));
-      document.getElementById("btnCekUlangApi")?.addEventListener("click", cekStatusApi);
-
-      document.getElementById("btnSimpanProfil")?.addEventListener("click", () => {
-        localStorage.setItem(STORAGE_KEY, (inputApiKey?.value || "").trim());
-        localStorage.setItem(STORAGE_USAHA, (namaUsahaProfil?.value || "").trim());
-        infoProfil.textContent = "Tersimpan! Pengaturan profil & API Key sudah diperbarui.";
-        cekStatusApi();
-      });
-
-      const materiPilar = {
-        riset: {
-          judul: "Teori Riset: Kenali Pembeli Sebelum Berjualan",
-          poin: [
-            "Pembeli tidak membeli sekadar barang, tetapi membeli solusi atas masalah atau keinginannya.",
-            "Catat pertanyaan paling sering muncul di chat, komentar yang diulang, dan kendala harga/kemasan.",
-            "Praktik: Tentukan 1 segmen pembeli paling dekat dan 1 manfaat utama yang paling mereka butuhkan."
-          ]
-        },
-        buat: {
-          judul: "Teori Buat: Pesan Singkat, Jelas & Mudah Dipahami",
-          poin: [
-            "Gunakan struktur Hook (3 detik pertama) + 3 Poin Keunggulan/Bukti + 1 Ajakan Bertindak (CTA).",
-            "Hindari bahasa terlalu teknis; gunakan kalimat percakapan sehari-hari yang jujur dan sesuai fakta produk.",
-            "Praktik: Buat minimal 1 konten harian yang menonjolkan pemakaian nyata atau testimoni jujur."
-          ]
-        },
-        jual: {
-          judul: "Teori Jual: Bangun Kepercayaan & Permudah Transaksi",
-          poin: [
-            "Orang membeli saat rasa percaya lebih besar daripada keraguan (kejelasan harga, stok, legalitas/mutu, dan respon cepat).",
-            "Sediakan jalur pesan yang jelas (WA, marketplace, atau titik ambil/antar) dan respon ramah tanpa bertele-tele.",
-            "Praktik: Siapkan jawaban cepat untuk pertanyaan harga, cara pesan, dan keunggulan utama produk."
-          ]
-        },
-        ukur: {
-          judul: "Teori Ukur: Evaluasi Angka Bukan Sekadar Perasaan",
-          poin: [
-            "Pantau 3 indikator utama: jangkauan/views, interaksi/chat masuk, serta konversi order dan margin/profit bersih.",
-            "Hentikan atau perbaiki konten/promo yang ramai ditonton tetapi sepi respon; gandakan yang menghasilkan order untung.",
-            "Praktik: Cek HPP per unit dan profit bulanan di Kalkulator HPP agar jualan tetap menguntungkan."
-          ]
-        }
-      };
-
-      let pilarAktif = "riset";
-      const kotakTeoriPilar = document.getElementById("kotakTeoriPilar");
-
-      function renderTeoriPilar() {
-        const item = materiPilar[pilarAktif] || materiPilar.riset;
-        if (!kotakTeoriPilar) return;
-        kotakTeoriPilar.innerHTML =
-          `<strong>${item.judul}</strong><ul>` +
-          item.poin.map((p) => `<li>${p}</li>`).join("") +
-          `</ul>`;
-      }
-
-      document.querySelectorAll(".pilar-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          pilarAktif = btn.dataset.pilar || "riset";
-          document.querySelectorAll(".pilar-btn").forEach((b) => {
-            b.classList.toggle("aktif", b.dataset.pilar === pilarAktif);
-          });
-          renderTeoriPilar();
-        });
-      });
-
-      document.getElementById("btnSimpanPraktikPilar")?.addEventListener("click", () => {
-        const produk = (document.getElementById("produkPondasi")?.value || "Produk UMKM").trim();
-        const target = (document.getElementById("targetPondasi")?.value || "Pembeli utama").trim();
-        const catatan = (document.getElementById("catatanPraktikPilar")?.value || "-").trim();
-        document.getElementById("hasilPraktikPilar").textContent =
-          `Rencana Praktik [${pilarAktif.toUpperCase()}]\n` +
-          `• Produk: ${produk}\n` +
-          `• Target & Masalah Pembeli: ${target}\n` +
-          `• Catatan Praktik / Uji Coba: ${catatan}`;
-      });
-
-      document.getElementById("btnKirimKeKonten")?.addEventListener("click", () => {
-        const produk = (document.getElementById("produkPondasi")?.value || "").trim();
-        const target = (document.getElementById("targetPondasi")?.value || "").trim();
-        if (produk) document.getElementById("namaProdukKonten").value = produk;
-        if (target) document.getElementById("keunggulanKonten").value = target;
-        bukaTab("buat");
-      });
-
-      document.querySelectorAll(".btn-pakai-contoh").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          document.getElementById("namaProdukKonten").value = btn.dataset.produk || "";
-          document.getElementById("keunggulanKonten").value = btn.dataset.manfaat || "";
-          document.getElementById("ctaKonten").value = btn.dataset.cta || "";
-          bukaTab("buat");
-        });
-      });
-
-      document.getElementById("btnGenerateKonten")?.addEventListener("click", async () => {
-        const produk = (document.getElementById("namaProdukKonten")?.value || "").trim();
-        const keunggulan = (document.getElementById("keunggulanKonten")?.value || "").trim();
-        const cta = (document.getElementById("ctaKonten")?.value || "Hubungi kami sekarang!").trim();
-        const hasilEl = document.getElementById("hasilKonten");
-
-        if (!produk) {
-          hasilEl.textContent = "Silakan isi nama produk terlebih dahulu.";
-          return;
-        }
-
-        hasilEl.textContent = "Sedang menyusun konten promosi...";
-        const prompt = `Buatkan konten promosi UMKM singkat dalam bahasa Indonesia dengan format: HOOK, 3 POIN KEUNGGULAN, 1 CTA, dan CAPTION singkat. Produk: ${produk}. Keunggulan: ${keunggulan}. CTA: ${cta}.`;
-        const apiKey = (localStorage.getItem(STORAGE_KEY) || "").trim();
+        const prompt =
+          "Jenis keluaran: " + jenis +
+          "\nProduk/Usaha: " + produk +
+          "\nWilayah: " + wilayah +
+          "\nCatatan keunggulan & target pembeli: " + (catatan || "Produk UMKM lokal berkualitas.");
 
         try {
-          const res = await fetch("/api/generate", {
+          const res = await fetch("/api/arsitek-keajaiban", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ prompt, apiKey }),
+            body: JSON.stringify({
+              mode: "kreasi",
+              produk,
+              wilayah,
+              prompt
+            })
           });
           const data = await res.json();
-          hasilEl.textContent = res.ok && data.text
-            ? data.text
-            : `HOOK:\nKenalan dulu sama ${produk} yang bikin aktivitas makin praktis!\n\n` +
-              `3 POIN KEUNGGULAN:\n1. ${keunggulan || "Kualitas terjaga untuk kebutuhan sehari-hari"}\n` +
-              `2. Mudah digunakan dan cocok untuk keluarga/usaha\n` +
-              `3. Nilai manfaat sepadan dengan harganya\n\n` +
-              `CTA:\n${cta}`;
-        } catch (_) {
-          hasilEl.textContent =
-            `HOOK:\n${produk} siap bantu kebutuhan harian Anda!\n\n` +
-            `3 POIN KEUNGGULAN:\n1. ${keunggulan || "Praktis & bermanfaat"}\n2. Terjangkau\n3. Siap kirim\n\n` +
-            `CTA:\n${cta}`;
+          const teks = (data && (data.hasil || data.response || data.error)) || "Tidak ada hasil.";
+          hasilEl.textContent = String(teks).replace(/\*\*/g, "");
+        } catch (_err) {
+          hasilEl.textContent = "Gagal terhubung ke server lokal. Pastikan node app.js dan Ollama berjalan.";
+        } finally {
+          btnBuat.disabled = false;
+          btnBuat.textContent = "Buat Materi Promosi";
         }
       });
 
-      document.getElementById("btnSalinKonten")?.addEventListener("click", async () => {
-        const teks = document.getElementById("hasilKonten")?.textContent || "";
+      btnSalin.addEventListener("click", function () {
+        const teks = hasilEl.textContent || "";
         if (!teks.trim()) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(teks).then(function () {
+            alert("Hasil berhasil disalin.");
+          }).catch(function () {});
+        }
+      });
+
+      // Chat Bot Layanan Limo
+      const btnToggle = document.getElementById("btnToggleChatbotLimo");
+      const btnTutup = document.getElementById("btnTutupChatbotLimo");
+      const panel = document.getElementById("panelChatbotLimo");
+      const formChat = document.getElementById("formChatbotLimo");
+      const inputChat = document.getElementById("inputChatbotLimo");
+      const riwayatChat = document.getElementById("riwayatChatbotLimo");
+
+      btnToggle.addEventListener("click", function () {
+        const buka = panel.style.display === "block";
+        panel.style.display = buka ? "none" : "block";
+        if (!buka) inputChat.focus();
+      });
+
+      btnTutup.addEventListener("click", function () {
+        panel.style.display = "none";
+      });
+
+      function tambahPesanChat(teks, dariUser) {
+        const div = document.createElement("div");
+        div.style.padding = "8px 10px";
+        div.style.borderRadius = "9px";
+        div.style.whiteSpace = "pre-wrap";
+        div.style.maxWidth = "90%";
+        if (dariUser) {
+          div.style.alignSelf = "flex-end";
+          div.style.background = "#111827";
+          div.style.color = "#ffffff";
+        } else {
+          div.style.alignSelf = "flex-start";
+          div.style.background = "#fef08a";
+          div.style.color = "#111827";
+          div.style.border = "1px solid #ca8a04";
+        }
+        div.textContent = String(teks || "").replace(/\*\*/g, "");
+        riwayatChat.appendChild(div);
+        riwayatChat.scrollTop = riwayatChat.scrollHeight;
+        return div;
+      }
+
+      formChat.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const pesan = inputChat.value.trim();
+        if (!pesan) return;
+        tambahPesanChat(pesan, true);
+        inputChat.value = "";
+        const out = tambahPesanChat("Sedang memproses...", false);
         try {
-          await navigator.clipboard.writeText(teks);
-          alert("Konten berhasil disalin.");
-        } catch (_) {}
-      });
-
-      function formatRupiah(angka) {
-        const bulat = Math.round(Number(angka) || 0);
-        return "Rp " + bulat.toLocaleString("id-ID");
-      }
-
-      function hitungHppDanProfit() {
-        const namaProduk = (document.getElementById("namaProdukHpp")?.value || "Produk UMKM").trim();
-        const biayaBatch = Math.max(0, Number(document.getElementById("biayaBahanBatch")?.value || 0));
-        const unitBatch = Math.max(0, Number(document.getElementById("jumlahUnitBatch")?.value || 0));
-        const hargaJual = Math.max(0, Number(document.getElementById("hargaJualUnit")?.value || 0));
-        const terjualHari = Math.max(0, Number(document.getElementById("terjualPerHari")?.value || 0));
-        const hariBulan = Math.max(1, Math.min(31, Number(document.getElementById("hariJualBulan")?.value || 26)));
-        const biayaTetap = Math.max(0, Number(document.getElementById("biayaTetapBulan")?.value || 0));
-
-        const hppUnit = unitBatch > 0 ? biayaBatch / unitBatch : 0;
-        const marginUnit = hargaJual - hppUnit;
-        const marginPersen = hargaJual > 0 ? (marginUnit / hargaJual) * 100 : 0;
-
-        const unitBulan = terjualHari * hariBulan;
-        const omzetBulan = unitBulan * hargaJual;
-        const hppTerjualBulan = unitBulan * hppUnit;
-        const labaKotorBulan = unitBulan * marginUnit;
-        const profitBersihBulan = labaKotorBulan - biayaTetap;
-
-        document.getElementById("kpiHppUnit").textContent = formatRupiah(hppUnit);
-        document.getElementById("kpiMarginUnit").textContent = `${formatRupiah(marginUnit)} (${marginPersen.toFixed(1)}%)`;
-        document.getElementById("kpiOmzetBulan").textContent = formatRupiah(omzetBulan);
-
-        const kpiProfitEl = document.getElementById("kpiProfitBulan");
-        const kpiProfitCard = document.getElementById("kpiProfitCard");
-        kpiProfitEl.textContent = formatRupiah(profitBersihBulan);
-        if (kpiProfitCard) {
-          kpiProfitCard.classList.toggle("rugi", profitBersihBulan < 0);
-          kpiProfitCard.classList.toggle("highlight", profitBersihBulan >= 0);
-        }
-
-        document.getElementById("rincianHppProfit").textContent =
-          `Produk: ${namaProduk}\n` +
-          `• HPP per Unit: ${formatRupiah(hppUnit)} (dari ${formatRupiah(biayaBatch)} ÷ ${unitBatch || 0} unit)\n` +
-          `• Harga Jual per Unit: ${formatRupiah(hargaJual)}\n` +
-          `• Margin per Produk Terjual: ${formatRupiah(marginUnit)} (${marginPersen.toFixed(1)}% dari harga jual)\n` +
-          `• Estimasi Terjual 1 Bulan: ${unitBulan.toLocaleString("id-ID")} unit (${terjualHari}/hari × ${hariBulan} hari)\n` +
-          `• Omzet Kotor 1 Bulan: ${formatRupiah(omzetBulan)}\n` +
-          `• Total HPP Barang Terjual: ${formatRupiah(hppTerjualBulan)} | Biaya Bulanan Tambahan: ${formatRupiah(biayaTetap)}\n` +
-          `• Estimasi Profit Bersih 1 Bulan: ${formatRupiah(profitBersihBulan)}`;
-      }
-
-      ["biayaBahanBatch", "jumlahUnitBatch", "hargaJualUnit", "terjualPerHari", "hariJualBulan", "biayaTetapBulan", "namaProdukHpp"].forEach((id) => {
-        document.getElementById(id)?.addEventListener("input", hitungHppDanProfit);
-      });
-
-      document.getElementById("btnHitungProfitLengkap")?.addEventListener("click", hitungHppDanProfit);
-
-      document.getElementById("btnResetHpp")?.addEventListener("click", () => {
-        ["namaProdukHpp", "biayaBahanBatch", "jumlahUnitBatch", "hargaJualUnit", "terjualPerHari"].forEach((id) => {
-          const el = document.getElementById(id);
-          if (el) el.value = "";
-        });
-        document.getElementById("hariJualBulan").value = "26";
-        document.getElementById("biayaTetapBulan").value = "0";
-        hitungHppDanProfit();
-      });
-
-      let jenisLegalAktif = "NIB";
-      const labelNomorLegal = document.getElementById("labelNomorLegal");
-      const nomorLegal = document.getElementById("nomorLegal");
-      const namaMerekLegal = document.getElementById("namaMerekLegal");
-      const ringkasanLegalitas = document.getElementById("ringkasanLegalitas");
-      const previewLogoMerek = document.getElementById("previewLogoMerek");
-
-      function muatDataLegalitas() {
-        let data = {};
-        try {
-          data = JSON.parse(localStorage.getItem(STORAGE_LEGAL) || "{}");
-        } catch (_) {
-          data = {};
-        }
-        if (data.namaMerek && namaMerekLegal) namaMerekLegal.value = data.namaMerek;
-        const nomorPerJenis = data.nomorPerJenis || {};
-        if (nomorLegal) nomorLegal.value = nomorPerJenis[jenisLegalAktif] || "";
-
-        const logoData = localStorage.getItem(STORAGE_LOGO) || "";
-        if (previewLogoMerek) {
-          if (logoData) {
-            previewLogoMerek.src = logoData;
-            previewLogoMerek.style.display = "block";
-          } else {
-            previewLogoMerek.removeAttribute("src");
-            previewLogoMerek.style.display = "none";
-          }
-        }
-
-        const daftarRingkas = ["NIB", "Halal", "PIRT", "Merek"].map((k) => {
-          const val = nomorPerJenis[k] ? nomorPerJenis[k] : "Belum diisi";
-          return `• ${k}: ${val}`;
-        });
-        if (ringkasanLegalitas) {
-          ringkasanLegalitas.textContent =
-            `Merek/Usaha: ${data.namaMerek || "Belum diisi"}\n` +
-            `Jenis aktif: ${jenisLegalAktif}\n` +
-            daftarRingkas.join("\n") +
-            `\n• Logo Merek: ${logoData ? "Terpasang" : "Belum diunggah"}`;
-        }
-      }
-
-      document.querySelectorAll(".legal-jenis-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          jenisLegalAktif = btn.dataset.legal || "NIB";
-          document.querySelectorAll(".legal-jenis-btn").forEach((b) => {
-            b.classList.toggle("aktif", b.dataset.legal === jenisLegalAktif);
+          const res = await fetch("/api/arsitek-keajaiban", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              mode: "chat-marketplace-limo",
+              prompt: pesan
+            })
           });
-          if (labelNomorLegal) labelNomorLegal.textContent = `Nomor ${jenisLegalAktif}`;
-          muatDataLegalitas();
-        });
-      });
-
-      document.getElementById("uploadLogoMerek")?.addEventListener("change", (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          if (typeof reader.result === "string") {
-            try {
-              localStorage.setItem(STORAGE_LOGO, reader.result);
-            } catch (_) {}
-            muatDataLegalitas();
-          }
-        };
-        reader.readAsDataURL(file);
-      });
-
-      document.getElementById("btnHapusLogoMerek")?.addEventListener("click", () => {
-        localStorage.removeItem(STORAGE_LOGO);
-        const inp = document.getElementById("uploadLogoMerek");
-        if (inp) inp.value = "";
-        muatDataLegalitas();
-      });
-
-      document.getElementById("btnSimpanLegalitas")?.addEventListener("click", () => {
-        let data = {};
-        try {
-          data = JSON.parse(localStorage.getItem(STORAGE_LEGAL) || "{}");
-        } catch (_) {
-          data = {};
+          const data = await res.json();
+          const hasil = (data && (data.hasil || data.response || data.error)) || "Belum ada balasan.";
+          out.textContent = String(hasil).replace(/\*\*/g, "");
+        } catch (_err) {
+          out.textContent = "Server lokal belum merespons. Pastikan node app.js dan Ollama aktif.";
         }
-        data.namaMerek = (namaMerekLegal?.value || "").trim();
-        data.nomorPerJenis = data.nomorPerJenis || {};
-        data.nomorPerJenis[jenisLegalAktif] = (nomorLegal?.value || "").trim();
-        localStorage.setItem(STORAGE_LEGAL, JSON.stringify(data));
-        muatDataLegalitas();
+        riwayatChat.scrollTop = riwayatChat.scrollHeight;
       });
-
-      renderTeoriPilar();
-      hitungHppDanProfit();
-      muatDataLegalitas();
-      cekStatusApi();
     })();
   </script>
 </body>
