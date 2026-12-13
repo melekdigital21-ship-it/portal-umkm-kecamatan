@@ -1,150 +1,206 @@
 ﻿<!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kreasi AI Studio - Portal UMKM Kecamatan Limo</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kreasi AI Studio - Portal UMKM Kecamatan Limo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="chat-widget.js"></script>
 </head>
-<script src="chat-widget.js"></script>
-<body class="bg-amber-50 text-gray-900 font-sans min-h-screen pb-12">
+<body class="bg-amber-50 text-gray-900 font-sans min-h-screen">
+  <header class="bg-amber-300/90 border-b-2 border-amber-400 px-4 py-3">
+    <div class="max-w-4xl mx-auto flex items-center justify-between gap-3">
+      <div class="font-bold text-lg sm:text-xl text-gray-950">
+        Portal UMKM Kecamatan Limo
+      </div>
+      <a
+        href="index.html"
+        class="bg-white hover:bg-amber-100 text-gray-900 font-semibold text-sm px-3.5 py-2 rounded-lg border border-amber-500 transition"
+      >
+        &larr; Kembali ke Portal
+      </a>
+    </div>
+  </header>
 
-    <!-- Header Ringkas dengan 1 Tombol Kembali ke Portal -->
-    <header class="bg-amber-300/90 border-b-2 border-amber-400 sticky top-0 z-20 px-4 py-3.5 shadow-sm">
-        <div class="max-w-4xl mx-auto flex items-center justify-between gap-3">
-            <h1 class="text-lg sm:text-xl font-extrabold text-gray-950 tracking-tight truncate">
-                Portal UMKM Kecamatan Limo
-            </h1>
-            <a href="index.html" class="shrink-0 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl active:scale-[0.99] transition">
-                ← Kembali ke Portal
-            </a>
+  <main class="max-w-4xl mx-auto px-4 py-6">
+    <section class="bg-white border-2 border-amber-300 rounded-2xl p-5 sm:p-6 shadow-sm">
+      <h1 class="text-2xl font-bold text-gray-950">Kreasi AI Studio</h1>
+      <p class="text-gray-700 mt-1 text-base">
+        Buat caption jualan, ide promosi, dan rencana konten singkat untuk UMKM Kecamatan Limo.
+      </p>
+
+      <form id="formKreasi" class="mt-6 space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <label for="namaProduk" class="block text-sm font-bold text-gray-800 mb-1.5">
+              Nama Produk / Usaha
+            </label>
+            <input
+              id="namaProduk"
+              name="namaProduk"
+              type="text"
+              placeholder="Contoh: Sabun Cuci Piring Lerak"
+              class="w-full rounded-xl border border-gray-300 bg-amber-50/40 px-3.5 py-2.5 text-base text-gray-900 focus:outline-none focus:ring-2 focus:ring-amber-500"
+              required
+            />
+          </div>
+
+          <div>
+            <label for="wilayah" class="block text-sm font-bold text-gray-800 mb-1.5">
+              Wilayah / Kelurahan
+            </label>
+            <select
+              id="wilayah"
+              name="wilayah"
+              class="w-full rounded-xl border border-gray-300 bg-amber-50/40 px-3.5 py-2.5 text-base text-gray-900 focus:outline-none focus:ring-2 focus:ring-amber-500"
+            >
+              <option value="Kel. Limo, Kec. Limo" selected>Kel. Limo, Kec. Limo</option>
+              <option value="Kel. Meruyung, Kec. Limo">Kel. Meruyung, Kec. Limo</option>
+              <option value="Kel. Grogol, Kec. Limo">Kel. Grogol, Kec. Limo</option>
+              <option value="Kel. Krukut, Kec. Limo">Kel. Krukut, Kec. Limo</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="jenisKeluaran" class="block text-sm font-bold text-gray-800 mb-1.5">
+              Jenis Keluaran
+            </label>
+            <select
+              id="jenisKeluaran"
+              name="jenisKeluaran"
+              class="w-full rounded-xl border border-gray-300 bg-amber-50/40 px-3.5 py-2.5 text-base text-gray-900 focus:outline-none focus:ring-2 focus:ring-amber-500"
+            >
+              <option value="Caption WhatsApp" selected>Caption WhatsApp</option>
+              <option value="Ide Promosi & Promo">Ide Promosi &amp; Promo</option>
+              <option value="Rencana Konten Singkat">Rencana Konten Singkat</option>
+              <option value="Naskah Video Pendek">Naskah Video Pendek</option>
+            </select>
+          </div>
         </div>
-    </header>
 
-    <!-- Konten Utama -->
-    <main class="max-w-4xl mx-auto px-4 pt-5 space-y-5">
+        <div>
+          <label for="keunggulan" class="block text-sm font-bold text-gray-800 mb-1.5">
+            Keunggulan Produk &amp; Target Pembeli
+          </label>
+          <textarea
+            id="keunggulan"
+            name="keunggulan"
+            rows="3"
+            placeholder="Contoh: Bahan alami lerak, lembut di tangan, harga terjangkau untuk ibu rumah tangga sekitar Limo."
+            class="w-full rounded-xl border border-gray-300 bg-amber-50/40 px-3.5 py-2.5 text-base text-gray-900 focus:outline-none focus:ring-2 focus:ring-amber-500"
+            required
+          ></textarea>
+        </div>
 
-        <!-- Kartu Form Kreasi AI Studio -->
-        <section class="bg-white border-2 border-gray-800 rounded-2xl p-4 sm:p-6 shadow-sm">
-            <h2 class="text-xl sm:text-2xl font-extrabold text-gray-950">Kreasi AI Studio</h2>
-            <p class="text-sm text-gray-700 mt-1 leading-relaxed">
-                Buat caption jualan, ide promosi, dan rencana konten singkat untuk UMKM Kecamatan Limo.
-            </p>
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <button
+            id="btnBuat"
+            type="submit"
+            class="bg-slate-800 hover:bg-slate-900 disabled:opacity-60 text-white font-semibold px-5 py-2.5 rounded-xl text-base transition cursor-pointer"
+          >
+            Buat Materi Promosi
+          </button>
 
-            <div class="mt-5 space-y-4">
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-                    <div>
-                        <label for="nama-produk" class="block text-sm font-bold text-gray-900 mb-1.5">
-                            Nama Produk / Usaha
-                        </label>
-                        <input id="nama-produk" type="text" placeholder="Contoh: Sabun Cuci Piring Lerak"
-                            class="w-full px-3.5 py-2.5 rounded-xl border border-gray-400 bg-white text-gray-900 text-sm focus:border-slate-900 focus:outline-none">
-                    </div>
+          <button
+            id="btnSalin"
+            type="button"
+            class="bg-amber-100 hover:bg-amber-200 text-gray-900 font-semibold px-5 py-2.5 rounded-xl text-base border border-amber-300 transition cursor-pointer"
+          >
+            Salin Hasil
+          </button>
+        </div>
+      </form>
 
-                    <div>
-                        <label for="wilayah-kelurahan" class="block text-sm font-bold text-gray-900 mb-1.5">
-                            Wilayah / Kelurahan
-                        </label>
-                        <select id="wilayah-kelurahan"
-                            class="w-full px-3.5 py-2.5 rounded-xl border border-gray-400 bg-white text-gray-900 text-sm font-semibold focus:border-slate-900 focus:outline-none">
-                            <option value="Kel. Limo, Kec. Limo">Kel. Limo, Kec. Limo</option>
-                            <option value="Kel. Meruyung, Kec. Limo">Kel. Meruyung, Kec. Limo</option>
-                            <option value="Kel. Grogol, Kec. Limo">Kel. Grogol, Kec. Limo</option>
-                            <option value="Kel. Krukut, Kec. Limo">Kel. Krukut, Kec. Limo</option>
-                        </select>
-                    </div>
+      <p id="statusPesan" class="mt-4 text-sm font-medium text-gray-700 hidden"></p>
 
-                    <div>
-                        <label for="jenis-keluaran" class="block text-sm font-bold text-gray-900 mb-1.5">
-                            Jenis Keluaran
-                        </label>
-                        <select id="jenis-keluaran"
-                            class="w-full px-3.5 py-2.5 rounded-xl border border-gray-400 bg-white text-gray-900 text-sm font-semibold focus:border-slate-900 focus:outline-none">
-                            <option value="Caption WhatsApp">Caption WhatsApp</option>
-                            <option value="Ide Promosi Lokal">Ide Promosi Lokal</option>
-                            <option value="Rencana Konten Singkat">Rencana Konten Singkat</option>
-                        </select>
-                    </div>
-                </div>
+      <div id="kotakHasil" class="mt-5 hidden">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-sm font-bold text-gray-800">Hasil Materi Promosi</span>
+          <span id="labelProvider" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-200 text-gray-900"></span>
+        </div>
+        <pre
+          id="isiHasil"
+          class="whitespace-pre-wrap break-words bg-amber-50 border border-amber-200 rounded-xl p-4 text-base text-gray-900 font-sans leading-relaxed"
+        ></pre>
+      </div>
+    </section>
+  </main>
 
-                <div>
-                    <label for="keunggulan-produk" class="block text-sm font-bold text-gray-900 mb-1.5">
-                        Keunggulan Produk & Target Pembeli
-                    </label>
-                    <textarea id="keunggulan-produk" rows="4"
-                        placeholder="Contoh: Bahan alami lerak, lembut di tangan, harga terjangkau untuk ibu rumah tangga sekitar Limo."
-                        class="w-full p-3.5 rounded-xl border border-gray-400 bg-white text-gray-900 text-sm leading-relaxed focus:border-slate-900 focus:outline-none"></textarea>
-                </div>
+  <script>
+    const formKreasi = document.getElementById("formKreasi");
+    const btnBuat = document.getElementById("btnBuat");
+    const btnSalin = document.getElementById("btnSalin");
+    const statusPesan = document.getElementById("statusPesan");
+    const kotakHasil = document.getElementById("kotakHasil");
+    const isiHasil = document.getElementById("isiHasil");
+    const labelProvider = document.getElementById("labelProvider");
 
-                <div class="flex flex-wrap gap-3 pt-1">
-                    <button type="button" onclick="buatMateriPromosi()"
-                        class="bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm px-5 py-3 rounded-xl active:scale-[0.99] transition">
-                        Buat Materi Promosi
-                    </button>
-                    <button type="button" onclick="salinHasil()"
-                        class="bg-amber-200 hover:bg-amber-300 border border-gray-800 text-gray-950 font-bold text-sm px-5 py-3 rounded-xl active:scale-[0.99] transition">
-                        Salin Hasil
-                    </button>
-                </div>
-            </div>
-        </section>
+    function tampilStatus(teks, isError = false) {
+      statusPesan.textContent = teks;
+      statusPesan.className = isError
+        ? "mt-4 text-sm font-semibold text-red-700"
+        : "mt-4 text-sm font-semibold text-emerald-800";
+      statusPesan.classList.remove("hidden");
+    }
 
-        <!-- Kotak Hasil Keluaran -->
-        <section id="kotak-hasil" class="hidden bg-white border-2 border-gray-800 rounded-2xl p-4 sm:p-6 shadow-sm">
-            <div class="flex items-center justify-between gap-2 mb-3">
-                <h3 id="judul-hasil" class="text-base sm:text-lg font-extrabold text-gray-950">Hasil Materi Promosi</h3>
-                <span id="status-salin" class="text-xs font-bold text-emerald-700 hidden">Tersalin!</span>
-            </div>
-            <pre id="teks-hasil" class="whitespace-pre-wrap font-sans text-sm text-gray-800 bg-amber-50/80 border border-amber-300 rounded-xl p-4 leading-relaxed"></pre>
-        </section>
+    formKreasi.addEventListener("submit", async (e) => {
+      e.preventDefault();
 
-    </main>
+      const payload = {
+        namaProduk: document.getElementById("namaProduk").value.trim(),
+        wilayah: document.getElementById("wilayah").value,
+        jenisKeluaran: document.getElementById("jenisKeluaran").value,
+        keunggulan: document.getElementById("keunggulan").value.trim()
+      };
 
-    <script>
-        function buatMateriPromosi() {
-            const produk = document.getElementById('nama-produk').value.trim() || "Produk Unggulan UMKM";
-            const wilayah = document.getElementById('wilayah-kelurahan').value;
-            const jenis = document.getElementById('jenis-keluaran').value;
-            const keunggulan = document.getElementById('keunggulan-produk').value.trim() || "Kualitas terjaga, harga bersahabat, dan siap diantar dekat rumah.";
+      btnBuat.disabled = true;
+      btnBuat.textContent = "Sedang Membuat...";
+      tampilStatus("Menghubungi AI untuk menyusun materi promosi...");
 
-            let hasil = "";
+      try {
+        const res = await fetch("/api/kreasi", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
 
-            if (jenis === "Caption WhatsApp") {
-                hasil = `Assalamualaikum / Halo warga ${wilayah}! 👋\n\n` +
-                    `Lagi cari *${produk}* yang praktis dan terpercaya di sekitar kita?\n` +
-                    `✨ Keunggulan: ${keunggulan}\n\n` +
-                    `🛵 Bisa diantar cepat area Limo, Meruyung, Grogol, & Krukut.\n` +
-                    `💬 Balas pesan ini atau klik link katalog untuk order sekarang ya!`;
-            } else if (jenis === "Ide Promosi Lokal") {
-                hasil = `IDE PROMOSI LOKAL — ${produk.toUpperCase()} (${wilayah})\n\n` +
-                    `1. Promo Tetangga Dekat: Diskon atau ongkir hemat khusus pesanan dari ${wilayah}.\n` +
-                    `2. Testimoni Warga Sekitar: Bagikan foto/ulasan singkat pembeli sekitar agar makin dipercaya.\n` +
-                    `3. Highlight Keunggulan: Tonjolkan "${keunggulan}" di status WA & grup warga.`;
-            } else {
-                hasil = `RENCANA KONTEN SINGKAT — ${produk.toUpperCase()}\n` +
-                    `Wilayah: ${wilayah}\n\n` +
-                    `• Konten 1 (Hook): Tunjukkan masalah sehari-hari lalu kenalkan ${produk}.\n` +
-                    `• Konten 2 (Keunggulan): Perlihatkan detail "${keunggulan}" secara langsung.\n` +
-                    `• Konten 3 (Ajakan): Ajak warga sekitar pesan lewat WhatsApp / Marketplace UMKM Limo.`;
-            }
-
-            document.getElementById('judul-hasil').innerText = `Hasil: ${jenis}`;
-            document.getElementById('teks-hasil').innerText = hasil;
-            document.getElementById('status-salin').classList.add('hidden');
-            document.getElementById('kotak-hasil').classList.remove('hidden');
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.error || "Gagal membuat materi promosi.");
         }
 
-        function salinHasil() {
-            const kotak = document.getElementById('kotak-hasil');
-            if (kotak.classList.contains('hidden')) {
-                buatMateriPromosi();
-            }
-            const teks = document.getElementById('teks-hasil').innerText;
-            navigator.clipboard.writeText(teks).then(() => {
-                const status = document.getElementById('status-salin');
-                status.classList.remove('hidden');
-            });
-        }
-    </script>
+        isiHasil.textContent = data.hasil || "";
+        labelProvider.textContent = data.provider ? `Sumber: ${data.provider.toUpperCase()}` : "Selesai";
+        kotakHasil.classList.remove("hidden");
+        tampilStatus("Materi promosi berhasil dibuat.");
+      } catch (err) {
+        tampilStatus(err.message || "Terjadi kesalahan.", true);
+      } finally {
+        btnBuat.disabled = false;
+        btnBuat.textContent = "Buat Materi Promosi";
+      }
+    });
+
+    btnSalin.addEventListener("click", async () => {
+      const teks = isiHasil.textContent || "";
+      if (!teks.trim()) {
+        tampilStatus("Belum ada hasil untuk disalin.", true);
+        return;
+      }
+
+      try {
+        await navigator.clipboard.writeText(teks);
+        tampilStatus("Hasil berhasil disalin ke clipboard.");
+      } catch {
+        const areaSementara = document.createElement("textarea");
+        areaSementara.value = teks;
+        document.body.appendChild(areaSementara);
+        areaSementara.select();
+        document.execCommand("copy");
+        document.body.removeChild(areaSementara);
+        tampilStatus("Hasil berhasil disalin.");
+      }
+    });
+  </script>
 </body>
 </html>
