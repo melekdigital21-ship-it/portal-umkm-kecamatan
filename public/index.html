@@ -14,25 +14,22 @@
       font-size: 16px;
       line-height: 1.5;
     }
-    .container {
+    .topbar-hero {
+      background: #fde047;
+      border-bottom: 2px solid #111827;
+      padding: 18px 16px;
+    }
+    .topbar-inner {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 18px 16px 100px;
     }
-    .hero {
-      background: #fffef2;
-      border: 2px solid #111827;
-      border-radius: 16px;
-      padding: 18px;
-      margin-bottom: 18px;
-    }
-    .hero h1 {
-      margin: 0 0 8px;
-      font-size: 24px;
+    .topbar-hero h1 {
+      margin: 0 0 6px;
+      font-size: 25px;
       line-height: 1.25;
       font-weight: 900;
     }
-    .hero p {
+    .topbar-hero p {
       margin: 0 0 12px;
       font-size: 15px;
       color: #1f2937;
@@ -43,12 +40,17 @@
       gap: 8px;
     }
     .wilayah-pill {
-      background: #fef08a;
+      background: #fffef2;
       border: 1.5px solid #111827;
       border-radius: 999px;
       padding: 4px 12px;
       font-size: 13px;
       font-weight: 700;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 16px 110px;
     }
     .grid-modul {
       display: grid;
@@ -113,27 +115,30 @@
       margin-bottom: 6px;
     }
 
-    /* Chat Bot Layanan */
+    /* Widget Chat Layanan Limo */
     #chatbotLimoWrapper {
       position: fixed;
       right: 16px;
       bottom: 16px;
       z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
     }
     #btnToggleChatbotLimo {
       background: #f59e0b;
       color: #111827;
       border: 2px solid #111827;
       border-radius: 999px;
-      padding: 10px 16px;
-      font-size: 14px;
+      padding: 11px 18px;
+      font-size: 15px;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
     }
     #panelChatbotLimo {
       display: none;
-      width: 320px;
+      width: 340px;
       max-width: calc(100vw - 32px);
       background: #fef9c3;
       color: #111827;
@@ -141,7 +146,7 @@
       border-radius: 14px;
       margin-bottom: 10px;
       overflow: hidden;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
     }
     .chat-header {
       background: #fde047;
@@ -153,18 +158,48 @@
       font-weight: 800;
       font-size: 14px;
     }
+    .chat-substatus {
+      font-size: 11px;
+      font-weight: 700;
+      background: #fffef2;
+      border: 1px solid #111827;
+      border-radius: 999px;
+      padding: 2px 8px;
+      margin-left: 6px;
+    }
     #btnTutupChatbotLimo {
       background: #111827;
       color: #fef08a;
       border: none;
       border-radius: 6px;
-      padding: 3px 9px;
+      padding: 4px 10px;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
     }
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 8px 10px;
+      background: #fef9c3;
+      border-bottom: 1px solid #d4d4aa;
+    }
+    .chip-btn {
+      background: #fffef2;
+      color: #111827;
+      border: 1px solid #111827;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip-btn:hover {
+      background: #fde047;
+    }
     #riwayatChatbotLimo {
-      height: 220px;
+      height: 230px;
       overflow-y: auto;
       padding: 10px;
       background: #fffef2;
@@ -194,7 +229,7 @@
       color: #fef08a;
       border: none;
       border-radius: 8px;
-      padding: 8px 12px;
+      padding: 8px 14px;
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
@@ -202,8 +237,8 @@
   </style>
 </head>
 <body>
-  <main class="container">
-    <section class="hero">
+  <header class="topbar-hero">
+    <div class="topbar-inner">
       <h1>Portal UMKM Kecamatan Limo</h1>
       <p>
         Pusat belanja produk lokal, pengelolaan toko, dan pembuatan materi usaha untuk pelaku UMKM Kecamatan Limo.
@@ -214,8 +249,10 @@
         <span class="wilayah-pill">Kel. Grogol</span>
         <span class="wilayah-pill">Kel. Krukut</span>
       </div>
-    </section>
+    </div>
+  </header>
 
+  <main class="container">
     <section class="grid-modul" aria-label="Daftar Modul">
       <article class="kartu">
         <div>
@@ -260,7 +297,7 @@
       <article class="kartu">
         <div>
           <h2>Arsitek Keajaiban</h2>
-          <p>Ruang tanya jawab cepat untuk merancang ide usaha, materi pelatihan, dan solusi harian UMKM.</p>
+          <p>Ruang tanya jawab cepat untuk merancang ide usaha, materi promosi, dan langkah praktis harian UMKM.</p>
         </div>
         <a class="aksi-btn" href="/arsitek.html">Buka Arsitek Keajaiban</a>
       </article>
@@ -279,16 +316,24 @@
   <div id="chatbotLimoWrapper">
     <div id="panelChatbotLimo">
       <div class="chat-header">
-        <span>Chat Layanan Limo</span>
+        <div>
+          <span>Chat Layanan Limo</span>
+          <span id="badgeSumberAi" class="chat-substatus">Siap</span>
+        </div>
         <button id="btnTutupChatbotLimo" type="button">X</button>
+      </div>
+      <div class="quick-chips">
+        <button class="chip-btn" type="button" data-tanya="Bagaimana cara menggunakan aplikasi portal ini?">Cara pakai aplikasi</button>
+        <button class="chip-btn" type="button" data-tanya="Bagaimana cara belanja atau kelola produk di Marketplace UMKM Limo?">Cara belanja &amp; toko</button>
+        <button class="chip-btn" type="button" data-tanya="Kelurahan apa saja yang ada di Portal UMKM Kecamatan Limo?">Info kelurahan</button>
       </div>
       <div id="riwayatChatbotLimo">
         <div style="background:#fef08a;border:1px solid #ca8a04;border-radius:8px;padding:8px;">
-          Halo! Silakan tanya seputar produk UMKM Kecamatan Limo, kelurahan, atau cara memakai portal ini.
+          Halo! Silakan tanya cara menggunakan aplikasi Portal UMKM Limo atau informasi produk &amp; fitur di Marketplace UMKM Kecamatan Limo.
         </div>
       </div>
       <form id="formChatbotLimo">
-        <input id="inputChatbotLimo" type="text" placeholder="Tulis pertanyaan..." autocomplete="off" />
+        <input id="inputChatbotLimo" type="text" placeholder="Tulis pertanyaan Anda..." autocomplete="off" />
         <button id="btnKirimChatbotLimo" type="submit">Kirim</button>
       </form>
     </div>
@@ -303,6 +348,8 @@
       const form = document.getElementById("formChatbotLimo");
       const input = document.getElementById("inputChatbotLimo");
       const riwayat = document.getElementById("riwayatChatbotLimo");
+      const badgeSumber = document.getElementById("badgeSumberAi");
+      const chipButtons = document.querySelectorAll(".chip-btn");
 
       if (!btnToggle || !btnTutup || !panel || !form || !input || !riwayat) return;
 
@@ -321,7 +368,7 @@
         div.style.padding = "8px 10px";
         div.style.borderRadius = "9px";
         div.style.whiteSpace = "pre-wrap";
-        div.style.maxWidth = "90%";
+        div.style.maxWidth = "92%";
         if (dariUser) {
           div.style.alignSelf = "flex-end";
           div.style.background = "#111827";
@@ -338,14 +385,13 @@
         return div;
       }
 
-      form.addEventListener("submit", async function (e) {
-        e.preventDefault();
-        const pesan = input.value.trim();
-        if (!pesan) return;
+      async function kirimPertanyaan(pesan) {
+        const teksBersih = String(pesan || "").trim();
+        if (!teksBersih) return;
 
-        tambahPesan(pesan, true);
+        tambahPesan(teksBersih, true);
         input.value = "";
-        const balasanEl = tambahPesan("Sedang memproses...", false);
+        const balasanEl = tambahPesan("Sedang menyiapkan jawaban...", false);
 
         try {
           const res = await fetch("/api/arsitek-keajaiban", {
@@ -353,18 +399,40 @@
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               mode: "chat-marketplace-limo",
-              prompt: pesan
+              prompt: teksBersih
             })
           });
           const data = await res.json();
           const teksBalasan = (data && (data.hasil || data.response || data.error)) || "Belum ada balasan.";
           balasanEl.textContent = String(teksBalasan).replace(/\*\*/g, "");
+          if (badgeSumber && data && data.sumber) {
+            badgeSumber.textContent =
+              data.sumber === "gemini"
+                ? "AI Gemini"
+                : data.sumber === "ollama"
+                ? "AI Lokal"
+                : "Panduan";
+          }
         } catch (_err) {
-          balasanEl.textContent = "Server belum merespons. Silakan coba beberapa saat lagi.";
+          balasanEl.textContent = "Server belum merespons. Pastikan server aplikasi aktif lalu coba lagi.";
         }
         riwayat.scrollTop = riwayat.scrollHeight;
+      }
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        kirimPertanyaan(input.value);
+      });
+
+      chipButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const soal = btn.getAttribute("data-tanya") || btn.textContent || "";
+          kirimPertanyaan(soal);
+        });
       });
     })();
   </script>
+  <script src="chat-widget.js"></script>
 </body>
+();
 </html>
