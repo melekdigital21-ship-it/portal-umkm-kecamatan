@@ -968,10 +968,9 @@
 
       productList.innerHTML = filtered
         .map((p) => {
-          
-const mediaHtml = p.media_url
+          const mediaHtml = p.media_url
   ? p.media_type === "video"
-    ? `<video src="${p.media_url}#t=0.5" preload="auto" playsinline controls class="w-full h-64 object-cover rounded-xl bg-amber-50"></video>`
+    ? `<video src="${p.media_url}#t=0.5" preload="metadata" playsinline controls class="w-full h-64 object-cover rounded-xl bg-amber-50"></video>`
     : `<img src="${p.media_url}" alt="${p.name || p.nama || "Produk"}" class="w-full h-64 object-cover rounded-xl">`
   : "";
 
