@@ -934,7 +934,67 @@ app.delete("/api/products/:id", async (req, res) => {
     res.status(500).json({ ok: false, error: err.message || "Gagal menghapus produk" });
   }
 });
+// ==========================================
+// CHAT LAYANAN PORTAL UMKM KECAMATAN LIMO
+// ==========================================
+async function tanganiChatLayanan(pesan) {
+  const teks = String(pesan || "").trim();
+  const rendah = teks.toLowerCase();
 
+  if (rendah.includes("hari apa") || rendah.includes("tanggal berapa")) {
+    const sekarang = new Date().toLocaleDateString("id-ID", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+      timeZone: "Asia/Jakarta"
+    });
+    return `Hari ini ${sekarang} (WIB).`;
+  }
+
+  if (rendah.includes("kelurahan") || rendah.includes("wilayah") || rendah.includes("limo")) {
+    return "Portal & Marketplace UMKM melayani wilayah Kecamatan Limo (Kel. Limo, Meruyung, Grogol, dan Krukut). Anda bisa menyaring produk berdasarkan kelurahan atau kategori langsung di halaman Marketplace.";
+  }
+
+  if (rendah.includes("belanja") || rendah.includes("keranjang") || rendah.includes("toko") || rendah.includes("pin")) {
+    return "Untuk belanja, pilih produk lalu klik Beli (WhatsApp) atau + Keranjang. Untuk mengelola stok/produk milik penjual, gunakan menu Kelola (Penjual) dengan PIN produk, atau gunakan fitur Reset PIN via WhatsApp jika lupa PIN.";
+  }
+
+  const promptLayanan = [
+    "Kamu adalah asisten layanan informasi Portal UMKM Kecamatan Limo (Limo, Meruyung, Grogol, Krukut).",
+    "Jawab dengan bahasa Indonesia yang jelas, ramah, singkat, dan membantu warga maupun pelaku UMKM.",
+    `Pertanyaan pengguna: ${teks}`
+  ].join("\n");
+
+  if (typeof panggilGeminiPromo === "function") {
+    try {
+      const jawabGemini = await panggilGeminiPromo(promptLayanan);
+      if (jawabGemini) return jawabGemini;
+    } catch (_) {}
+  }
+
+  if (typeof panggilOllamaPromo === "function") {
+    try {
+      const jawabOllama = await panggilOllamaPromo(promptLayanan);
+      if (jawabOllama) return jawabOllama;
+    } catch (_) {}
+  }
+
+  return "Halo! Silakan tanyakan cara memakai portal, belanja di Marketplace, kelola produk & PIN, atau info wilayah Kecamatan Limo.";
+}
+
+app.post("/api/chat", async (req, res) => {
+  try {
+    const pesan = String(req.body?.message || req.body?.pesan || req.body?.prompt || "").trim();
+    if (!pesan) {
+      return res.status(400).json({ ok: false, message: "Pesan tidak boleh kosong." });
+    }
+    const balasan = await tanganiChatLayanan(pesan);
+    return res.json({ ok: true, reply: balasan, jawaban: balasan, hasil: balasan });
+  } catch (err) {
+    return res.status(500).json({ ok: false, message: "Gagal memproses pesan chat layanan." });
+  }
+});
 app.listen(PORT, () => {
   console.log(`Server berjalan di http://localhost:${PORT}`);
 });
