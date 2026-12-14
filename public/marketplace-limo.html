@@ -1728,6 +1728,147 @@ function dapatkanKeranjang() {
       card.appendChild(badge);
     });
   }
+  const LIMO_STORAGE_BERAT_KEY = "limo_berat_produk_map_v1";
+
+  function ambilMapBeratProduk() {
+    try {
+      const raw = localStorage.getItem(LIMO_STORAGE_BERAT_KEY);
+      const parsed = raw ? JSON.parse(raw) : {};
+      return parsed && typeof parsed === "object" ? parsed : {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function simpanMapBeratProduk(mapObj) {
+    try {
+      localStorage.setItem(LIMO_STORAGE_BERAT_KEY, JSON.stringify(mapObj));
+    } catch (_) {}
+  }
+
+  function dapatkanKunciKartu(card) {
+    if (!card) return "";
+    const dataId =
+      card.getAttribute("data-produk-id") ||
+      card.getAttribute("data-id") ||
+      card.dataset?.id ||
+      card.dataset?.produkId ||
+      "";
+    if (dataId) return "id:" + String(dataId).trim();
+
+    const judulEl = card.querySelector("h2, h3, h4, .nama-produk, .product-title, .judul-produk");
+    const judul = (judulEl?.textContent || card.innerText || "")
+      .split("\n")
+      .map((s) => s.trim())
+      .find((s) => s.length > 2 && !/^rp\s/i.test(s) && !/^stok/i.test(s));
+
+    return judul ? "nama:" + judul.toLowerCase() : "";
+  }
+
+  function pasangInputBeratDiFormEdit() {
+    if (document.getElementById("limoEditBeratGram")) return;
+
+    const tombolSimpan = Array.from(document.querySelectorAll("button, input[type='submit']")).find((el) =>
+      /simpan perubahan/i.test((el.innerText || el.value || "").trim())
+    );
+    if (!tombolSimpan) return;
+
+    const containerForm = tombolSimpan.closest("form, .modal, .modal-content, .modal-box") || tombolSimpan.parentElement;
+    const mapBerat = ambilMapBeratProduk();
+
+    // Cari judul produk yang sedang diedit bila terlihat di modal/form
+    const teksModal = (containerForm?.innerText || "").toLowerCase();
+    let nilaiAwalGram = KONFIG.beratDefaultGram;
+    let kunciTarget = "";
+
+    for (const [kunci, gramTersimpan] of Object.entries(mapBerat)) {
+      const namaSaja = kunci.replace(/^(id:|nama:)/, "");
+      if (namaSaja && teksModal.includes(namaSaja)) {
+        kunciTarget = kunci;
+        nilaiAwalGram = Number(gramTersimpan) || KONFIG.beratDefaultGram;
+        break;
+      }
+    }
+
+    const wrapper = document.createElement("div");
+    wrapper.id = "limoWrapperEditBerat";
+    wrapper.style.marginBottom = "10px";
+    wrapper.innerHTML = `
+      <label for="limoEditBeratGram" style="display:block; font-weight:700; margin-bottom:4px;">Berat Produk per Item (gram)</label>
+      <input id="limoEditBeratGram" name="editBeratGram" type="number" min="10" step="10" value="${nilaiAwalGram}" placeholder="Contoh: 1000" style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:8px; font-size:1rem; box-sizing:border-box;">
+      <small style="display:block; color:#475569; margin-top:4px;">Contoh: 250 = 0,25 kg · 500 = 0,5 kg · 1000 = 1 kg</small>
+    `;
+
+    tombolSimpan.parentElement.insertBefore(wrapper, tombolSimpan);
+
+    tombolSimpan.addEventListener("click", function () {
+      const gramVal = Math.max(10, Math.round(Number(document.getElementById("limoEditBeratGram")?.value || KONFIG.beratDefaultGram)));
+      const currentMap = ambilMapBeratProduk();
+
+      if (kunciTarget) {
+        currentMap[kunciTarget] = gramVal;
+      } else {
+        // Coba cocokkan ulang judul produk yang aktif di modal atau kartu
+        const judulAktif = Array.from(document.querySelectorAll("h2, h3, h4, .nama-produk, .product-title"))
+          .map((el) => (el.textContent || "").trim())
+          .find((t) => t && containerForm && containerForm.innerText.includes(t));
+        if (judulAktif) {
+          currentMap["nama:" + judulAktif.toLowerCase()] = gramVal;
+        }
+      }
+
+      simpanMapBeratProduk(currentMap);
+      window.__limoBeratTerakhir = {
+        beratGram: gramVal,
+        beratKg: Number((gramVal / 1000).toFixed(3))
+      };
+
+      setTimeout(function () {
+        perbaruiLabelBeratKartu(true);
+        if (typeof window.limoHitungUlang === "function") {
+          window.limoHitungUlang();
+        }
+      }, 150);
+    }, true);
+  }
+
+  function perbaruiLabelBeratKartu(paksaPerbarui = false) {
+    const mapBerat = ambilMapBeratProduk();
+    const kartuList = document.querySelectorAll("[data-produk-id], .produk-card, .product-card, .card-produk, .card");
+
+    kartuList.forEach((card) => {
+      // Pastikan ini benar-benar kartu produk (punya tombol keranjang/beli atau harga Rp)
+      const teksKartu = card.innerText || "";
+      if (!/rp\s*[\d.]+/i.test(teksKartu) && !/keranjang/i.test(teksKartu)) return;
+
+      const kunci = dapatkanKunciKartu(card);
+      const attrGram = Number(card.getAttribute("data-berat-gram") || 0);
+      const attrKg = Number(card.getAttribute("data-berat-kg") || 0);
+      const mapGram = kunci && mapBerat[kunci] ? Number(mapBerat[kunci]) : 0;
+
+      const gram =
+        mapGram > 0
+          ? Math.round(mapGram)
+          : attrGram > 0
+          ? Math.round(attrGram)
+          : attrKg > 0
+          ? Math.round(attrKg * 1000)
+          : KONFIG.beratDefaultGram;
+
+      let badge = card.querySelector(".limo-badge-berat");
+      if (!badge) {
+        badge = document.createElement("div");
+        badge.className = "limo-badge-berat";
+        badge.style.cssText = "font-size:0.9rem; color:#374151; margin-top:4px;";
+        card.appendChild(badge);
+      } else if (!paksaPerbarui && badge.dataset.gramTerpasang === String(gram)) {
+        return;
+      }
+
+      badge.dataset.gramTerpasang = String(gram);
+      badge.innerHTML = `Berat: <strong>${formatBeratLabel(gram)}</strong> / item`;
+    });
+  }
 })();
 </script>
 </body>
