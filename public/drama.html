@@ -1,162 +1,252 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Studio Drama - Portal UMKM Kecamatan Limo</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio Drama - Portal UMKM Kecamatan Limo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background-color: #FFFDF7;
+      color: #1E293B;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+  </style>
 </head>
-<script src="chat-widget.js"></script>
-<body class="bg-amber-100/60 text-gray-900 font-sans min-h-screen">
+<body class="bg-amber-100/60 text-slate-900 antialiased">
+  <div class="max-w-xl mx-auto min-h-screen px-4 py-5">
+    <!-- Header -->
+    <header class="bg-amber-500 text-slate-950 rounded-2xl p-4 shadow-sm mb-4 flex items-center justify-between gap-3">
+      <div>
+        <h1 class="text-lg font-extrabold leading-tight">🎬 Studio Drama UMKM</h1>
+        <p class="text-xs font-semibold text-slate-900/90 mt-0.5">
+          Naskah Cerita, Sketsa Komedi &amp; Iklan Per Adegan
+        </p>
+      </div>
+      <a
+        href="/"
+        class="shrink-0 bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-bold px-3 py-2 rounded-xl border border-amber-700/30 transition"
+      >
+        ← Kembali
+      </a>
+    </header>
 
-    <div class="max-w-[430px] mx-auto min-h-screen bg-amber-50 shadow-xl border-x border-amber-300 pb-12">
+    <!-- Navigasi Cepat Antar Halaman -->
+    <nav class="flex flex-wrap gap-2 mb-4 text-xs font-bold">
+      <a href="/kreasi.html" class="bg-white hover:bg-amber-50 text-amber-900 border border-amber-300 px-3 py-2 rounded-xl">
+        ✍️ Kreasi &amp; HPP
+      </a>
+      <a href="/marketplace-limo.html" class="bg-white hover:bg-amber-50 text-amber-900 border border-amber-300 px-3 py-2 rounded-xl">
+        🛍️ Marketplace Limo
+      </a>
+    </nav>
 
-        <!-- Header Ringkas dengan 1 Tombol Kembali ke Portal -->
-        <header class="bg-amber-300 border-b-2 border-amber-400 sticky top-0 z-20 px-4 py-3.5 shadow-xs">
-            <div class="flex items-center justify-between gap-2">
-                <h1 class="text-base font-extrabold text-gray-950 tracking-tight truncate">
-                    Portal UMKM Kecamatan Limo
-                </h1>
-                <a href="index.html" class="shrink-0 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs px-3 py-2 rounded-xl active:scale-[0.99] transition">
-                    ← Kembali ke Portal
-                </a>
-            </div>
-        </header>
+    <!-- Form Studio Drama -->
+    <main class="bg-white border border-amber-200 rounded-2xl p-4 shadow-sm space-y-3.5">
+      <div>
+        <h2 class="text-base font-extrabold text-slate-900">Buat Naskah Drama / Iklan Cerita</h2>
+        <p class="text-xs text-slate-600 mt-0.5">
+          Isi detail produk dan alur cerita untuk menghasilkan naskah per adegan siap rekam.
+        </p>
+      </div>
 
-        <!-- Konten Utama -->
-        <main class="px-4 pt-4 space-y-4">
+      <div>
+        <label for="dramaNama" class="block text-xs font-bold text-amber-900 mb-1">
+          Nama Produk / Usaha *
+        </label>
+        <input
+          id="dramaNama"
+          type="text"
+          placeholder="Contoh: Sabun Cuci Piring Lerak / Warung Makan"
+          class="w-full rounded-xl border border-amber-500 bg-white px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-400"
+        />
+      </div>
 
-            <!-- Kartu Form Studio Drama -->
-            <section class="bg-white border-2 border-gray-800 rounded-2xl p-4 shadow-xs">
-                <h2 class="text-xl font-extrabold text-gray-950">Studio Drama</h2>
-                <p class="text-xs text-gray-700 mt-1 leading-relaxed">
-                    Susun cerita iklan singkat dan adegan per 10 detik (Hook, 3 Poin, dan Ajakan/CTA) untuk produk UMKM.
-                </p>
+      <div>
+        <label for="dramaJenis" class="block text-xs font-bold text-amber-900 mb-1">
+          Jenis Cerita
+        </label>
+        <select
+          id="dramaJenis"
+          class="w-full rounded-xl border border-amber-500 bg-white px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-400"
+        >
+          <option value="iklan cerita warga">Iklan Cerita Warga</option>
+          <option value="sketsa komedi singkat">Sketsa Komedi Singkat</option>
+          <option value="sebelum dan sesudah (before-after)">Sebelum &amp; Sesudah (Before–After)</option>
+        </select>
+      </div>
 
-                <div class="mt-4 space-y-3.5">
-                    <div>
-                        <label for="sumber-ai" class="block text-xs font-bold text-gray-900 mb-1">
-                            Sumber AI
-                        </label>
-                        <select id="sumber-ai"
-                            class="w-full px-3.5 py-2.5 rounded-xl border border-gray-400 bg-white text-gray-900 text-sm font-semibold focus:border-slate-900 focus:outline-none">
-                            <option value="auto">Otomatis (Gemini → Ollama)</option>
-                            <option value="gemini">Gemini API</option>
-                            <option value="ollama">Ollama Lokal</option>
-                        </select>
-                    </div>
+      <div>
+        <label for="dramaTokoh" class="block text-xs font-bold text-amber-900 mb-1">
+          Tokoh / Pemeran
+        </label>
+        <input
+          id="dramaTokoh"
+          type="text"
+          placeholder="Contoh: Ibu rumah tangga & tetangga sebelah"
+          class="w-full rounded-xl border border-amber-500 bg-white px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-400"
+        />
+      </div>
 
-                    <div>
-                        <label for="produk-usaha" class="block text-xs font-bold text-gray-900 mb-1">
-                            Produk / Usaha
-                        </label>
-                        <input id="produk-usaha" type="text" placeholder="Contoh: Sabun Cuci Piring Lerak"
-                            class="w-full px-3.5 py-2.5 rounded-xl border border-gray-400 bg-white text-gray-900 text-sm focus:border-slate-900 focus:outline-none">
-                    </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label for="dramaJumlahAdegan" class="block text-xs font-bold text-amber-900 mb-1">
+            Jumlah Adegan
+          </label>
+          <select
+            id="dramaJumlahAdegan"
+            class="w-full rounded-xl border border-amber-500 bg-white px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-400"
+          >
+            <option value="3" selected>3 Adegan</option>
+            <option value="4">4 Adegan</option>
+            <option value="5">5 Adegan</option>
+          </select>
+        </div>
+        <div>
+          <label for="dramaDurasi" class="block text-xs font-bold text-amber-900 mb-1">
+            Durasi per Adegan
+          </label>
+          <select
+            id="dramaDurasi"
+            class="w-full rounded-xl border border-amber-500 bg-white px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-400"
+          >
+            <option value="10" selected>10 detik</option>
+            <option value="8">8 detik</option>
+            <option value="15">15 detik</option>
+          </select>
+        </div>
+      </div>
 
-                    <div>
-                        <label for="pola-durasi" class="block text-xs font-bold text-gray-900 mb-1">
-                            Pola Durasi / Adegan
-                        </label>
-                        <select id="pola-durasi"
-                            class="w-full px-3.5 py-2.5 rounded-xl border border-gray-400 bg-white text-gray-900 text-sm font-semibold focus:border-slate-900 focus:outline-none">
-                            <option value="2">2 adegan x 10 detik (20 detik)</option>
-                            <option value="3" selected>3 adegan x 10 detik (30 detik)</option>
-                            <option value="4">4 adegan x 10 detik (40 detik)</option>
-                        </select>
-                    </div>
+      <div>
+        <label for="dramaPesan" class="block text-xs font-bold text-amber-900 mb-1">
+          Pesan Utama / Solusi Produk
+        </label>
+        <input
+          id="dramaPesan"
+          type="text"
+          placeholder="Contoh: Lemak hilang cepat, wangi segar, dan hemat"
+          class="w-full rounded-xl border border-amber-500 bg-white px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-400"
+        />
+      </div>
 
-                    <div>
-                        <label for="tokoh-suasana" class="block text-xs font-bold text-gray-900 mb-1">
-                            Tokoh / Suasana
-                        </label>
-                        <input id="tokoh-suasana" type="text" placeholder="Contoh: Ibu rumah tangga di dapur"
-                            class="w-full px-3.5 py-2.5 rounded-xl border border-gray-400 bg-white text-gray-900 text-sm focus:border-slate-900 focus:outline-none">
-                    </div>
+      <div>
+        <label for="dramaSumberAi" class="block text-xs font-bold text-amber-900 mb-1">
+          Sumber AI
+        </label>
+        <select
+          id="dramaSumberAi"
+          class="w-full rounded-xl border border-amber-500 bg-white px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-400"
+        >
+          <option value="auto" selected>Otomatis (Gemini → Ollama → Draft)</option>
+          <option value="gemini">Gemini API</option>
+          <option value="ollama">Ollama Lokal</option>
+        </select>
+      </div>
 
-                    <div>
-                        <label for="situasi-solusi" class="block text-xs font-bold text-gray-900 mb-1">
-                            Situasi Masalah & Solusi Produk
-                        </label>
-                        <textarea id="situasi-solusi" rows="4"
-                            placeholder="Contoh: Piring berminyak menumpuk, tangan terasa kasar, lalu beralih ke sabun lerak yang bersih dan lembut."
-                            class="w-full p-3.5 rounded-xl border border-gray-400 bg-white text-gray-900 text-sm leading-relaxed focus:border-slate-900 focus:outline-none"></textarea>
-                    </div>
+      <!-- Tombol Aksi -->
+      <div class="flex flex-wrap gap-2 pt-1">
+        <button
+          type="button"
+          id="btnBuatDrama"
+          onclick="buatNaskahDrama()"
+          class="flex-1 min-w-[160px] bg-green-700 hover:bg-green-800 disabled:opacity-60 text-white font-bold text-sm px-4 py-2.5 rounded-xl transition cursor-pointer"
+        >
+          Buat Naskah Drama
+        </button>
+        <button
+          type="button"
+          onclick="salinHasilDrama()"
+          class="bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-500 font-bold text-sm px-3.5 py-2.5 rounded-xl transition cursor-pointer"
+        >
+          Salin
+        </button>
+        <button
+          type="button"
+          onclick="bersihkanFormDrama()"
+          class="bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm px-3.5 py-2.5 rounded-xl transition cursor-pointer"
+        >
+          Bersihkan
+        </button>
+      </div>
 
-                    <div class="flex flex-wrap gap-2.5 pt-1">
-                        <button type="button" onclick="buatNaskahDrama()"
-                            class="bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm px-4 py-3 rounded-xl active:scale-[0.99] transition">
-                            Buat Naskah Drama
-                        </button>
-                        <button type="button" onclick="salinNaskah()"
-                            class="bg-amber-200 hover:bg-amber-300 border border-gray-800 text-gray-950 font-bold text-sm px-4 py-3 rounded-xl active:scale-[0.99] transition">
-                            Salin Naskah
-                        </button>
-                    </div>
-                </div>
-            </section>
+      <!-- Kotak Hasil -->
+      <div
+        id="hasilDrama"
+        class="mt-3 rounded-xl bg-amber-50 border border-amber-400 p-3.5 text-sm text-slate-900 whitespace-pre-wrap leading-relaxed"
+      >Naskah drama per adegan akan tampil di sini.</div>
+    </main>
+  </div>
 
-            <!-- Kotak Hasil Naskah Drama -->
-            <section id="kotak-hasil" class="hidden bg-white border-2 border-gray-800 rounded-2xl p-4 shadow-xs">
-                <div class="flex items-center justify-between gap-2 mb-2.5">
-                    <h3 id="judul-hasil" class="text-sm font-extrabold text-gray-950">Hasil Naskah Drama Iklan</h3>
-                    <span id="status-salin" class="text-xs font-bold text-emerald-700 hidden">Tersalin!</span>
-                </div>
-                <pre id="teks-hasil" class="whitespace-pre-wrap font-sans text-sm text-gray-800 bg-amber-50/80 border border-amber-300 rounded-xl p-3.5 leading-relaxed"></pre>
-            </section>
+  <script src="chat-widget.js"></script>
+  <script>
+    async function buatNaskahDrama() {
+      const nama = document.getElementById("dramaNama").value.trim();
+      const jenisCerita = document.getElementById("dramaJenis").value;
+      const tokoh = document.getElementById("dramaTokoh").value.trim();
+      const jumlahAdegan = Number(document.getElementById("dramaJumlahAdegan").value || 3);
+      const durasiAdegan = Number(document.getElementById("dramaDurasi").value || 10);
+      const pesanUtama = document.getElementById("dramaPesan").value.trim();
+      const provider = document.getElementById("dramaSumberAi").value;
 
-        </main>
-    </div>
+      const hasilEl = document.getElementById("hasilDrama");
+      const btn = document.getElementById("btnBuatDrama");
 
-    <script>
-        async function buatNaskahDrama() {
-            const produk = document.getElementById('produk-usaha').value.trim() || "Produk Unggulan UMKM";
-            const jumlahAdegan = document.getElementById('pola-durasi').value;
-            const tokoh = document.getElementById('tokoh-suasana').value.trim() || "Warga lokal & tetangga sekitar rumah";
-            const situasi = document.getElementById('situasi-solusi').value.trim() || "Kesulitan mencari produk yang berkualitas dan dekat, lalu menemukan solusi praktis dari UMKM Kecamatan Limo.";
-            const provider = document.getElementById('sumber-ai').value;
+      if (!nama) {
+        alert("Silakan isi nama produk atau usaha terlebih dahulu.");
+        return;
+      }
 
-            const kotakHasil = document.getElementById('kotak-hasil');
-            const judulHasil = document.getElementById('judul-hasil');
-            const teksHasil = document.getElementById('teks-hasil');
+      btn.disabled = true;
+      btn.textContent = "Menyusun Drama...";
+      hasilEl.textContent = "Sedang menyusun naskah drama per adegan...";
 
-            kotakHasil.classList.remove('hidden');
-            document.getElementById('status-salin').classList.add('hidden');
-            judulHasil.innerText = `Memproses (${jumlahAdegan} Adegan x 10 Detik)...`;
-            teksHasil.innerText = "Sedang menyusun naskah drama...";
+      try {
+        const res = await fetch("/api/kreasi/naskah-drama", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            nama,
+            jenisCerita,
+            tokoh,
+            jumlahAdegan,
+            durasiAdegan,
+            pesanUtama,
+            provider
+          })
+        });
 
-            try {
-                const res = await fetch('/api/generate', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        modul: 'drama',
-                        provider,
-                        data: { produk, jumlahAdegan, tokoh, situasi }
-                    })
-                });
-                const result = await res.json();
-                if (!result.ok) throw new Error(result.error || 'Gagal memuat hasil');
-
-                judulHasil.innerText = `Hasil Naskah (${jumlahAdegan} x 10s) • ${result.sumber}`;
-                teksHasil.innerText = result.hasil;
-            } catch (err) {
-                judulHasil.innerText = "Terjadi Kendala";
-                teksHasil.innerText = `Tidak dapat memuat hasil AI: ${err.message}\nPeriksa server Node.js, GEMINI_API_KEY di .env, atau layanan Ollama lokal.`;
-            }
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) {
+          hasilEl.textContent = data.message || "Gagal membuat naskah drama.";
+          return;
         }
 
-        function salinNaskah() {
-            const kotak = document.getElementById('kotak-hasil');
-            if (kotak.classList.contains('hidden')) {
-                buatNaskahDrama();
-                return;
-            }
-            const teks = document.getElementById('teks-hasil').innerText;
-            navigator.clipboard.writeText(teks).then(() => {
-                document.getElementById('status-salin').classList.remove('hidden');
-            });
-        }
-    </script>
+        hasilEl.textContent = `[Sumber: ${data.sumber}]\n\n${data.hasil}`;
+      } catch (err) {
+        hasilEl.textContent = "Gagal menghubungi server. Pastikan node app.js sedang berjalan.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Buat Naskah Drama";
+      }
+    }
+
+    function salinHasilDrama() {
+      const el = document.getElementById("hasilDrama");
+      if (!el) return;
+      const teks = el.textContent || "";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(teks).then(() => alert("Naskah drama berhasil disalin."));
+      } else {
+        alert("Silakan blok dan salin teks naskah secara manual.");
+      }
+    }
+
+    function bersihkanFormDrama() {
+      document.getElementById("dramaNama").value = "";
+      document.getElementById("dramaTokoh").value = "";
+      document.getElementById("dramaPesan").value = "";
+      document.getElementById("hasilDrama").textContent = "Naskah drama per adegan akan tampil di sini.";
+    }
+  </script>
 </body>
 </html>

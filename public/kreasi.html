@@ -3,204 +3,437 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kreasi AI Studio - Portal UMKM Kecamatan Limo</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="chat-widget.js"></script>
-</head>
-<body class="bg-amber-50 text-gray-900 font-sans min-h-screen">
-  <header class="bg-amber-300/90 border-b-2 border-amber-400 px-4 py-3">
-    <div class="max-w-4xl mx-auto flex items-center justify-between gap-3">
-      <div class="font-bold text-lg sm:text-xl text-gray-950">
-        Portal UMKM Kecamatan Limo
-      </div>
-      <a
-        href="index.html"
-        class="bg-white hover:bg-amber-100 text-gray-900 font-semibold text-sm px-3.5 py-2 rounded-lg border border-amber-500 transition"
-      >
-        &larr; Kembali ke Portal
-      </a>
-    </div>
-  </header>
-
-  <main class="max-w-4xl mx-auto px-4 py-6">
-    <section class="bg-white border-2 border-amber-300 rounded-2xl p-5 sm:p-6 shadow-sm">
-      <h1 class="text-2xl font-bold text-gray-950">Kreasi AI Studio</h1>
-      <p class="text-gray-700 mt-1 text-base">
-        Buat caption jualan, ide promosi, dan rencana konten singkat untuk UMKM Kecamatan Limo.
-      </p>
-
-      <form id="formKreasi" class="mt-6 space-y-4">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div>
-            <label for="namaProduk" class="block text-sm font-bold text-gray-800 mb-1.5">
-              Nama Produk / Usaha
-            </label>
-            <input
-              id="namaProduk"
-              name="namaProduk"
-              type="text"
-              placeholder="Contoh: Sabun Cuci Piring Lerak"
-              class="w-full rounded-xl border border-gray-300 bg-amber-50/40 px-3.5 py-2.5 text-base text-gray-900 focus:outline-none focus:ring-2 focus:ring-amber-500"
-              required
-            />
-          </div>
-
-          <div>
-            <label for="wilayah" class="block text-sm font-bold text-gray-800 mb-1.5">
-              Wilayah / Kelurahan
-            </label>
-            <select
-              id="wilayah"
-              name="wilayah"
-              class="w-full rounded-xl border border-gray-300 bg-amber-50/40 px-3.5 py-2.5 text-base text-gray-900 focus:outline-none focus:ring-2 focus:ring-amber-500"
-            >
-              <option value="Kel. Limo, Kec. Limo" selected>Kel. Limo, Kec. Limo</option>
-              <option value="Kel. Meruyung, Kec. Limo">Kel. Meruyung, Kec. Limo</option>
-              <option value="Kel. Grogol, Kec. Limo">Kel. Grogol, Kec. Limo</option>
-              <option value="Kel. Krukut, Kec. Limo">Kel. Krukut, Kec. Limo</option>
-            </select>
-          </div>
-
-          <div>
-            <label for="jenisKeluaran" class="block text-sm font-bold text-gray-800 mb-1.5">
-              Jenis Keluaran
-            </label>
-            <select
-              id="jenisKeluaran"
-              name="jenisKeluaran"
-              class="w-full rounded-xl border border-gray-300 bg-amber-50/40 px-3.5 py-2.5 text-base text-gray-900 focus:outline-none focus:ring-2 focus:ring-amber-500"
-            >
-              <option value="Caption WhatsApp" selected>Caption WhatsApp</option>
-              <option value="Ide Promosi & Promo">Ide Promosi &amp; Promo</option>
-              <option value="Rencana Konten Singkat">Rencana Konten Singkat</option>
-              <option value="Naskah Video Pendek">Naskah Video Pendek</option>
-            </select>
-          </div>
-        </div>
-
-        <div>
-          <label for="keunggulan" class="block text-sm font-bold text-gray-800 mb-1.5">
-            Keunggulan Produk &amp; Target Pembeli
-          </label>
-          <textarea
-            id="keunggulan"
-            name="keunggulan"
-            rows="3"
-            placeholder="Contoh: Bahan alami lerak, lembut di tangan, harga terjangkau untuk ibu rumah tangga sekitar Limo."
-            class="w-full rounded-xl border border-gray-300 bg-amber-50/40 px-3.5 py-2.5 text-base text-gray-900 focus:outline-none focus:ring-2 focus:ring-amber-500"
-            required
-          ></textarea>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-3 pt-1">
-          <button
-            id="btnBuat"
-            type="submit"
-            class="bg-slate-800 hover:bg-slate-900 disabled:opacity-60 text-white font-semibold px-5 py-2.5 rounded-xl text-base transition cursor-pointer"
-          >
-            Buat Materi Promosi
-          </button>
-
-          <button
-            id="btnSalin"
-            type="button"
-            class="bg-amber-100 hover:bg-amber-200 text-gray-900 font-semibold px-5 py-2.5 rounded-xl text-base border border-amber-300 transition cursor-pointer"
-          >
-            Salin Hasil
-          </button>
-        </div>
-      </form>
-
-      <p id="statusPesan" class="mt-4 text-sm font-medium text-gray-700 hidden"></p>
-
-      <div id="kotakHasil" class="mt-5 hidden">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-sm font-bold text-gray-800">Hasil Materi Promosi</span>
-          <span id="labelProvider" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-200 text-gray-900"></span>
-        </div>
-        <pre
-          id="isiHasil"
-          class="whitespace-pre-wrap break-words bg-amber-50 border border-amber-200 rounded-xl p-4 text-base text-gray-900 font-sans leading-relaxed"
-        ></pre>
-      </div>
-    </section>
-  </main>
-
-  <script>
-    const formKreasi = document.getElementById("formKreasi");
-    const btnBuat = document.getElementById("btnBuat");
-    const btnSalin = document.getElementById("btnSalin");
-    const statusPesan = document.getElementById("statusPesan");
-    const kotakHasil = document.getElementById("kotakHasil");
-    const isiHasil = document.getElementById("isiHasil");
-    const labelProvider = document.getElementById("labelProvider");
-
-    function tampilStatus(teks, isError = false) {
-      statusPesan.textContent = teks;
-      statusPesan.className = isError
-        ? "mt-4 text-sm font-semibold text-red-700"
-        : "mt-4 text-sm font-semibold text-emerald-800";
-      statusPesan.classList.remove("hidden");
+  <title>Kreasi AI Studio UMKM</title>
+  <style>
+    * {
+      box-sizing: border-box;
     }
 
-    formKreasi.addEventListener("submit", async (e) => {
-      e.preventDefault();
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #FFFDF7;
+      color: #1E293B;
+      line-height: 1.55;
+    }
 
-      const payload = {
-        namaProduk: document.getElementById("namaProduk").value.trim(),
-        wilayah: document.getElementById("wilayah").value,
-        jenisKeluaran: document.getElementById("jenisKeluaran").value,
-        keunggulan: document.getElementById("keunggulan").value.trim()
-      };
+    .wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 16px;
+    }
 
-      btnBuat.disabled = true;
-      btnBuat.textContent = "Sedang Membuat...";
-      tampilStatus("Menghubungi AI untuk menyusun materi promosi...");
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #F59E0B;
+      color: #0F172A;
+      padding: 16px 18px;
+      border-radius: 18px;
+      margin-bottom: 16px;
+    }
 
-      try {
-        const res = await fetch("/api/kreasi", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
+    .header h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+    }
 
-        const data = await res.json();
-        if (!res.ok) {
-          throw new Error(data.error || "Gagal membuat materi promosi.");
-        }
+    .header p {
+      margin: 3px 0 0;
+      font-size: 13px;
+      font-weight: 600;
+    }
 
-        isiHasil.textContent = data.hasil || "";
-        labelProvider.textContent = data.provider ? `Sumber: ${data.provider.toUpperCase()}` : "Selesai";
-        kotakHasil.classList.remove("hidden");
-        tampilStatus("Materi promosi berhasil dibuat.");
-      } catch (err) {
-        tampilStatus(err.message || "Terjadi kesalahan.", true);
-      } finally {
-        btnBuat.disabled = false;
-        btnBuat.textContent = "Buat Materi Promosi";
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid #F59E0B;
+      background: #FEF3C7;
+      color: #78350F;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: #0F172A;
+      color: #FFFFFF;
+      border-color: #0F172A;
+    }
+
+    .panel {
+      display: none;
+      background: #FFFFFF;
+      border: 1px solid #FDE68A;
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .panel h2 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      font-weight: 800;
+      color: #0F172A;
+    }
+
+    .sub {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: #475569;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 680px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
       }
-    });
+    }
 
-    btnSalin.addEventListener("click", async () => {
-      const teks = isiHasil.textContent || "";
-      if (!teks.trim()) {
-        tampilStatus("Belum ada hasil untuk disalin.", true);
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #78350F;
+      margin-bottom: 5px;
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid #D97706;
+      background: #FFFFFF;
+      color: #0F172A;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .btn {
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-main {
+      background: #15803D;
+      color: #FFFFFF;
+    }
+
+    .btn-soft {
+      background: #FEF3C7;
+      color: #78350F;
+      border-color: #F59E0B;
+    }
+
+    .btn-dark {
+      background: #0F172A;
+      color: #FFFFFF;
+    }
+
+    .output-box {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 14px;
+      background: #FFFBEB;
+      border: 1px solid #F59E0B;
+      white-space: pre-wrap;
+      font-size: 14px;
+      color: #0F172A;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .stat-card {
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #78350F;
+    }
+
+    .stat-val {
+      font-size: 17px;
+      font-weight: 800;
+      color: #0F172A;
+      margin-top: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <div>
+        <h1>Kreasi AI Studio UMKM</h1>
+        <p>Ide Konten • Naskah Promo • Kalkulator HPP &amp; Untung</p>
+      </div>
+      <a href="/" class="btn btn-soft">← Kembali</a>
+    </header>
+
+    <nav class="tabs" aria-label="Menu Kreasi Studio">
+      <button type="button" class="tab-btn active" data-tab="tab-konten" onclick="gantiTab('tab-konten', this)">
+        ✍️ Ide &amp; Naskah Promo
+      </button>
+      <button type="button" class="tab-btn" data-tab="tab-hpp" onclick="gantiTab('tab-hpp', this)">
+        🧮 Kalkulator HPP
+      </button>
+      <button type="button" class="tab-btn" data-tab="tab-checklist" onclick="gantiTab('tab-checklist', this)">
+        ✅ Checklist Peluncuran
+      </button>
+    </nav>
+
+    <!-- Tab 1: Ide & Naskah Promo -->
+    <section id="tab-konten" class="panel active">
+      <h2>Buat Ide &amp; Naskah Promo Produk</h2>
+      <p class="sub">Isi detail produk lalu buat draft promosi untuk WhatsApp, status, atau video pendek.</p>
+
+      <div class="grid-2">
+        <div class="field">
+          <label class="label" for="produkNama">Nama Produk</label>
+          <input id="produkNama" type="text" class="input" placeholder="Contoh: Sabun Cuci Piring Jeruk Nipis" />
+        </div>
+        <div class="field">
+          <label class="label" for="targetPembeli">Target Pembeli</label>
+          <input id="targetPembeli" type="text" class="input" placeholder="Contoh: Ibu rumah tangga & warung makan" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label class="label" for="keunggulanProduk">Keunggulan Utama</label>
+          <input id="keunggulanProduk" type="text" class="input" placeholder="Contoh: Ampuh angkat lemak, ramah di tangan" />
+        </div>
+        <div class="field">
+          <label class="label" for="gayaBahasa">Gaya Bahasa</label>
+          <select id="gayaBahasa" class="select">
+            <option value="ramah & akrab">Ramah &amp; Akrab (Warga)</option>
+            <option value="ringkas & promo">Ringkas &amp; Fokus Promo</option>
+            <option value="cerita singkat">Cerita Singkat (10–15 detik)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="label" for="sumberAi">Sumber AI</label>
+        <select id="sumberAi" class="select">
+          <option value="auto">Otomatis (Gemini → Ollama → Draft)</option>
+          <option value="gemini">Gemini API</option>
+          <option value="ollama">Ollama Lokal</option>
+        </select>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="btnBuatNaskah" class="btn btn-main" onclick="buatNaskahPromo()">
+          Buat Naskah Promo
+        </button>
+        <button type="button" class="btn btn-soft" onclick="salinHasil('hasilNaskah')">
+          Salin Hasil
+        </button>
+        <button type="button" class="btn btn-dark" onclick="bersihkanFormKonten()">
+          Bersihkan
+        </button>
+      </div>
+
+      <div id="hasilNaskah" class="output-box">Hasil naskah promo akan tampil di sini.</div>
+    </section>
+
+    <!-- Tab 2: Kalkulator HPP -->
+    <section id="tab-hpp" class="panel">
+      <h2>Kalkulator HPP &amp; Estimasi Untung</h2>
+      <p class="sub">Hitung modal per unit, harga jual, dan laba bersih sebelum mulai jualan.</p>
+
+      <div class="grid-2">
+        <div class="field">
+          <label class="label" for="totalBiaya">Total Biaya Produksi / Belanja (Rp)</label>
+          <input id="totalBiaya" type="number" min="0" class="input" placeholder="Contoh: 250000" oninput="hitungHpp()" />
+        </div>
+        <div class="field">
+          <label class="label" for="jumlahUnit">Jumlah Produk Dihasilkan (unit)</label>
+          <input id="jumlahUnit" type="number" min="1" class="input" placeholder="Contoh: 50" oninput="hitungHpp()" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label class="label" for="hargaJual">Harga Jual per Unit (Rp)</label>
+          <input id="hargaJual" type="number" min="0" class="input" placeholder="Contoh: 8000" oninput="hitungHpp()" />
+        </div>
+        <div class="field">
+          <label class="label" for="biayaLain">Biaya Kemasan / Ongkir Tambahan per Unit (Rp)</label>
+          <input id="biayaLain" type="number" min="0" class="input" value="0" oninput="hitungHpp()" />
+        </div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-label">HPP per Unit</div>
+          <div id="hppPerUnit" class="stat-val">Rp 0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Laba Bersih per Unit</div>
+          <div id="labaPerUnit" class="stat-val">Rp 0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Estimasi Total Laba</div>
+          <div id="totalLaba" class="stat-val">Rp 0</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Checklist Peluncuran -->
+    <section id="tab-checklist" class="panel">
+      <h2>Checklist Siap Jualan</h2>
+      <p class="sub">Pastikan poin penting ini sudah siap sebelum mempromosikan produk ke pembeli.</p>
+
+      <div class="output-box" style="margin-top: 0;">1. Foto atau video produk jelas dan pencahayaan terang.
+2. Harga, stok, dan nomor WhatsApp aktif sudah dicek.
+3. PIN produk sudah disimpan aman oleh penjual.
+4. Pesan promo dan link pemesanan siap dibagikan.</div>
+    </section>
+  </div>
+
+  <script>
+    function rupiah(angka) {
+      return "Rp " + Number(angka || 0).toLocaleString("id-ID");
+    }
+
+    function gantiTab(idTab, tombol) {
+      document.querySelectorAll(".panel").forEach((el) => el.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach((btn) => btn.classList.remove("active"));
+
+      const target = document.getElementById(idTab);
+      if (target) target.classList.add("active");
+      if (tombol) tombol.classList.add("active");
+    }
+
+    async function buatNaskahPromo() {
+      const nama = document.getElementById("produkNama").value.trim();
+      const target = document.getElementById("targetPembeli").value.trim();
+      const keunggulan = document.getElementById("keunggulanProduk").value.trim();
+      const gaya = document.getElementById("gayaBahasa").value;
+      const providerEl = document.getElementById("sumberAi");
+      const provider = providerEl ? providerEl.value : "auto";
+
+      const hasilEl = document.getElementById("hasilNaskah");
+      const btn = document.getElementById("btnBuatNaskah");
+
+      if (!nama) {
+        alert("Silakan isi nama produk terlebih dahulu.");
         return;
       }
 
+      btn.disabled = true;
+      btn.textContent = "Menyiapkan...";
+      hasilEl.textContent = "Sedang menyusun naskah promo...";
+
       try {
-        await navigator.clipboard.writeText(teks);
-        tampilStatus("Hasil berhasil disalin ke clipboard.");
-      } catch {
-        const areaSementara = document.createElement("textarea");
-        areaSementara.value = teks;
-        document.body.appendChild(areaSementara);
-        areaSementara.select();
-        document.execCommand("copy");
-        document.body.removeChild(areaSementara);
-        tampilStatus("Hasil berhasil disalin.");
+        const res = await fetch("/api/kreasi/naskah-promo", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ nama, target, keunggulan, gaya, provider })
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) {
+          hasilEl.textContent = data.message || "Gagal membuat naskah promo.";
+          return;
+        }
+
+        hasilEl.textContent = `[Sumber: ${data.sumber}]\n\n${data.hasil}`;
+      } catch (err) {
+        hasilEl.textContent = "Gagal menghubungi server. Pastikan node app.js sedang berjalan.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Buat Naskah Promo";
       }
-    });
+    }
+
+    function salinHasil(idElemen) {
+      const el = document.getElementById(idElemen);
+      if (!el) return;
+      const teks = el.textContent || "";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(teks).then(() => alert("Hasil berhasil disalin."));
+      } else {
+        alert("Silakan blok dan salin teks hasil secara manual.");
+      }
+    }
+
+    function bersihkanFormKonten() {
+      document.getElementById("produkNama").value = "";
+      document.getElementById("targetPembeli").value = "";
+      document.getElementById("keunggulanProduk").value = "";
+      document.getElementById("hasilNaskah").textContent = "Hasil naskah promo akan tampil di sini.";
+    }
+
+    function hitungHpp() {
+      const totalBiaya = Number(document.getElementById("totalBiaya").value || 0);
+      const unit = Math.max(1, Number(document.getElementById("jumlahUnit").value || 1));
+      const hargaJual = Number(document.getElementById("hargaJual").value || 0);
+      const biayaLain = Number(document.getElementById("biayaLain").value || 0);
+
+      const hppUnit = totalBiaya / unit + biayaLain;
+      const labaUnit = hargaJual - hppUnit;
+      const totalUntung = labaUnit * unit;
+
+      document.getElementById("hppPerUnit").textContent = rupiah(Math.round(hppUnit));
+      document.getElementById("labaPerUnit").textContent = rupiah(Math.round(labaUnit));
+      document.getElementById("totalLaba").textContent = rupiah(Math.round(totalUntung));
+    }
   </script>
 </body>
 </html>

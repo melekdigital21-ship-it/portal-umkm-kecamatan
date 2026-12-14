@@ -1,145 +1,234 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Arsitek Keajaiban - Portal UMKM Kecamatan Limo</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arsitek Keajaiban — Portal UMKM Kecamatan Limo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background-color: #FFFDF7;
+      color: #1E293B;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+  </style>
 </head>
-<script src="chat-widget.js"></script>
-<body class="bg-amber-50 text-gray-900 font-sans min-h-screen pb-12">
-
-    <!-- Header Ringkas dengan 1 Tombol Kembali ke Portal -->
-    <header class="bg-amber-300/90 border-b-2 border-amber-400 sticky top-0 z-20 px-4 py-3.5 shadow-sm">
-        <div class="max-w-4xl mx-auto flex items-center justify-between gap-3">
-            <h1 class="text-lg sm:text-xl font-extrabold text-gray-950 tracking-tight truncate">
-                Portal UMKM Kecamatan Limo
-            </h1>
-            <a href="index.html" class="shrink-0 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl active:scale-[0.99] transition">
-                ← Kembali ke Portal
-            </a>
-        </div>
+<body class="bg-amber-100/60 text-slate-900 antialiased">
+  <div class="max-w-xl mx-auto min-h-screen px-4 py-5 space-y-4">
+    <header class="bg-amber-500 text-slate-950 rounded-2xl p-4 shadow-sm flex items-center justify-between gap-3">
+      <div>
+        <h1 class="text-lg font-extrabold leading-tight">✨ Arsitek Keajaiban</h1>
+        <p class="text-xs font-semibold text-slate-900/90 mt-0.5">
+          Rancang Konsep, Prompt Master &amp; Rencana Eksekusi Praktis
+        </p>
+      </div>
+      <a
+        href="/"
+        class="shrink-0 bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-bold px-3 py-2 rounded-xl border border-amber-800/25 transition"
+      >
+        ← Beranda
+      </a>
     </header>
 
-    <!-- Konten Utama -->
-    <main class="max-w-4xl mx-auto px-4 pt-5 space-y-5">
+    <nav class="flex flex-wrap gap-2 text-xs font-bold">
+      <a href="/kreasi.html" class="bg-white hover:bg-amber-50 text-amber-900 border border-amber-300 px-3 py-2 rounded-xl">
+        ✍️ Kreasi Studio
+      </a>
+      <a href="/drama.html" class="bg-white hover:bg-amber-50 text-amber-900 border border-amber-300 px-3 py-2 rounded-xl">
+        🎬 Studio Drama
+      </a>
+      <a href="/animasi.html" class="bg-white hover:bg-amber-50 text-amber-900 border border-amber-300 px-3 py-2 rounded-xl">
+        🎨 Studio Animasi
+      </a>
+      <a href="/musik.html" class="bg-white hover:bg-amber-50 text-amber-900 border border-amber-300 px-3 py-2 rounded-xl">
+        🎵 Lab Musik
+      </a>
+      <a href="/marketplace-limo.html" class="bg-white hover:bg-amber-50 text-amber-900 border border-amber-300 px-3 py-2 rounded-xl">
+        🛍️ Marketplace
+      </a>
+    </nav>
 
-        <!-- Kartu Form Arsitek Keajaiban -->
-        <section class="bg-white border-2 border-gray-800 rounded-2xl p-4 sm:p-6 shadow-sm">
-            <h2 class="text-xl sm:text-2xl font-extrabold text-gray-950">Arsitek Keajaiban</h2>
-            <p class="text-sm text-gray-700 mt-1 leading-relaxed">
-                Rancang rencana usaha, alur kerja praktis, perhitungan dasar, atau materi pendampingan UMKM Kecamatan Limo.
-            </p>
+    <main class="bg-white border border-amber-300 rounded-2xl p-4 shadow-sm space-y-3.5">
+      <div>
+        <h2 class="text-base font-extrabold text-slate-900">Rancang Ide Menjadi Cetak Biru Siap Jalan</h2>
+        <p class="text-xs text-slate-600 mt-0.5">
+          Ubah gagasan singkat menjadi konsep inti, prompt siap pakai, dan langkah eksekusi bertahap.
+        </p>
+      </div>
 
-            <div class="mt-5 space-y-4">
-                <!-- 1 Kolom di HP, 3 Kolom di Layar Lebar -->
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-                    <div>
-                        <label for="topik-kegiatan" class="block text-sm font-bold text-gray-900 mb-1.5">
-                            Topik / Usaha / Kegiatan
-                        </label>
-                        <input id="topik-kegiatan" type="text" placeholder="Contoh: Rencana jualan harian sabun lerak"
-                            class="w-full px-3.5 py-2.5 rounded-xl border border-gray-400 bg-white text-gray-900 text-sm focus:border-slate-900 focus:outline-none">
-                    </div>
+      <div>
+        <label for="arsitekTopik" class="block text-xs font-bold text-amber-950 mb-1">
+          Ide / Proyek / Kampanye yang Ingin Dirancang *
+        </label>
+        <input
+          id="arsitekTopik"
+          type="text"
+          placeholder="Contoh: Paket Promo & Konten Peluncuran Produk Lokal"
+          class="w-full rounded-xl border border-amber-500 bg-white px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-400"
+        />
+      </div>
 
-                    <div>
-                        <label for="fokus-rancangan" class="block text-sm font-bold text-gray-900 mb-1.5">
-                            Fokus Rancangan
-                        </label>
-                        <select id="fokus-rancangan"
-                            class="w-full px-3.5 py-2.5 rounded-xl border border-gray-400 bg-white text-gray-900 text-sm font-semibold focus:border-slate-900 focus:outline-none">
-                            <option value="Rencana langkah praktis siap jalan">Rencana langkah praktis siap jalan</option>
-                            <option value="Alur kerja harian & pelayanan">Alur kerja harian & pelayanan</option>
-                            <option value="Perhitungan dasar & evaluasi">Perhitungan dasar & evaluasi</option>
-                            <option value="Materi pendampingan warga/UMKM">Materi pendampingan warga/UMKM</option>
-                        </select>
-                    </div>
+      <div>
+        <label for="arsitekTarget" class="block text-xs font-bold text-amber-950 mb-1">
+          Target Pengguna / Audiens
+        </label>
+        <input
+          id="arsitekTarget"
+          type="text"
+          placeholder="Contoh: Warga sekitar & pelaku UMKM pemula"
+          class="w-full rounded-xl border border-amber-500 bg-white px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-400"
+        />
+      </div>
 
-                    <div>
-                        <label for="wilayah-sasaran" class="block text-sm font-bold text-gray-900 mb-1.5">
-                            Wilayah Sasaran
-                        </label>
-                        <select id="wilayah-sasaran"
-                            class="w-full px-3.5 py-2.5 rounded-xl border border-gray-400 bg-white text-gray-900 text-sm font-semibold focus:border-slate-900 focus:outline-none">
-                            <option value="Kecamatan Limo (4 Kelurahan)">Kecamatan Limo (4 Kelurahan)</option>
-                            <option value="Kelurahan Limo">Kelurahan Limo</option>
-                            <option value="Kelurahan Meruyung">Kelurahan Meruyung</option>
-                            <option value="Kelurahan Grogol">Kelurahan Grogol</option>
-                            <option value="Kelurahan Krukut">Kelurahan Krukut</option>
-                        </select>
-                    </div>
-                </div>
+      <div>
+        <label for="arsitekFokus" class="block text-xs font-bold text-amber-950 mb-1">
+          Fokus Hasil
+        </label>
+        <select
+          id="arsitekFokus"
+          class="w-full rounded-xl border border-amber-500 bg-white px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-400"
+        >
+          <option value="Rencana kampanye & konten siap eksekusi">Rencana Kampanye &amp; Konten Siap Eksekusi</option>
+          <option value="Prompt master untuk gambar, video & audio">Prompt Master untuk Gambar, Video &amp; Audio</option>
+          <option value="Alur produk & layanan sederhana untuk warga">Alur Produk &amp; Layanan Sederhana untuk Warga</option>
+        </select>
+      </div>
 
-                <div>
-                    <label for="detail-kebutuhan" class="block text-sm font-bold text-gray-900 mb-1.5">
-                        Detail Kebutuhan / Tantangan
-                    </label>
-                    <textarea id="detail-kebutuhan" rows="4"
-                        placeholder="Tuliskan kondisi usaha, target harian, atau hal spesifik yang ingin disusun langkahnya..."
-                        class="w-full p-3.5 rounded-xl border border-gray-400 bg-white text-gray-900 text-sm leading-relaxed focus:border-slate-900 focus:outline-none"></textarea>
-                </div>
+      <div>
+        <label for="arsitekSumberAi" class="block text-xs font-bold text-amber-950 mb-1">
+          Sumber AI
+        </label>
+        <select
+          id="arsitekSumberAi"
+          class="w-full rounded-xl border border-amber-500 bg-white px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-400"
+        >
+          <option value="auto" selected>Otomatis (Server AI → Cetak Biru Lokal)</option>
+          <option value="gemini">Gemini API</option>
+          <option value="ollama">Ollama Lokal</option>
+        </select>
+      </div>
 
-                <div class="flex flex-wrap gap-3 pt-1">
-                    <button type="button" onclick="susunRencana()"
-                        class="bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm px-5 py-3 rounded-xl active:scale-[0.99] transition">
-                        Susun Rencana
-                    </button>
-                    <button type="button" onclick="salinHasil()"
-                        class="bg-amber-200 hover:bg-amber-300 border border-gray-800 text-gray-950 font-bold text-sm px-5 py-3 rounded-xl active:scale-[0.99] transition">
-                        Salin Hasil
-                    </button>
-                </div>
-            </div>
-        </section>
+      <div class="flex flex-wrap gap-2 pt-1">
+        <button
+          type="button"
+          id="btnBuatArsitek"
+          onclick="rancangArsitektur()"
+          class="flex-1 min-w-[160px] bg-green-700 hover:bg-green-800 disabled:opacity-60 text-white font-bold text-sm px-4 py-2.5 rounded-xl transition cursor-pointer"
+        >
+          Susun Cetak Biru
+        </button>
+        <button
+          type="button"
+          onclick="salinHasilArsitek()"
+          class="bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-500 font-bold text-sm px-3.5 py-2.5 rounded-xl transition cursor-pointer"
+        >
+          Salin
+        </button>
+        <button
+          type="button"
+          onclick="bersihkanFormArsitek()"
+          class="bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm px-3.5 py-2.5 rounded-xl transition cursor-pointer"
+        >
+          Bersihkan
+        </button>
+      </div>
 
-        <!-- Kotak Hasil Rencana -->
-        <section id="kotak-hasil" class="hidden bg-white border-2 border-gray-800 rounded-2xl p-4 sm:p-6 shadow-sm">
-            <div class="flex items-center justify-between gap-2 mb-3">
-                <h3 id="judul-hasil" class="text-base sm:text-lg font-extrabold text-gray-950">Hasil Rencana</h3>
-                <span id="status-salin" class="text-xs font-bold text-emerald-700 hidden">Tersalin!</span>
-            </div>
-            <pre id="teks-hasil" class="whitespace-pre-wrap font-sans text-sm text-gray-800 bg-amber-50/80 border border-amber-300 rounded-xl p-4 leading-relaxed"></pre>
-        </section>
-
+      <div
+        id="hasilArsitek"
+        class="mt-3 rounded-xl bg-amber-50 border border-amber-400 p-3.5 text-sm text-slate-900 whitespace-pre-wrap leading-relaxed"
+      >Cetak biru ide, prompt master, dan langkah eksekusi akan tampil di sini.</div>
     </main>
+  </div>
 
-    <script>
-        function susunRencana() {
-            const topik = document.getElementById('topik-kegiatan').value.trim() || "Rencana Usaha & Kegiatan UMKM";
-            const fokus = document.getElementById('fokus-rancangan').value;
-            const wilayah = document.getElementById('wilayah-sasaran').value;
-            const detail = document.getElementById('detail-kebutuhan').value.trim() || "Menyusun langkah kerja yang sederhana, konsisten, dan mudah dipraktikkan oleh pelaku usaha maupun warga sekitar.";
+  <script src="chat-widget.js"></script>
+  <script>
+    function susunCetakBiruLokal({ topik, target, fokus }) {
+      const audiens = target || "Warga sekitar & pembeli lokal";
+      const arah = fokus || "Rencana kampanye & konten siap eksekusi";
+      return [
+        `Cetak Biru: ${topik}`,
+        `Sasaran: ${audiens}`,
+        `Fokus: ${arah}`,
+        "",
+        "1. Gagasan Inti",
+        `Menghadirkan ${topik} dengan bahasa yang jelas, ramah, dan langsung menjawab kebutuhan ${audiens}.`,
+        "",
+        "2. Prompt Master Siap Pakai",
+        `Buatkan materi untuk "${topik}" bagi ${audiens}. Tekankan manfaat utama, tampilan visual yang bersih dan hangat, serta ajakan bertindak yang jelas dan sopan.`,
+        "",
+        "3. Langkah Eksekusi Cepat",
+        "- Langkah 1: Siapkan 1 contoh nyata atau foto/video utama yang jujur dan jelas.",
+        "- Langkah 2: Sebarkan ringkasan manfaat & kontak pemesanan ke kanal utama (WhatsApp / katalog produk).",
+        "- Langkah 3: Catat respons pembeli dan sempurnakan satu bagian kecil setiap hari."
+      ].join("\n");
+    }
 
-            const hasil = `RANCANGAN: ${topik.toUpperCase()}\n` +
-                `Fokus: ${fokus}\n` +
-                `Wilayah Sasaran: ${wilayah}\n` +
-                `Catatan Awal: ${detail}\n\n` +
-                `LANGKAH 1 — SIAPKAN DASAR & TARGET\n` +
-                `• Tetapkan target sederhana yang realistis untuk dijalankan hari ini di area ${wilayah}.\n` +
-                `• Rapikan informasi produk/kegiatan (harga, stok/jadwal, dan cara pemesanan/konfirmasi).\n\n` +
-                `LANGKAH 2 — EKSEKUSI & JANGKAU WARGA SEKITAR\n` +
-                `• Bagikan informasi secara konsisten melalui kanal terdekat warga (WhatsApp, grup lokal, dan katalog).\n` +
-                `• Utamakan pelayanan yang cepat, ramah, dan jelas alurnya.\n\n` +
-                `LANGKAH 3 — CATAT & EVALUASI SINGKAT\n` +
-                `• Catat hasil harian (respon, pesanan/capaian, dan kendala di lapangan).\n` +
-                `• Perbaiki satu bagian kecil yang paling berpengaruh untuk putaran berikutnya.`;
+    async function rancangArsitektur() {
+      const topik = document.getElementById("arsitekTopik").value.trim();
+      const target = document.getElementById("arsitekTarget").value.trim();
+      const fokus = document.getElementById("arsitekFokus").value;
+      const provider = document.getElementById("arsitekSumberAi").value;
 
-            document.getElementById('judul-hasil').innerText = `Hasil: ${fokus}`;
-            document.getElementById('teks-hasil').innerText = hasil;
-            document.getElementById('status-salin').classList.add('hidden');
-            document.getElementById('kotak-hasil').classList.remove('hidden');
+      const hasilEl = document.getElementById("hasilArsitek");
+      const btn = document.getElementById("btnBuatArsitek");
+
+      if (!topik) {
+        alert("Silakan isi ide atau topik yang ingin dirancang terlebih dahulu.");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Merancang...";
+      hasilEl.textContent = "Sedang menyusun cetak biru...";
+
+      const payload = {
+        nama: topik,
+        topik,
+        target,
+        fokus,
+        provider
+      };
+
+      try {
+        const res = await fetch("/api/kreasi/arsitek", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        if (res.ok) {
+          const data = await res.json().catch(() => ({}));
+          if (data && (data.hasil || data.text || data.result)) {
+            hasilEl.textContent = `[Sumber: ${data.sumber || "Server AI"}]\n\n${data.hasil || data.text || data.result}`;
+            return;
+          }
         }
 
-        function salinHasil() {
-            const kotak = document.getElementById('kotak-hasil');
-            if (kotak.classList.contains('hidden')) {
-                susunRencana();
-            }
-            const teks = document.getElementById('teks-hasil').innerText;
-            navigator.clipboard.writeText(teks).then(() => {
-                document.getElementById('status-salin').classList.remove('hidden');
-            });
-        }
-    </script>
+        hasilEl.textContent = `[Sumber: Cetak Biru Lokal Arsitek Keajaiban]\n\n${susunCetakBiruLokal(payload)}`;
+      } catch (err) {
+        hasilEl.textContent = `[Sumber: Cetak Biru Lokal (Offline / Server Lokal)]\n\n${susunCetakBiruLokal(payload)}`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Susun Cetak Biru";
+      }
+    }
+
+    function salinHasilArsitek() {
+      const el = document.getElementById("hasilArsitek");
+      if (!el) return;
+      const teks = el.textContent || "";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(teks).then(() => alert("Cetak biru berhasil disalin."));
+      } else {
+        alert("Silakan blok dan salin teks cetak biru secara manual.");
+      }
+    }
+
+    function bersihkanFormArsitek() {
+      document.getElementById("arsitekTopik").value = "";
+      document.getElementById("arsitekTarget").value = "";
+      document.getElementById("hasilArsitek").textContent = "Cetak biru ide, prompt master, dan langkah eksekusi akan tampil di sini.";
+    }
+  </script>
 </body>
 </html>

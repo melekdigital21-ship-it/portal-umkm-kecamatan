@@ -1,166 +1,273 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Studio Animasi - Portal UMKM Kecamatan Limo</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio Animasi — Portal UMKM Kecamatan Limo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background-color: #FFFDF7;
+      color: #1E293B;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+  </style>
 </head>
-<script src="chat-widget.js"></script>
-<body class="bg-amber-100/60 text-gray-900 font-sans min-h-screen">
+<body class="bg-amber-100/60 text-slate-900 antialiased">
+  <div class="max-w-xl mx-auto min-h-screen px-4 py-5 space-y-4">
+    <header class="bg-amber-500 text-slate-950 rounded-2xl p-4 shadow-sm flex items-center justify-between gap-3">
+      <div>
+        <h1 class="text-lg font-extrabold leading-tight">🎨 Studio Animasi UMKM</h1>
+        <p class="text-xs font-semibold text-slate-900/90 mt-0.5">
+          Storyboard Animasi, Gerakan Scene &amp; Narasi Promo
+        </p>
+      </div>
+      <a
+        href="/"
+        class="shrink-0 bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-bold px-3 py-2 rounded-xl border border-amber-800/25 transition"
+      >
+        ← Beranda
+      </a>
+    </header>
 
-    <div class="max-w-[430px] mx-auto min-h-screen bg-amber-50 shadow-xl border-x border-amber-300 pb-12">
+    <nav class="flex flex-wrap gap-2 text-xs font-bold">
+      <a href="/kreasi.html" class="bg-white hover:bg-amber-50 text-amber-900 border border-amber-300 px-3 py-2 rounded-xl">
+        ✍️ Kreasi Studio
+      </a>
+      <a href="/drama.html" class="bg-white hover:bg-amber-50 text-amber-900 border border-amber-300 px-3 py-2 rounded-xl">
+        🎬 Studio Drama
+      </a>
+      <a href="/musik.html" class="bg-white hover:bg-amber-50 text-amber-900 border border-amber-300 px-3 py-2 rounded-xl">
+        🎵 Lab Musik
+      </a>
+      <a href="/arsitek.html" class="bg-white hover:bg-amber-50 text-amber-900 border border-amber-300 px-3 py-2 rounded-xl">
+        ✨ Arsitek Keajaiban
+      </a>
+      <a href="/marketplace-limo.html" class="bg-white hover:bg-amber-50 text-amber-900 border border-amber-300 px-3 py-2 rounded-xl">
+        🛍️ Marketplace
+      </a>
+    </nav>
 
-        <!-- Header Ringkas dengan 1 Tombol Kembali ke Portal -->
-        <header class="bg-amber-300 border-b-2 border-amber-400 sticky top-0 z-20 px-4 py-3.5 shadow-xs">
-            <div class="flex items-center justify-between gap-2">
-                <h1 class="text-base font-extrabold text-gray-950 tracking-tight truncate">
-                    Portal UMKM Kecamatan Limo
-                </h1>
-                <a href="index.html" class="shrink-0 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs px-3 py-2 rounded-xl active:scale-[0.99] transition">
-                    ← Kembali ke Portal
-                </a>
-            </div>
-        </header>
+    <main class="bg-white border border-amber-300 rounded-2xl p-4 shadow-sm space-y-3.5">
+      <div>
+        <h2 class="text-base font-extrabold text-slate-900">Buat Storyboard Animasi Promo</h2>
+        <p class="text-xs text-slate-600 mt-0.5">
+          Susun arahan visual, teks layar/narasi, dan durasi per scene untuk video animasi pendek.
+        </p>
+      </div>
 
-        <!-- Konten Utama -->
-        <main class="px-4 pt-4 space-y-4">
+      <div>
+        <label for="animasiNama" class="block text-xs font-bold text-amber-950 mb-1">
+          Nama Produk / Usaha *
+        </label>
+        <input
+          id="animasiNama"
+          type="text"
+          placeholder="Contoh: SAPIR Cling / Limo Klin"
+          class="w-full rounded-xl border border-amber-500 bg-white px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-400"
+        />
+      </div>
 
-            <!-- Kartu Form Studio Animasi -->
-            <section class="bg-white border-2 border-gray-800 rounded-2xl p-4 shadow-xs">
-                <h2 class="text-xl font-extrabold text-gray-950">Studio Animasi</h2>
-                <p class="text-xs text-gray-700 mt-1 leading-relaxed">
-                    Rancang storyboard, karakter visual, dan urutan adegan animasi promosi untuk produk UMKM.
-                </p>
+      <div>
+        <label for="animasiGaya" class="block text-xs font-bold text-amber-950 mb-1">
+          Gaya Visual Animasi
+        </label>
+        <select
+          id="animasiGaya"
+          class="w-full rounded-xl border border-amber-500 bg-white px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-400"
+        >
+          <option value="animasi 2D ceria & ramah warga">Animasi 2D Ceria &amp; Ramah Warga</option>
+          <option value="karakter lucu & ekspresif">Karakter Lucu &amp; Ekspresif</option>
+          <option value="motion grafis bersih & modern">Motion Grafis Bersih &amp; Modern</option>
+        </select>
+      </div>
 
-                <div class="mt-4 space-y-3.5">
-                    <div>
-                        <label for="sumber-ai" class="block text-xs font-bold text-gray-900 mb-1">
-                            Sumber AI
-                        </label>
-                        <select id="sumber-ai"
-                            class="w-full px-3.5 py-2.5 rounded-xl border border-gray-400 bg-white text-gray-900 text-sm font-semibold focus:border-slate-900 focus:outline-none">
-                            <option value="auto">Otomatis (Gemini → Ollama)</option>
-                            <option value="gemini">Gemini API</option>
-                            <option value="ollama">Ollama Lokal</option>
-                        </select>
-                    </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label for="animasiJumlahScene" class="block text-xs font-bold text-amber-950 mb-1">
+            Jumlah Scene
+          </label>
+          <select
+            id="animasiJumlahScene"
+            class="w-full rounded-xl border border-amber-500 bg-white px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-400"
+          >
+            <option value="3" selected>3 Scene</option>
+            <option value="4">4 Scene</option>
+            <option value="5">5 Scene</option>
+          </select>
+        </div>
+        <div>
+          <label for="animasiDurasi" class="block text-xs font-bold text-amber-950 mb-1">
+            Durasi per Scene
+          </label>
+          <select
+            id="animasiDurasi"
+            class="w-full rounded-xl border border-amber-500 bg-white px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-400"
+          >
+            <option value="10" selected>10 detik</option>
+            <option value="8">8 detik</option>
+            <option value="15">15 detik</option>
+          </select>
+        </div>
+      </div>
 
-                    <div>
-                        <label for="tema-animasi" class="block text-xs font-bold text-gray-900 mb-1">
-                            Produk / Tema Animasi
-                        </label>
-                        <input id="tema-animasi" type="text" placeholder="Contoh: Maskot Tetes Lerak Alami"
-                            class="w-full px-3.5 py-2.5 rounded-xl border border-gray-400 bg-white text-gray-900 text-sm focus:border-slate-900 focus:outline-none">
-                    </div>
+      <div>
+        <label for="animasiPesan" class="block text-xs font-bold text-amber-950 mb-1">
+          Pesan Utama / Keunggulan Produk
+        </label>
+        <input
+          id="animasiPesan"
+          type="text"
+          placeholder="Contoh: Bersih kesat, wangi segar, dan hemat di kantong"
+          class="w-full rounded-xl border border-amber-500 bg-white px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-400"
+        />
+      </div>
 
-                    <div>
-                        <label for="gaya-visual" class="block text-xs font-bold text-gray-900 mb-1">
-                            Gaya Visual
-                        </label>
-                        <select id="gaya-visual"
-                            class="w-full px-3.5 py-2.5 rounded-xl border border-gray-400 bg-white text-gray-900 text-sm font-semibold focus:border-slate-900 focus:outline-none">
-                            <option value="2D kartun ceria & ramah keluarga">2D kartun ceria & ramah keluarga</option>
-                            <option value="3D karakter lucu & warna cerah">3D karakter lucu & warna cerah</option>
-                            <option value="Ilustrasi papan tulis / edukasi hangat">Ilustrasi papan tulis / edukasi hangat</option>
-                        </select>
-                    </div>
+      <div>
+        <label for="animasiSumberAi" class="block text-xs font-bold text-amber-950 mb-1">
+          Sumber AI
+        </label>
+        <select
+          id="animasiSumberAi"
+          class="w-full rounded-xl border border-amber-500 bg-white px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-400"
+        >
+          <option value="auto" selected>Otomatis (Server AI → Draft Lokal)</option>
+          <option value="gemini">Gemini API</option>
+          <option value="ollama">Ollama Lokal</option>
+        </select>
+      </div>
 
-                    <div>
-                        <label for="jumlah-scene" class="block text-xs font-bold text-gray-900 mb-1">
-                            Jumlah Scene
-                        </label>
-                        <select id="jumlah-scene"
-                            class="w-full px-3.5 py-2.5 rounded-xl border border-gray-400 bg-white text-gray-900 text-sm font-semibold focus:border-slate-900 focus:outline-none">
-                            <option value="2">2 scene singkat</option>
-                            <option value="3" selected>3 scene singkat</option>
-                            <option value="4">4 scene singkat</option>
-                        </select>
-                    </div>
+      <div class="flex flex-wrap gap-2 pt-1">
+        <button
+          type="button"
+          id="btnBuatAnimasi"
+          onclick="buatNaskahAnimasi()"
+          class="flex-1 min-w-[160px] bg-green-700 hover:bg-green-800 disabled:opacity-60 text-white font-bold text-sm px-4 py-2.5 rounded-xl transition cursor-pointer"
+        >
+          Buat Storyboard Animasi
+        </button>
+        <button
+          type="button"
+          onclick="salinHasilAnimasi()"
+          class="bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-500 font-bold text-sm px-3.5 py-2.5 rounded-xl transition cursor-pointer"
+        >
+          Salin
+        </button>
+        <button
+          type="button"
+          onclick="bersihkanFormAnimasi()"
+          class="bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm px-3.5 py-2.5 rounded-xl transition cursor-pointer"
+        >
+          Bersihkan
+        </button>
+      </div>
 
-                    <div>
-                        <label for="pesan-gerakan" class="block text-xs font-bold text-gray-900 mb-1">
-                            Pesan Utama & Gerakan Karakter
-                        </label>
-                        <textarea id="pesan-gerakan" rows="4"
-                            placeholder="Contoh: Karakter maskot menunjukkan cara mencuci piring lebih hemat busa alami dan aman di kulit."
-                            class="w-full p-3.5 rounded-xl border border-gray-400 bg-white text-gray-900 text-sm leading-relaxed focus:border-slate-900 focus:outline-none"></textarea>
-                    </div>
+      <div
+        id="hasilAnimasi"
+        class="mt-3 rounded-xl bg-amber-50 border border-amber-400 p-3.5 text-sm text-slate-900 whitespace-pre-wrap leading-relaxed"
+      >Storyboard animasi per scene akan tampil di sini.</div>
+    </main>
+  </div>
 
-                    <div class="flex flex-wrap gap-2.5 pt-1">
-                        <button type="button" onclick="buatKonsepAnimasi()"
-                            class="bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm px-4 py-3 rounded-xl active:scale-[0.99] transition">
-                            Buat Konsep Animasi
-                        </button>
-                        <button type="button" onclick="salinKonsep()"
-                            class="bg-amber-200 hover:bg-amber-300 border border-gray-800 text-gray-950 font-bold text-sm px-4 py-3 rounded-xl active:scale-[0.99] transition">
-                            Salin Konsep
-                        </button>
-                    </div>
-                </div>
-            </section>
+  <script src="chat-widget.js"></script>
+  <script>
+    function susunDraftAnimasiLokal({ nama, gayaAnimasi, jumlahScene, durasiScene, pesanUtama }) {
+      const total = Math.max(2, Math.min(6, Number(jumlahScene) || 3));
+      const detik = Math.max(5, Math.min(20, Number(durasiScene) || 10));
+      const gaya = gayaAnimasi || "Animasi 2D ceria & ramah warga";
+      const inti = pesanUtama || `${nama} membantu kebutuhan harian dengan praktis`;
+      const lines = [
+        `Judul Storyboard Animasi: ${nama}`,
+        `Gaya Visual: ${gaya}`,
+        ""
+      ];
+      for (let i = 1; i <= total; i++) {
+        lines.push(`Scene ${i} (${detik} detik):`);
+        if (i === 1) {
+          lines.push(`- Prompt Visual: Karakter (${gaya}) terlihat repot menghadapi kendala sehari-hari.`);
+          lines.push(`- Teks Layar / VO: "Masih sering kewalahan urusan ini?"`);
+        } else if (i < total) {
+          lines.push(`- Prompt Visual: Transisi ceria memunculkan ${nama}; ilustrasi memperlihatkan ${inti}.`);
+          lines.push(`- Teks Layar / VO: "Pakai ${nama}, lebih praktis dan hasilnya terasa!"`);
+        } else {
+          lines.push(`- Prompt Visual: Karakter tersenyum sambil menampilkan produk ${nama} dan ajakan order.`);
+          lines.push(`- CTA: "Yuk pesan ${nama} sekarang via WhatsApp!"`);
+        }
+        lines.push("");
+      }
+      return lines.join("\n").trim();
+    }
 
-            <!-- Kotak Hasil Konsep Animasi -->
-            <section id="kotak-hasil" class="hidden bg-white border-2 border-gray-800 rounded-2xl p-4 shadow-xs">
-                <div class="flex items-center justify-between gap-2 mb-2.5">
-                    <h3 id="judul-hasil" class="text-sm font-extrabold text-gray-950">Hasil Storyboard Animasi</h3>
-                    <span id="status-salin" class="text-xs font-bold text-emerald-700 hidden">Tersalin!</span>
-                </div>
-                <pre id="teks-hasil" class="whitespace-pre-wrap font-sans text-sm text-gray-800 bg-amber-50/80 border border-amber-300 rounded-xl p-3.5 leading-relaxed"></pre>
-            </section>
+    async function buatNaskahAnimasi() {
+      const nama = document.getElementById("animasiNama").value.trim();
+      const gayaAnimasi = document.getElementById("animasiGaya").value;
+      const jumlahScene = Number(document.getElementById("animasiJumlahScene").value || 3);
+      const durasiScene = Number(document.getElementById("animasiDurasi").value || 10);
+      const pesanUtama = document.getElementById("animasiPesan").value.trim();
+      const provider = document.getElementById("animasiSumberAi").value;
 
-        </main>
-    </div>
+      const hasilEl = document.getElementById("hasilAnimasi");
+      const btn = document.getElementById("btnBuatAnimasi");
 
-    <script>
-        async function buatKonsepAnimasi() {
-            const tema = document.getElementById('tema-animasi').value.trim() || "Maskot & Produk UMKM Limo";
-            const gaya = document.getElementById('gaya-visual').value;
-            const jumlahScene = document.getElementById('jumlah-scene').value;
-            const pesan = document.getElementById('pesan-gerakan').value.trim() || "Karakter bergerak dinamis memperkenalkan keunggulan produk lokal yang ramah warga sekitar.";
-            const provider = document.getElementById('sumber-ai').value;
+      if (!nama) {
+        alert("Silakan isi nama produk atau usaha terlebih dahulu.");
+        return;
+      }
 
-            const kotakHasil = document.getElementById('kotak-hasil');
-            const judulHasil = document.getElementById('judul-hasil');
-            const teksHasil = document.getElementById('teks-hasil');
+      btn.disabled = true;
+      btn.textContent = "Menyusun Animasi...";
+      hasilEl.textContent = "Sedang menyusun storyboard animasi per scene...";
 
-            kotakHasil.classList.remove('hidden');
-            document.getElementById('status-salin').classList.add('hidden');
-            judulHasil.innerText = `Memproses (${jumlahScene} Scene)...`;
-            teksHasil.innerText = "Sedang menyusun storyboard animasi...";
+      const payload = {
+        nama,
+        gayaAnimasi,
+        jumlahScene,
+        durasiScene,
+        pesanUtama,
+        provider
+      };
 
-            try {
-                const res = await fetch('/api/generate', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        modul: 'animasi',
-                        provider,
-                        data: { tema, gaya, jumlahScene, pesan }
-                    })
-                });
-                const result = await res.json();
-                if (!result.ok) throw new Error(result.error || 'Gagal memuat hasil');
+      try {
+        const res = await fetch("/api/kreasi/naskah-animasi", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
 
-                judulHasil.innerText = `Storyboard (${jumlahScene} Scene) • ${result.sumber}`;
-                teksHasil.innerText = result.hasil;
-            } catch (err) {
-                judulHasil.innerText = "Terjadi Kendala";
-                teksHasil.innerText = `Tidak dapat memuat hasil AI: ${err.message}\nPeriksa server Node.js, GEMINI_API_KEY di .env, atau layanan Ollama lokal.`;
-            }
+        if (res.ok) {
+          const data = await res.json().catch(() => ({}));
+          if (data && (data.hasil || data.text || data.result)) {
+            hasilEl.textContent = `[Sumber: ${data.sumber || "Server AI"}]\n\n${data.hasil || data.text || data.result}`;
+            return;
+          }
         }
 
-        function salinKonsep() {
-            const kotak = document.getElementById('kotak-hasil');
-            if (kotak.classList.contains('hidden')) {
-                buatKonsepAnimasi();
-                return;
-            }
-            const teks = document.getElementById('teks-hasil').innerText;
-            navigator.clipboard.writeText(teks).then(() => {
-                document.getElementById('status-salin').classList.remove('hidden');
-            });
-        }
-    </script>
+        // Fallback otomatis ke draft lokal bila endpoint khusus belum aktif di app.js
+        hasilEl.textContent = `[Sumber: Draft Lokal Studio Animasi]\n\n${susunDraftAnimasiLokal(payload)}`;
+      } catch (err) {
+        hasilEl.textContent = `[Sumber: Draft Lokal (Offline / Server Lokal)]\n\n${susunDraftAnimasiLokal(payload)}`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Buat Storyboard Animasi";
+      }
+    }
+
+    function salinHasilAnimasi() {
+      const el = document.getElementById("hasilAnimasi");
+      if (!el) return;
+      const teks = el.textContent || "";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(teks).then(() => alert("Storyboard animasi berhasil disalin."));
+      } else {
+        alert("Silakan blok dan salin teks storyboard secara manual.");
+      }
+    }
+
+    function bersihkanFormAnimasi() {
+      document.getElementById("animasiNama").value = "";
+      document.getElementById("animasiPesan").value = "";
+      document.getElementById("hasilAnimasi").textContent = "Storyboard animasi per scene akan tampil di sini.";
+    }
+  </script>
 </body>
 </html>

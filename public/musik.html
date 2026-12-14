@@ -1,169 +1,258 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Arsitek Keajaiban - Portal UMKM Kecamatan Limo</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab Musik — Portal UMKM Kecamatan Limo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background-color: #FFFDF7;
+      color: #1E293B;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+  </style>
 </head>
-<script src="chat-widget.js"></script>
-<body class="bg-amber-100/60 text-gray-900 font-sans min-h-screen">
+<body class="bg-amber-100/60 text-slate-900 antialiased">
+  <div class="max-w-xl mx-auto min-h-screen px-4 py-5 space-y-4">
+    <header class="bg-amber-500 text-slate-950 rounded-2xl p-4 shadow-sm flex items-center justify-between gap-3">
+      <div>
+        <h1 class="text-lg font-extrabold leading-tight">🎵 Lab Musik &amp; Jingle UMKM</h1>
+        <p class="text-xs font-semibold text-slate-900/90 mt-0.5">
+          Lirik Lagu, Jingle Produk, Nuansa Genre &amp; Prompt Musik AI
+        </p>
+      </div>
+      <a
+        href="/"
+        class="shrink-0 bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-bold px-3 py-2 rounded-xl border border-amber-800/25 transition"
+      >
+        ← Beranda
+      </a>
+    </header>
 
-    <div class="max-w-[430px] mx-auto min-h-screen bg-amber-50 shadow-xl border-x border-amber-300 pb-12">
+    <nav class="flex flex-wrap gap-2 text-xs font-bold">
+      <a href="/kreasi.html" class="bg-white hover:bg-amber-50 text-amber-900 border border-amber-300 px-3 py-2 rounded-xl">
+        ✍️ Kreasi Studio
+      </a>
+      <a href="/drama.html" class="bg-white hover:bg-amber-50 text-amber-900 border border-amber-300 px-3 py-2 rounded-xl">
+        🎬 Studio Drama
+      </a>
+      <a href="/animasi.html" class="bg-white hover:bg-amber-50 text-amber-900 border border-amber-300 px-3 py-2 rounded-xl">
+        🎨 Studio Animasi
+      </a>
+      <a href="/arsitek.html" class="bg-white hover:bg-amber-50 text-amber-900 border border-amber-300 px-3 py-2 rounded-xl">
+        ✨ Arsitek Keajaiban
+      </a>
+      <a href="/marketplace-limo.html" class="bg-white hover:bg-amber-50 text-amber-900 border border-amber-300 px-3 py-2 rounded-xl">
+        🛍️ Marketplace
+      </a>
+    </nav>
 
-        <!-- Header Ringkas dengan 1 Tombol Kembali ke Portal -->
-        <header class="bg-amber-300 border-b-2 border-amber-400 sticky top-0 z-20 px-4 py-3.5 shadow-xs">
-            <div class="flex items-center justify-between gap-2">
-                <h1 class="text-base font-extrabold text-gray-950 tracking-tight truncate">
-                    Portal UMKM Kecamatan Limo
-                </h1>
-                <a href="index.html" class="shrink-0 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs px-3 py-2 rounded-xl active:scale-[0.99] transition">
-                    ← Kembali ke Portal
-                </a>
-            </div>
-        </header>
+    <main class="bg-white border border-amber-300 rounded-2xl p-4 shadow-sm space-y-3.5">
+      <div>
+        <h2 class="text-base font-extrabold text-slate-900">Racik Lirik, Jingle &amp; Prompt Musik</h2>
+        <p class="text-xs text-slate-600 mt-0.5">
+          Buat lirik jingle promo, lagu penyemangat warga, serta prompt musik siap tempel ke generator musik AI.
+        </p>
+      </div>
 
-        <!-- Konten Utama -->
-        <main class="px-4 pt-4 space-y-4">
+      <div>
+        <label for="musikJudul" class="block text-xs font-bold text-amber-950 mb-1">
+          Judul Lagu / Nama Produk atau Komunitas *
+        </label>
+        <input
+          id="musikJudul"
+          type="text"
+          placeholder="Contoh: Jingle SAPIR Cling / Semangat Warga Limo"
+          class="w-full rounded-xl border border-amber-500 bg-white px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-400"
+        />
+      </div>
 
-            <!-- Kartu Form Arsitek Keajaiban -->
-            <section class="bg-white border-2 border-gray-800 rounded-2xl p-4 shadow-xs">
-                <h2 class="text-xl font-extrabold text-gray-950">Arsitek Keajaiban</h2>
-                <p class="text-xs text-gray-700 mt-1 leading-relaxed">
-                    Rancang rencana usaha, alur kerja praktis, perhitungan dasar, atau materi pendampingan UMKM Kecamatan Limo.
-                </p>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label for="musikGenre" class="block text-xs font-bold text-amber-950 mb-1">
+            Genre / Nuansa Musik
+          </label>
+          <select
+            id="musikGenre"
+            class="w-full rounded-xl border border-amber-500 bg-white px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-400"
+          >
+            <option value="Dangdut Koplo Ceria">Dangdut Koplo Ceria</option>
+            <option value="Pop Akustik Folk Hangat">Pop Akustik Folk Hangat</option>
+            <option value="Reggae Rock Santai">Reggae Rock Santai</option>
+            <option value="Pop Klasik Nostalgia">Pop Klasik Nostalgia</option>
+            <option value="Jingle Ceria Catchy">Jingle Ceria Catchy</option>
+          </select>
+        </div>
+        <div>
+          <label for="musikSuasana" class="block text-xs font-bold text-amber-950 mb-1">
+            Suasana / Tempo
+          </label>
+          <select
+            id="musikSuasana"
+            class="w-full rounded-xl border border-amber-500 bg-white px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-400"
+          >
+            <option value="Ceria, semangat & mudah diingat">Ceria &amp; Mudah Diingat</option>
+            <option value="Hangat, menyentuh & penuh harapan">Hangat &amp; Penuh Harapan</option>
+            <option value="Santai, akrab & mengalir">Santai &amp; Akrab</option>
+          </select>
+        </div>
+      </div>
 
-                <div class="mt-4 space-y-3.5">
-                    <div>
-                        <label for="sumber-ai" class="block text-xs font-bold text-gray-900 mb-1">
-                            Sumber AI
-                        </label>
-                        <select id="sumber-ai"
-                            class="w-full px-3.5 py-2.5 rounded-xl border border-gray-400 bg-white text-gray-900 text-sm font-semibold focus:border-slate-900 focus:outline-none">
-                            <option value="auto">Otomatis (Gemini → Ollama)</option>
-                            <option value="gemini">Gemini API</option>
-                            <option value="ollama">Ollama Lokal</option>
-                        </select>
-                    </div>
+      <div>
+        <label for="musikPesan" class="block text-xs font-bold text-amber-950 mb-1">
+          Pesan Inti / Kata Kunci Lirik
+        </label>
+        <input
+          id="musikPesan"
+          type="text"
+          placeholder="Contoh: Bersih wangi alami, gotong royong maju bersama"
+          class="w-full rounded-xl border border-amber-500 bg-white px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-400"
+        />
+      </div>
 
-                    <div>
-                        <label for="topik-kegiatan" class="block text-xs font-bold text-gray-900 mb-1">
-                            Topik / Usaha / Kegiatan
-                        </label>
-                        <input id="topik-kegiatan" type="text" placeholder="Contoh: Rencana jualan harian sabun lerak"
-                            class="w-full px-3.5 py-2.5 rounded-xl border border-gray-400 bg-white text-gray-900 text-sm focus:border-slate-900 focus:outline-none">
-                    </div>
+      <div>
+        <label for="musikSumberAi" class="block text-xs font-bold text-amber-950 mb-1">
+          Sumber AI
+        </label>
+        <select
+          id="musikSumberAi"
+          class="w-full rounded-xl border border-amber-500 bg-white px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-400"
+        >
+          <option value="auto" selected>Otomatis (Server AI → Racikan Lokal)</option>
+          <option value="gemini">Gemini API</option>
+          <option value="ollama">Ollama Lokal</option>
+        </select>
+      </div>
 
-                    <div>
-                        <label for="fokus-rancangan" class="block text-xs font-bold text-gray-900 mb-1">
-                            Fokus Rancangan
-                        </label>
-                        <select id="fokus-rancangan"
-                            class="w-full px-3.5 py-2.5 rounded-xl border border-gray-400 bg-white text-gray-900 text-sm font-semibold focus:border-slate-900 focus:outline-none">
-                            <option value="Rencana langkah praktis siap jalan">Rencana langkah praktis siap jalan</option>
-                            <option value="Alur kerja harian & pelayanan">Alur kerja harian & pelayanan</option>
-                            <option value="Perhitungan dasar & evaluasi">Perhitungan dasar & evaluasi</option>
-                            <option value="Materi pendampingan warga/UMKM">Materi pendampingan warga/UMKM</option>
-                        </select>
-                    </div>
+      <div class="flex flex-wrap gap-2 pt-1">
+        <button
+          type="button"
+          id="btnBuatMusik"
+          onclick="buatMateriMusik()"
+          class="flex-1 min-w-[160px] bg-green-700 hover:bg-green-800 disabled:opacity-60 text-white font-bold text-sm px-4 py-2.5 rounded-xl transition cursor-pointer"
+        >
+          Buat Lirik &amp; Prompt Musik
+        </button>
+        <button
+          type="button"
+          onclick="salinHasilMusik()"
+          class="bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-500 font-bold text-sm px-3.5 py-2.5 rounded-xl transition cursor-pointer"
+        >
+          Salin
+        </button>
+        <button
+          type="button"
+          onclick="bersihkanFormMusik()"
+          class="bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm px-3.5 py-2.5 rounded-xl transition cursor-pointer"
+        >
+          Bersihkan
+        </button>
+      </div>
 
-                    <div>
-                        <label for="wilayah-sasaran" class="block text-xs font-bold text-gray-900 mb-1">
-                            Wilayah Sasaran
-                        </label>
-                        <select id="wilayah-sasaran"
-                            class="w-full px-3.5 py-2.5 rounded-xl border border-gray-400 bg-white text-gray-900 text-sm font-semibold focus:border-slate-900 focus:outline-none">
-                            <option value="Kecamatan Limo (4 Kelurahan)">Kecamatan Limo (4 Kelurahan)</option>
-                            <option value="Kelurahan Limo">Kelurahan Limo</option>
-                            <option value="Kelurahan Meruyung">Kelurahan Meruyung</option>
-                            <option value="Kelurahan Grogol">Kelurahan Grogol</option>
-                            <option value="Kelurahan Krukut">Kelurahan Krukut</option>
-                        </select>
-                    </div>
+      <div
+        id="hasilMusik"
+        class="mt-3 rounded-xl bg-amber-50 border border-amber-400 p-3.5 text-sm text-slate-900 whitespace-pre-wrap leading-relaxed"
+      >Lirik, aransemen, dan prompt musik AI akan tampil di sini.</div>
+    </main>
+  </div>
 
-                    <div>
-                        <label for="detail-kebutuhan" class="block text-xs font-bold text-gray-900 mb-1">
-                            Detail Kebutuhan / Tantangan
-                        </label>
-                        <textarea id="detail-kebutuhan" rows="4"
-                            placeholder="Tuliskan kondisi usaha, target harian, atau hal spesifik yang ingin disusun langkahnya..."
-                            class="w-full p-3.5 rounded-xl border border-gray-400 bg-white text-gray-900 text-sm leading-relaxed focus:border-slate-900 focus:outline-none"></textarea>
-                    </div>
+  <script src="chat-widget.js"></script>
+  <script>
+    function susunRacikanMusikLokal({ judul, genre, suasana, pesan }) {
+      const inti = pesan || `${judul} hadir membawa manfaat nyata`;
+      return [
+        `Judul: ${judul}`,
+        `Genre & Suasana: ${genre} (${suasana})`,
+        "",
+        "[Prompt Musik AI (Style / Tags)]",
+        `${genre}, ${suasana}, vokal jelas, melodi mudah diingat, produksi bersih`,
+        "",
+        "[Verse 1]",
+        `Hari baru mulai melangkah pasti`,
+        `${inti} menemani hari`,
+        "Dari rumah warga penuh cerita",
+        "Langkah kecil tumbuh jadi nyata",
+        "",
+        "[Chorus / Reff]",
+        `Ayo sambut ${judul} dengan gembira`,
+        "Bersama kita kuatkan usaha",
+        "Kualitas terjaga, hati pun lega",
+        "Terus berkarya untuk semua!",
+        "",
+        "[Outro / CTA]",
+        `Hubungi ${judul} sekarang, siap melayani dengan sepenuh hati!`
+      ].join("\n");
+    }
 
-                    <div class="flex flex-wrap gap-2.5 pt-1">
-                        <button type="button" onclick="susunRencana()"
-                            class="bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm px-4 py-3 rounded-xl active:scale-[0.99] transition">
-                            Susun Rencana
-                        </button>
-                        <button type="button" onclick="salinHasil()"
-                            class="bg-amber-200 hover:bg-amber-300 border border-gray-800 text-gray-950 font-bold text-sm px-4 py-3 rounded-xl active:scale-[0.99] transition">
-                            Salin Hasil
-                        </button>
-                    </div>
-                </div>
-            </section>
+    async function buatMateriMusik() {
+      const judul = document.getElementById("musikJudul").value.trim();
+      const genre = document.getElementById("musikGenre").value;
+      const suasana = document.getElementById("musikSuasana").value;
+      const pesan = document.getElementById("musikPesan").value.trim();
+      const provider = document.getElementById("musikSumberAi").value;
 
-            <!-- Kotak Hasil Rencana -->
-            <section id="kotak-hasil" class="hidden bg-white border-2 border-gray-800 rounded-2xl p-4 shadow-xs">
-                <div class="flex items-center justify-between gap-2 mb-2.5">
-                    <h3 id="judul-hasil" class="text-sm font-extrabold text-gray-950">Hasil Rencana</h3>
-                    <span id="status-salin" class="text-xs font-bold text-emerald-700 hidden">Tersalin!</span>
-                </div>
-                <pre id="teks-hasil" class="whitespace-pre-wrap font-sans text-sm text-gray-800 bg-amber-50/80 border border-amber-300 rounded-xl p-3.5 leading-relaxed"></pre>
-            </section>
+      const hasilEl = document.getElementById("hasilMusik");
+      const btn = document.getElementById("btnBuatMusik");
 
-        </main>
-    </div>
+      if (!judul) {
+        alert("Silakan isi judul lagu atau nama produk/komunitas terlebih dahulu.");
+        return;
+      }
 
-    <script>
-        async function susunRencana() {
-            const topik = document.getElementById('topik-kegiatan').value.trim() || "Rencana Usaha & Kegiatan UMKM";
-            const fokus = document.getElementById('fokus-rancangan').value;
-            const wilayah = document.getElementById('wilayah-sasaran').value;
-            const detail = document.getElementById('detail-kebutuhan').value.trim() || "Menyusun langkah kerja yang sederhana, konsisten, dan mudah dipraktikkan oleh pelaku usaha maupun warga sekitar.";
-            const provider = document.getElementById('sumber-ai').value;
+      btn.disabled = true;
+      btn.textContent = "Meracik Musik...";
+      hasilEl.textContent = "Sedang meracik lirik dan prompt musik...";
 
-            const kotakHasil = document.getElementById('kotak-hasil');
-            const judulHasil = document.getElementById('judul-hasil');
-            const teksHasil = document.getElementById('teks-hasil');
+      const payload = {
+        nama: judul,
+        judul,
+        genre,
+        suasana,
+        pesanUtama: pesan,
+        provider
+      };
 
-            kotakHasil.classList.remove('hidden');
-            document.getElementById('status-salin').classList.add('hidden');
-            judulHasil.innerText = `Memproses (${fokus})...`;
-            teksHasil.innerText = "Sedang menyusun rencana...";
+      try {
+        const res = await fetch("/api/kreasi/musik", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
 
-            try {
-                const res = await fetch('/api/generate', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        modul: 'arsitek',
-                        provider,
-                        data: { topik, fokus, wilayah, detail }
-                    })
-                });
-                const result = await res.json();
-                if (!result.ok) throw new Error(result.error || 'Gagal memuat hasil');
-
-                judulHasil.innerText = `Hasil: ${fokus} • ${result.sumber}`;
-                teksHasil.innerText = result.hasil;
-            } catch (err) {
-                judulHasil.innerText = "Terjadi Kendala";
-                teksHasil.innerText = `Tidak dapat memuat hasil AI: ${err.message}\nPeriksa server Node.js, GEMINI_API_KEY di .env, atau layanan Ollama lokal.`;
-            }
+        if (res.ok) {
+          const data = await res.json().catch(() => ({}));
+          if (data && (data.hasil || data.text || data.result)) {
+            hasilEl.textContent = `[Sumber: ${data.sumber || "Server AI"}]\n\n${data.hasil || data.text || data.result}`;
+            return;
+          }
         }
 
-        function salinHasil() {
-            const kotak = document.getElementById('kotak-hasil');
-            if (kotak.classList.contains('hidden')) {
-                susunRencana();
-                return;
-            }
-            const teks = document.getElementById('teks-hasil').innerText;
-            navigator.clipboard.writeText(teks).then(() => {
-                document.getElementById('status-salin').classList.remove('hidden');
-            });
-        }
-    </script>
+        hasilEl.textContent = `[Sumber: Racikan Lokal Lab Musik]\n\n${susunRacikanMusikLokal(payload)}`;
+      } catch (err) {
+        hasilEl.textContent = `[Sumber: Racikan Lokal (Offline / Server Lokal)]\n\n${susunRacikanMusikLokal(payload)}`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Buat Lirik & Prompt Musik";
+      }
+    }
+
+    function salinHasilMusik() {
+      const el = document.getElementById("hasilMusik");
+      if (!el) return;
+      const teks = el.textContent || "";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(teks).then(() => alert("Lirik dan prompt musik berhasil disalin."));
+      } else {
+        alert("Silakan blok dan salin teks musik secara manual.");
+      }
+    }
+
+    function bersihkanFormMusik() {
+      document.getElementById("musikJudul").value = "";
+      document.getElementById("musikPesan").value = "";
+      document.getElementById("hasilMusik").textContent = "Lirik, aransemen, dan prompt musik AI akan tampil di sini.";
+    }
+  </script>
 </body>
 </html>
