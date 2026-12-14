@@ -1707,6 +1707,27 @@ function dapatkanKeranjang() {
       }
     }, true);
   } 
+  function perbaruiLabelBeratKartu() {
+    const kartuList = document.querySelectorAll('[data-produk-id], .produk-card, .product-card, .card-produk');
+    kartuList.forEach((card) => {
+      if (card.querySelector(".limo-badge-berat")) return;
+
+      const attrGram = Number(card.getAttribute("data-berat-gram") || 0);
+      const attrKg = Number(card.getAttribute("data-berat-kg") || 0);
+      const gram =
+        attrGram > 0
+          ? Math.round(attrGram)
+          : attrKg > 0
+          ? Math.round(attrKg * 1000)
+          : KONFIG.beratDefaultGram; // Default 500 g (0,5 kg), bukan otomatis 1 kg
+
+      const badge = document.createElement("div");
+      badge.className = "limo-badge-berat";
+      badge.style.cssText = "font-size:0.9rem; color:#374151; margin-top:4px;";
+      badge.innerHTML = `Berat: <strong>${formatBeratLabel(gram)}</strong> / item`;
+      card.appendChild(badge);
+    });
+  }
 })();
 </script>
 </body>
