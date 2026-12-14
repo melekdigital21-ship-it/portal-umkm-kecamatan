@@ -1674,7 +1674,39 @@ function dapatkanKeranjang() {
       perbaruiLabelBeratKartu();
     });
     observer.observe(document.body, { childList: true, subtree: true });
+    pasangInputBeratDiFormEdit();
   });
+ function pasangInputBeratDiFormEdit() {
+    if (document.getElementById("limoEditBeratGram")) return;
+
+    const tombolSimpan = Array.from(document.querySelectorAll("button, input[type='submit']")).find((el) =>
+      /simpan perubahan/i.test((el.innerText || el.value || "").trim())
+    );
+    if (!tombolSimpan) return;
+
+    const wrapper = document.createElement("div");
+    wrapper.id = "limoWrapperEditBerat";
+    wrapper.style.marginBottom = "10px";
+    wrapper.innerHTML = `
+      <label for="limoEditBeratGram" style="display:block; font-weight:700; margin-bottom:4px;">Berat Produk per Item (gram)</label>
+      <input id="limoEditBeratGram" name="editBeratGram" type="number" min="10" step="10" value="${window.__limoBeratTerakhir?.beratGram || 500}" placeholder="Contoh: 500" style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:8px; font-size:1rem; box-sizing:border-box;">
+      <small style="display:block; color:#475569; margin-top:4px;">Contoh: 250 = 0,25 kg · 500 = 0,5 kg · 1000 = 1 kg</small>
+    `;
+
+    tombolSimpan.parentElement.insertBefore(wrapper, tombolSimpan);
+
+    tombolSimpan.addEventListener("click", function () {
+      const gramVal = Math.max(10, Number(document.getElementById("limoEditBeratGram")?.value || 500));
+      const kgVal = Number((gramVal / 1000).toFixed(3));
+      window.__limoBeratTerakhir = { beratGram: gramVal, beratKg: kgVal };
+      try {
+        sessionStorage.setItem("__limoBeratTerakhir", JSON.stringify(window.__limoBeratTerakhir));
+      } catch (_) {}
+      if (typeof window.limoHitungUlang === "function") {
+        window.limoHitungUlang();
+      }
+    }, true);
+  } 
 })();
 </script>
 </body>
