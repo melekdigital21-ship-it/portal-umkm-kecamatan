@@ -1288,5 +1288,394 @@
 
     muatProduk();
   </script>
+  <!-- ============================================================
+     MODUL TAMBAHAN PASAR WARGA LIMO: BERAT PRODUK, CHECKOUT & ONGKIR
+     Tempelkan blok ini sebelum </body> pada halaman marketplace.
+     Tidak menyentuh app.js maupun rute backend/PIN yang sudah berjalan.
+     ============================================================ -->
+<div id="modalCheckoutLimo" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.58); z-index:99999; padding:14px; overflow-y:auto;">
+  <div style="max-width:490px; margin:16px auto; background:#fffdf5; border:2px solid #e6c24f; border-radius:16px; padding:18px; font-family:system-ui,-apple-system,sans-serif; color:#1f2937; box-shadow:0 12px 32px rgba(0,0,0,0.28);">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
+      <h3 style="margin:0; font-size:1.15rem; font-weight:700;">Keranjang & Pesan Langsung</h3>
+      <button type="button" id="btnTutupModalCheckoutLimo" style="background:#e5e7eb; color:#111827; border:none; border-radius:8px; padding:7px 12px; font-weight:700; cursor:pointer;">Tutup</button>
+    </div>
+
+    <div id="limoDaftarItemCheckout" style="margin-bottom:12px; max-height:210px; overflow-y:auto; background:#ffffff; border:1px solid #e5e7eb; border-radius:10px; padding:10px;"></div>
+
+    <label for="limoNamaPembeli" style="display:block; font-weight:700; margin-bottom:4px;">Nama Lengkap *</label>
+    <input id="limoNamaPembeli" type="text" placeholder="Contoh: Ibu Siti" style="width:100%; padding:10px; margin-bottom:10px; border:1px solid #cbd5e1; border-radius:8px; font-size:1rem; box-sizing:border-box;">
+
+    <label for="limoHpPembeli" style="display:block; font-weight:700; margin-bottom:4px;">Nomor HP / WhatsApp *</label>
+    <input id="limoHpPembeli" type="tel" placeholder="Contoh: 081234567890" style="width:100%; padding:10px; margin-bottom:10px; border:1px solid #cbd5e1; border-radius:8px; font-size:1rem; box-sizing:border-box;">
+
+    <label for="limoAlamatPembeli" style="display:block; font-weight:700; margin-bottom:4px;">Alamat Lengkap *</label>
+    <textarea id="limoAlamatPembeli" rows="2" placeholder="Jl. Limo Raya No. 12, RT/RW, patokan rumah..." oninput="limoHitungUlang()" style="width:100%; padding:10px; margin-bottom:10px; border:1px solid #cbd5e1; border-radius:8px; font-size:1rem; box-sizing:border-box;"></textarea>
+
+    <label for="limoJarakKm" style="display:block; font-weight:700; margin-bottom:4px;">Jarak Pengiriman (km sesuai Google Maps) *</label>
+    <div style="display:flex; gap:8px; align-items:center; margin-bottom:12px;">
+      <input id="limoJarakKm" type="number" min="0.5" step="0.5" value="3" oninput="limoHitungUlang()" onchange="limoHitungUlang()" style="flex:1; padding:10px; border:1px solid #cbd5e1; border-radius:8px; font-size:1rem; box-sizing:border-box;">
+      <button type="button" id="btnCekMapsLimo" style="padding:10px 12px; background:#1d4ed8; color:#ffffff; border:none; border-radius:8px; font-weight:700; cursor:pointer; white-space:nowrap;">Cek di Maps</button>
+    </div>
+
+    <div id="limoRingkasanBiaya" style="background:#fef9c3; border:1px solid #facc15; border-radius:10px; padding:12px; margin-bottom:14px; font-size:0.96rem; line-height:1.6;"></div>
+
+    <button type="button" id="btnKirimWaLimo" style="width:100%; padding:13px; background:#15803d; color:#ffffff; border:none; border-radius:10px; font-size:1.02rem; font-weight:700; cursor:pointer;">
+      Pesan Sekarang via WhatsApp
+    </button>
+  </div>
+</div>
+
+<script>
+(function () {
+  const KONFIG = {
+    tarifDasar4Km: 10000,
+    tarifPerKmTambahan: 2500,
+    tarifPerKgTambahan: 2000,
+    beratDefaultGram: 500,
+    asalMaps: "Kecamatan Limo, Kota Depok, Jawa Barat",
+    waDefault: "6283811782111"
+  };
+
+  function rupiah(angka) {
+    return "Rp " + Number(angka || 0).toLocaleString("id-ID");
+  }
+
+  function normalisasiWa(nomor) {
+    let bersih = String(nomor || KONFIG.waDefault).replace(/\D/g, "");
+    if (!bersih) bersih = KONFIG.waDefault;
+    if (bersih.startsWith("0")) bersih = "62" + bersih.slice(1);
+    return bersih;
+  }
+
+  function ambilBeratGramItem(item) {
+    if (item && typeof item.beratGram === "number" && item.beratGram > 0) {
+      return Math.round(item.beratGram);
+    }
+    if (item && typeof item.beratKg === "number" && item.beratKg > 0) {
+      return Math.round(item.beratKg * 1000);
+    }
+    if (item && item.beratGram && Number(item.beratGram) > 0) {
+      return Math.round(Number(item.beratGram));
+    }
+    if (item && item.beratKg && Number(item.beratKg) > 0) {
+      return Math.round(Number(item.beratKg) * 1000);
+    }
+    return KONFIG.beratDefaultGram;
+  }
+
+  function formatBeratLabel(gram) {
+    const g = Math.max(1, Number(gram || KONFIG.beratDefaultGram));
+    if (g >= 1000) {
+      const kg = (g / 1000).toFixed(g % 1000 === 0 ? 0 : 2).replace(".", ",");
+      return `${kg} kg (${g} g)`;
+    }
+    return `${g} g`;
+  }
+
+  // Temukan array keranjang yang dipakai halaman secara otomatis
+  function dapatkanKeranjang() {
+    const kandidat = [
+      window.keranjang,
+      window.cart,
+      window.daftarKeranjang,
+      window.itemsKeranjang
+    ];
+    for (const arr of kandidat) {
+      if (Array.isArray(arr)) return arr;
+    }
+    // Fallback baca dari localStorage jika tersedia
+    for (const key of ["keranjang_limo", "keranjang", "cart_limo", "cart"]) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (_) {}
+    }
+    return [];
+  }
+
+  function hitungOngkir(items, jarakKm) {
+    if (!Array.isArray(items) || items.length === 0) {
+      return { ongkir: 0, totalBeratKg: 0, beratTagihKg: 0, kmDipakai: 0 };
+    }
+    const km = Math.max(0.5, Number(jarakKm || 1));
+    let totalGram = 0;
+    for (const item of items) {
+      const qty = Math.max(1, Number(item.qty || item.jumlah || item.count || 1));
+      totalGram += ambilBeratGramItem(item) * qty;
+    }
+    const totalBeratKg = totalGram / 1000;
+    const beratTagihKg = Math.max(1, Math.ceil(totalBeratKg));
+    const kmTambahan = Math.max(0, Math.ceil(km - 4));
+    const kgTambahan = Math.max(0, beratTagihKg - 1);
+
+    const ongkir =
+      KONFIG.tarifDasar4Km +
+      kmTambahan * KONFIG.tarifPerKmTambahan +
+      kgTambahan * KONFIG.tarifPerKgTambahan;
+
+    return { ongkir, totalBeratKg, beratTagihKg, kmDipakai: km };
+  }
+
+  window.limoHitungUlang = function () {
+    const items = dapatkanKeranjang();
+    const jarakKm = Number(document.getElementById("limoJarakKm")?.value || 1);
+    const wadahItems = document.getElementById("limoDaftarItemCheckout");
+    const wadahBiaya = document.getElementById("limoRingkasanBiaya");
+
+    let subtotal = 0;
+    const htmlList = items.map((item, idx) => {
+      const harga = Number(item.harga || item.price || 0);
+      const qty = Math.max(1, Number(item.qty || item.jumlah || item.count || 1));
+      const beratItemKg = (ambilBeratGramItem(item) * qty) / 1000;
+      const totalBaris = harga * qty;
+      subtotal += totalBaris;
+
+      return `<div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:6px; font-size:0.94rem;">
+        <span>${idx + 1}. ${item.nama || item.name || item.judul || "Produk"} (${qty}x · ${beratItemKg.toFixed(2)} kg)</span>
+        <strong>${rupiah(totalBaris)}</strong>
+      </div>`;
+    }).join("");
+
+    const { ongkir, totalBeratKg, beratTagihKg, kmDipakai } = hitungOngkir(items, jarakKm);
+    const totalBayar = subtotal + ongkir;
+
+    if (wadahItems) {
+      wadahItems.innerHTML = htmlList || "<div style='color:#6b7280;'>Keranjang masih kosong.</div>";
+    }
+    if (wadahBiaya) {
+      wadahBiaya.innerHTML = `
+        <div>Subtotal Produk: <strong>${rupiah(subtotal)}</strong></div>
+        <div>Berat Paket: <strong>${totalBeratKg.toFixed(2)} kg</strong> (tagihan: <strong>${beratTagihKg} kg</strong>)</div>
+        <div>Jarak Rute: <strong>${kmDipakai} km</strong></div>
+        <div>Estimasi Ongkir: <strong>${rupiah(ongkir)}</strong></div>
+        <div style="border-top:1px solid #eab308; margin-top:6px; padding-top:6px; font-size:1.05rem;">
+          Total Bayar: <strong>${rupiah(totalBayar)}</strong>
+        </div>
+      `;
+    }
+  };
+
+  window.bukaModalCheckoutLimo = function () {
+    const items = dapatkanKeranjang();
+    if (!items.length) {
+      alert("Keranjang masih kosong. Silakan tambahkan produk terlebih dahulu.");
+      return;
+    }
+    const modal = document.getElementById("modalCheckoutLimo");
+    if (modal) {
+      modal.style.display = "block";
+      window.limoHitungUlang();
+    }
+  };
+
+  window.tutupModalCheckoutLimo = function () {
+    const modal = document.getElementById("modalCheckoutLimo");
+    if (modal) modal.style.display = "none";
+  };
+
+  function bukaMapsRute() {
+    const tujuan = (document.getElementById("limoAlamatPembeli")?.value || "Kota Depok").trim();
+    const url =
+      "https://www.google.com/maps/dir/?api=1&origin=" +
+      encodeURIComponent(KONFIG.asalMaps) +
+      "&destination=" +
+      encodeURIComponent(tujuan) +
+      "&travelmode=driving";
+    window.open(url, "_blank", "noopener,noreferrer");
+  }
+
+  function kirimKeWhatsApp() {
+    const items = dapatkanKeranjang();
+    const nama = (document.getElementById("limoNamaPembeli")?.value || "").trim();
+    const hp = (document.getElementById("limoHpPembeli")?.value || "").trim();
+    const alamat = (document.getElementById("limoAlamatPembeli")?.value || "").trim();
+    const jarakKm = Number(document.getElementById("limoJarakKm")?.value || 1);
+
+    if (!items.length) {
+      alert("Keranjang kosong.");
+      return;
+    }
+    if (!nama || !hp || !alamat) {
+      alert("Mohon isi Nama Lengkap, Nomor HP, dan Alamat Lengkap terlebih dahulu.");
+      return;
+    }
+
+    let subtotal = 0;
+    const rincianProduk = items.map((item, idx) => {
+      const harga = Number(item.harga || item.price || 0);
+      const qty = Math.max(1, Number(item.qty || item.jumlah || item.count || 1));
+      const beratKgItem = (ambilBeratGramItem(item) * qty) / 1000;
+      subtotal += harga * qty;
+      return `${idx + 1}. ${item.nama || item.name || item.judul || "Produk"} x${qty} (${beratKgItem.toFixed(2)} kg) = ${rupiah(harga * qty)}`;
+    }).join("\n");
+
+    const { ongkir, totalBeratKg, beratTagihKg, kmDipakai } = hitungOngkir(items, jarakKm);
+    const totalBayar = subtotal + ongkir;
+    const waTujuan = normalisasiWa(items[0]?.wa || items[0]?.noWa || items[0]?.whatsapp || KONFIG.waDefault);
+
+    const pesan = [
+      "Halo, saya ingin memesan dari Pasar Warga Limo:",
+      "",
+      "*Daftar Pesanan:*",
+      rincianProduk,
+      "",
+      `Subtotal: ${rupiah(subtotal)}`,
+      `Berat Total: ${totalBeratKg.toFixed(2)} kg (dihitung ${beratTagihKg} kg)`,
+      `Jarak Estimasi: ${kmDipakai} km`,
+      `Ongkir: ${rupiah(ongkir)}`,
+      `*Total Bayar: ${rupiah(totalBayar)}*`,
+      "",
+      "*Data Penerima:*",
+      `Nama: ${nama}`,
+      `No. HP: ${hp}`,
+      `Alamat: ${alamat}`
+    ].join("\n");
+
+    const waUrl = `https://wa.me/${waTujuan}?text=${encodeURIComponent(pesan)}`;
+    window.open(waUrl, "_blank", "noopener,noreferrer");
+  }
+
+  // Sisipkan input berat per item ke form tambah produk jika belum ada
+  function pasangInputBeratDiFormTambah() {
+    if (document.getElementById("limoInputBeratGram")) return;
+
+    const forms = Array.from(document.querySelectorAll("form"));
+    const targetForm = forms.find((f) => {
+      const teks = (f.innerText || "").toLowerCase();
+      return teks.includes("harga") && (teks.includes("stok") || teks.includes("produk"));
+    });
+
+    if (!targetForm) return;
+
+    const wrapper = document.createElement("div");
+    wrapper.id = "limoWrapperBeratProduk";
+    wrapper.style.marginBottom = "10px";
+    wrapper.innerHTML = `
+      <label for="limoInputBeratGram" style="display:block; font-weight:700; margin-bottom:4px;">Berat Produk per Item (gram) *</label>
+      <input id="limoInputBeratGram" name="beratGram" type="number" min="10" step="10" value="${KONFIG.beratDefaultGram}" required style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:8px; font-size:1rem; box-sizing:border-box;">
+      <small style="display:block; color:#475569; margin-top:4px;">Contoh: 250 = 0,25 kg · 500 = 0,5 kg · 1000 = 1 kg</small>
+    `;
+
+    const tombolSubmit = targetForm.querySelector('button[type="submit"], input[type="submit"], button:not([type="button"])');
+    if (tombolSubmit && tombolSubmit.parentElement) {
+      tombolSubmit.parentElement.insertBefore(wrapper, tombolSubmit);
+    } else {
+      targetForm.appendChild(wrapper);
+    }
+
+    targetForm.addEventListener("submit", function () {
+      const gramVal = Math.max(10, Number(document.getElementById("limoInputBeratGram")?.value || KONFIG.beratDefaultGram));
+      const kgVal = Number((gramVal / 1000).toFixed(3));
+      window.__limoBeratTerakhir = { beratGram: gramVal, beratKg: kgVal };
+      try {
+        sessionStorage.setItem("__limoBeratTerakhir", JSON.stringify(window.__limoBeratTerakhir));
+      } catch (_) {}
+    }, true);
+  }
+
+  // Tampilkan badge berat pada kartu produk bila belum tercantum
+  function perbaruiLabelBeratKartu() {
+    const kartuList = document.querySelectorAll('[data-produk-id], .produk-card, .product-card, .card-produk');
+    kartuList.forEach((card) => {
+      if (card.querySelector(".limo-badge-berat")) return;
+      const gram = Number(card.getAttribute("data-berat-gram") || window.__limoBeratTerakhir?.beratGram || KONFIG.beratDefaultGram);
+      const badge = document.createElement("div");
+      badge.className = "limo-badge-berat";
+      badge.style.cssText = "font-size:0.9rem; color:#374151; margin-top:4px;";
+      badge.innerHTML = `Berat: <strong>${formatBeratLabel(gram)}</strong> / item`;
+      card.appendChild(badge);
+    });
+  }
+function dapatkanKeranjang() {
+    const kandidat = [
+      window.keranjang,
+      window.cart,
+      window.daftarKeranjang,
+      window.itemsKeranjang,
+      window.isiKeranjang
+    ];
+    for (const arr of kandidat) {
+      if (Array.isArray(arr) && arr.length > 0) return arr;
+    }
+
+    const storages = [localStorage, sessionStorage];
+    for (const store of storages) {
+      try {
+        for (let i = 0; i < store.length; i++) {
+          const key = store.key(i);
+          if (!key) continue;
+          const kLower = key.toLowerCase();
+          if (kLower.includes("keranjang") || kLower.includes("cart")) {
+            const parsed = JSON.parse(store.getItem(key) || "null");
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              return parsed;
+            }
+          }
+        }
+      } catch (_) {}
+    }
+
+    const spanJumlah = document.getElementById("jumlahKeranjang");
+    const tombolKeranjang = spanJumlah ? spanJumlah.closest("button, a") : null;
+    const jumlahDariSpan = Number((spanJumlah?.textContent || "0").replace(/\D/g, ""));
+    const matchTeks = (tombolKeranjang?.innerText || "").match(/\((\d+)\)/);
+    const jumlahItem = jumlahDariSpan || (matchTeks ? Number(matchTeks[1]) : 0);
+
+    if (jumlahItem > 0) {
+      const teksHalaman = document.body.innerText || "";
+      const matchHarga = teksHalaman.match(/Rp\s*([\d.]+)/i);
+      const hargaPerkiraan = matchHarga ? Number(matchHarga[1].replace(/\./g, "")) : 0;
+      const kartuPertama = document.querySelector("h2, h3, .nama-produk, .product-title");
+      const namaProduk = (kartuPertama?.textContent || "Produk Pasar Warga Limo").trim();
+
+      return [{
+        nama: namaProduk,
+        harga: hargaPerkiraan,
+        qty: jumlahItem,
+        beratGram: window.__limoBeratTerakhir?.beratGram || 500
+      }];
+    }
+
+    return [];
+  }
+  // Intercept klik tombol "Keranjang (...)" agar membuka modal checkout tanpa merusak tombol lain
+  function hubungkanTombolKeranjang() {
+    document.addEventListener("click", function (e) {
+      const btn = e.target.closest("button, a");
+      if (!btn) return;
+      if (btn.closest("#modalCheckoutLimo")) return;
+
+      const label = (btn.innerText || btn.textContent || "").trim().toLowerCase();
+      if (label.startsWith("keranjang") || label.includes("keranjang (")) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (typeof e.stopImmediatePropagation === "function") {
+          e.stopImmediatePropagation();
+        }
+        window.bukaModalCheckoutLimo();
+      }
+    }, true);
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    document.getElementById("btnTutupModalCheckoutLimo")?.addEventListener("click", window.tutupModalCheckoutLimo);
+    document.getElementById("btnCekMapsLimo")?.addEventListener("click", bukaMapsRute);
+    document.getElementById("btnKirimWaLimo")?.addEventListener("click", kirimKeWhatsApp);
+
+    pasangInputBeratDiFormTambah();
+    perbaruiLabelBeratKartu();
+    hubungkanTombolKeranjang();
+
+    const observer = new MutationObserver(function () {
+      pasangInputBeratDiFormTambah();
+      perbaruiLabelBeratKartu();
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+  });
+})();
+</script>
 </body>
 </html>
