@@ -1361,24 +1361,42 @@
     } catch (_) {}
   }
 
+  function limoBersihkanJudul(teks) {
+    return String(teks || "")
+      .replace(/\s+/g, " ")
+      .trim()
+      .toLowerCase();
+  }
+
   function limoAmbilJudulDariElemen(el) {
     if (!el) return "";
-    var target = el.closest("[data-produk-id], [data-id], .produk-card, .product-card, .card-produk, .card, tr, li") || el.parentElement;
+    var target =
+      el.closest("[data-produk-id], [data-id], .produk-card, .product-card, .card-produk, .card, tr, li") ||
+      el.parentElement;
     if (!target) return "";
+
     var heading = target.querySelector("h1, h2, h3, h4, .nama-produk, .product-title, .judul-produk, strong");
-    var teks = (heading ? heading.textContent : target.innerText || "")
+    var kandidat = (heading ? heading.textContent : target.innerText || "")
       .split("\n")
       .map(function (s) { return s.trim(); })
       .find(function (s) {
-        return s.length > 2 && !/^rp\s/i.test(s) && !/^stok/i.test(s) && !/^berat/i.test(s) && !/^kelola/i.test(s);
+        return (
+          s.length > 2 &&
+          !/^rp\s/i.test(s) &&
+          !/^stok/i.test(s) &&
+          !/^berat/i.test(s) &&
+          !/^kelola/i.test(s) &&
+          !/^penjual/i.test(s)
+        );
       });
-    return teks ? teks.toLowerCase() : "";
+
+    return kandidat ? limoBersihkanJudul(kandidat) : "";
   }
 
   document.addEventListener("click", function (e) {
     var pemicu = e.target.closest("button, a");
     if (!pemicu) return;
-    var label = (pemicu.innerText || pemicu.textContent || "").trim().toLowerCase();
+    var label = limoBersihkanJudul(pemicu.innerText || pemicu.textContent || "");
     if (/edit|kelola|ubah/.test(label)) {
       var judul = limoAmbilJudulDariElemen(pemicu);
       if (judul) {
@@ -1400,10 +1418,22 @@
     return g + " g";
   }
 
+  function cariBeratUntukJudul(judulLower, peta) {
+    if (!judulLower) return 0;
+    if (peta[judulLower]) return Number(peta[judulLower]);
+
+    var kunciCocok = Object.keys(peta).find(function (k) {
+      return k && (judulLower.indexOf(k) !== -1 || k.indexOf(judulLower) !== -1);
+    });
+    return kunciCocok ? Number(peta[kunciCocok]) : 0;
+  }
+
   function pasangInputBeratDiFormTambah() {
     if (document.getElementById("limoTambahBeratGram")) return;
+
     var formTambah = Array.from(document.querySelectorAll("form")).find(function (f) {
-      return /tambah/i.test(f.innerText || "") && !/edit/i.test(f.id || "");
+      var teks = f.innerText || "";
+      return /tambah/i.test(teks) && !/simpan perubahan/i.test(teks);
     });
     if (!formTambah) return;
 
@@ -1421,37 +1451,47 @@
     } else {
       formTambah.appendChild(wrapper);
     }
+
+    formTambah.addEventListener("submit", function () {
+      var inputGram = document.getElementById("limoTambahBeratGram");
+      var gramBaru = Math.max(10, Math.round(Number(inputGram && inputGram.value ? inputGram.value : KONFIG.beratDefaultGram)));
+      var namaInput = formTambah.querySelector("input[name*='nama' i], input[placeholder*='nama' i], input[type='text']");
+      var judulBaru = limoBersihkanJudul(namaInput && namaInput.value ? namaInput.value : "");
+      if (judulBaru) {
+        limoSimpanPetaBerat(judulBaru, gramBaru);
+      }
+      setTimeout(function () {
+        perbaruiLabelBeratKartu(true);
+      }, 250);
+    }, true);
   }
 
   function pasangInputBeratDiFormEdit() {
-    if (document.getElementById("limoEditBeratGram")) return;
-
     var tombolSimpan = Array.from(document.querySelectorAll("button, input[type='submit']")).find(function (el) {
       return /simpan perubahan/i.test((el.innerText || el.value || "").trim());
     });
     if (!tombolSimpan) return;
+    if (document.getElementById("limoEditBeratGram")) return;
 
     var peta = limoMuatPetaBerat();
-    var kunciAktif = window.__limoProdukSedangDiedit || "";
     var formInduk = tombolSimpan.closest("form, .modal, .modal-content, .modal-box, div");
+    var kunciAktif = window.__limoProdukSedangDiedit || "";
 
     if (!kunciAktif && formInduk) {
-      var teksForm = (formInduk.innerText || "").toLowerCase();
-      Object.keys(peta).forEach(function (k) {
-        if (!kunciAktif && k && teksForm.indexOf(k) !== -1) {
-          kunciAktif = k;
-        }
-      });
+      var teksForm = limoBersihkanJudul(formInduk.innerText || "");
+      kunciAktif = Object.keys(peta).find(function (k) {
+        return k && teksForm.indexOf(k) !== -1;
+      }) || "";
     }
 
-    var nilaiAwal = kunciAktif && peta[kunciAktif] ? peta[kunciAktif] : KONFIG.beratDefaultGram;
+    var beratAwal = kunciAktif && peta[kunciAktif] ? Number(peta[kunciAktif]) : KONFIG.beratDefaultGram;
 
     var wrapper = document.createElement("div");
     wrapper.id = "limoWrapperEditBerat";
     wrapper.style.marginBottom = "10px";
     wrapper.innerHTML =
       '<label for="limoEditBeratGram" style="display:block; font-weight:700; margin-bottom:4px;">Berat Produk per Item (gram)</label>' +
-      '<input id="limoEditBeratGram" name="editBeratGram" type="number" min="10" step="10" value="' + nilaiAwal + '" placeholder="Contoh: 1000" style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:8px; font-size:1rem; box-sizing:border-box;">' +
+      '<input id="limoEditBeratGram" name="editBeratGram" type="number" min="10" step="10" value="' + beratAwal + '" placeholder="Contoh: 1000" style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:8px; font-size:1rem; box-sizing:border-box;">' +
       '<small style="display:block; color:#475569; margin-top:4px;">Contoh: 250 = 0,25 kg · 500 = 0,5 kg · 1000 = 1 kg</small>';
 
     tombolSimpan.parentElement.insertBefore(wrapper, tombolSimpan);
@@ -1462,9 +1502,10 @@
 
       var targetKunci = window.__limoProdukSedangDiedit || kunciAktif;
       if (!targetKunci && formInduk) {
+        var teksInduk = limoBersihkanJudul(formInduk.innerText || "");
         var kandidatJudul = Array.from(document.querySelectorAll("h1, h2, h3, h4, .nama-produk, .product-title"))
-          .map(function (el) { return (el.textContent || "").trim().toLowerCase(); })
-          .find(function (t) { return t && (formInduk.innerText || "").toLowerCase().indexOf(t) !== -1; });
+          .map(function (el) { return limoBersihkanJudul(el.textContent || ""); })
+          .find(function (t) { return t && teksInduk.indexOf(t) !== -1; });
         targetKunci = kandidatJudul || "";
       }
 
@@ -1473,11 +1514,12 @@
       }
 
       setTimeout(function () {
+        window.__limoProdukSedangDiedit = "";
         perbaruiLabelBeratKartu(true);
         if (typeof window.limoHitungUlang === "function") {
           window.limoHitungUlang();
         }
-      }, 200);
+      }, 250);
     }, true);
   }
 
@@ -1492,23 +1534,13 @@
       var judulEl = card.querySelector("h1, h2, h3, h4, .nama-produk, .product-title, .judul-produk");
       var judulKartu = (judulEl ? judulEl.textContent : "")
         .split("\n")
-        .map(function (s) { return s.trim().toLowerCase(); })
-        .find(function (s) { return s.length > 2 && !/^rp\s/i.test(s) && !/^stok/i.test(s); }) || "";
+        .map(function (s) { return limoBersihkanJudul(s); })
+        .find(function (s) {
+          return s.length > 2 && !/^rp\s/i.test(s) && !/^stok/i.test(s) && !/^penjual/i.test(s);
+        }) || "";
 
-      var kunciCocok = "";
-      if (judulKartu && peta[judulKartu]) {
-        kunciCocok = judulKartu;
-      } else if (judulKartu) {
-        Object.keys(peta).forEach(function (k) {
-          if (!kunciCocok && k && (judulKartu.indexOf(k) !== -1 || k.indexOf(judulKartu) !== -1)) {
-            kunciCocok = k;
-          }
-        });
-      }
-
-      var gram = kunciCocok && peta[kunciCocok]
-        ? Math.round(Number(peta[kunciCocok]))
-        : KONFIG.beratDefaultGram;
+      var gramDariPeta = cariBeratUntukJudul(judulKartu, peta);
+      var gram = gramDariPeta > 0 ? Math.round(gramDariPeta) : KONFIG.beratDefaultGram;
 
       var badge = card.querySelector(".limo-badge-berat");
       if (!badge) {
@@ -1566,7 +1598,7 @@
       var kartuPertama = document.querySelector("h2, h3, .nama-produk, .product-title");
       var namaProduk = (kartuPertama && kartuPertama.textContent ? kartuPertama.textContent : "Produk Pasar Warga Limo").trim();
       var peta = limoMuatPetaBerat();
-      var gramItem = peta[namaProduk.toLowerCase()] || KONFIG.beratDefaultGram;
+      var gramItem = cariBeratUntukJudul(limoBersihkanJudul(namaProduk), peta) || KONFIG.beratDefaultGram;
 
       return [{
         nama: namaProduk,
@@ -1587,8 +1619,10 @@
     (items || []).forEach(function (item) {
       var qty = Math.max(1, Number(item.qty || item.jumlah || 1));
       var harga = Number(item.harga || item.price || 0);
-      var namaLower = String(item.nama || item.name || "").trim().toLowerCase();
-      var gramItem = Number(item.beratGram || item.berat || (namaLower && peta[namaLower]) || KONFIG.beratDefaultGram);
+      var namaLower = limoBersihkanJudul(item.nama || item.name || "");
+      var gramDariItem = Number(item.beratGram || item.berat || 0);
+      var gramItem = gramDariItem > 0 ? gramDariItem : (cariBeratUntukJudul(namaLower, peta) || KONFIG.beratDefaultGram);
+
       subtotal += harga * qty;
       totalGram += gramItem * qty;
     });
@@ -1742,7 +1776,7 @@
       var btn = e.target.closest("button, a");
       if (!btn) return;
       if (btn.closest("#modalCheckoutLimo")) return;
-      var teks = (btn.innerText || btn.textContent || "").trim().toLowerCase();
+      var teks = limoBersihkanJudul(btn.innerText || btn.textContent || "");
       if (/^keranjang\b/.test(teks) || btn.querySelector("#jumlahKeranjang")) {
         e.preventDefault();
         e.stopPropagation();
