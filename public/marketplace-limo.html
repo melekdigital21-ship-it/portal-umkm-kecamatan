@@ -6,16 +6,20 @@
   <title>Pasar Warga Limo</title>
   <style>
     :root {
-      --bg: #f6f4ef;
-      --surface: #fffdf9;
+      --bg: #fffaf0;
+      --surface: #fffdf7;
       --card: #ffffff;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
+      --text: #292524;
+      --muted: #78716c;
+      --orange: #ea580c;
+      --orange-hover: #c2410c;
+      --orange-soft: #ffedd5;
+      --orange-text: #9a3412;
       --wa: #16a34a;
       --wa-hover: #15803d;
-      --border: #e5e7eb;
+      --danger: #dc2626;
+      --danger-hover: #b91c1c;
+      --border: #fed7aa;
     }
 
     * {
@@ -27,37 +31,41 @@
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.55;
+      font-size: 15px;
     }
 
     .container {
-      max-width: 1060px;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 20px 16px 64px;
+      padding: 20px 16px 72px;
     }
 
     .topbar {
-      background: var(--surface);
+      background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px 18px;
+      border-radius: 16px;
+      padding: 18px 20px;
       margin-bottom: 20px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
+      box-shadow: 0 4px 16px rgba(234, 88, 12, 0.08);
     }
 
     .brand-title {
       margin: 0;
-      font-size: 22px;
+      font-size: 24px;
       font-weight: 800;
+      color: var(--orange-text);
     }
 
     .brand-sub {
-      color: var(--muted);
-      font-size: 13px;
+      color: #57534e;
+      font-size: 14px;
+      font-weight: 500;
     }
 
     .topbar-actions {
@@ -69,54 +77,70 @@
 
     .search-bar {
       width: 100%;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
 
     .search-bar input {
       width: 100%;
-      padding: 12px 14px;
-      border-radius: 10px;
-      border: 1px solid #d1d5db;
-      background: #fff;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
       font-size: 15px;
+      color: var(--text);
     }
 
     .btn {
       border: none;
-      border-radius: 8px;
-      padding: 10px 15px;
+      border-radius: 10px;
+      padding: 10px 16px;
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
-      transition: background 0.15s ease, opacity 0.15s ease;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
     }
 
     .btn:disabled {
-      opacity: 0.65;
+      opacity: 0.6;
       cursor: not-allowed;
     }
 
     .btn-primary {
-      background: var(--primary);
-      color: #fff;
+      background: var(--orange);
+      color: #ffffff;
     }
 
     .btn-primary:hover:not(:disabled) {
-      background: var(--primary-hover);
+      background: var(--orange-hover);
+    }
+
+    .btn-seller {
+      background: #fff7ed;
+      color: var(--orange-text);
+      border: 1.5px solid #fdba74;
+    }
+
+    .btn-seller:hover:not(:disabled) {
+      background: #ffedd5;
     }
 
     .btn-secondary {
-      background: #e5e7eb;
-      color: #111827;
+      background: #f5f5f4;
+      color: #292524;
+      border: 1px solid #d6d3d1;
     }
 
     .btn-secondary:hover:not(:disabled) {
-      background: #d1d5db;
+      background: #e7e5e4;
     }
 
     .btn-wa {
       background: var(--wa);
-      color: #fff;
+      color: #ffffff;
       width: 100%;
       padding: 13px 16px;
       font-size: 15px;
@@ -126,36 +150,46 @@
       background: var(--wa-hover);
     }
 
+    .btn-danger {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: var(--danger-hover);
+    }
+
     h2, h3 {
       margin: 0;
+      color: #1c1917;
     }
 
     .products-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 18px;
       margin-top: 14px;
     }
 
     .product-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 12px;
-      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+      box-shadow: 0 4px 14px rgba(234, 88, 12, 0.05);
     }
 
     /* Bingkai 1:1 penuh tanpa terpotong untuk foto & video */
     .media-box-1x1 {
       width: 100%;
       aspect-ratio: 1 / 1;
-      background: #f3f4f6;
+      background: #fff7ed;
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -170,7 +204,36 @@
       height: 100%;
       object-fit: contain;
       display: block;
-      background: #f3f4f6;
+      background: #fff7ed;
+    }
+
+    .media-switcher {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 3;
+      display: flex;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.92);
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .media-switch-btn {
+      border: none;
+      background: transparent;
+      color: #44403c;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .media-switch-btn.active {
+      background: var(--orange);
+      color: #ffffff;
     }
 
     .badges {
@@ -182,16 +245,16 @@
 
     .badge {
       font-size: 12px;
-      font-weight: 600;
-      padding: 3px 8px;
+      font-weight: 700;
+      padding: 3px 9px;
       border-radius: 999px;
-      background: #eff6ff;
-      color: #1d4ed8;
+      background: var(--orange-soft);
+      color: var(--orange-text);
     }
 
     .badge-area {
-      background: #f3f4f6;
-      color: #374151;
+      background: #fef9c3;
+      color: #854d0e;
     }
 
     .meta-text {
@@ -201,21 +264,26 @@
     }
 
     .price-text {
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 800;
+      color: var(--orange-hover);
       margin-top: 8px;
     }
 
     .card-actions {
       display: flex;
-      flex-wrap: wrap;
       gap: 8px;
+      margin-top: 4px;
+    }
+
+    .card-actions .btn-primary {
+      flex: 1;
     }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(17, 24, 39, 0.58);
+      background: rgba(28, 25, 23, 0.62);
       display: none;
       align-items: center;
       justify-content: center;
@@ -228,14 +296,15 @@
     }
 
     .modal-panel {
-      background: #fff;
+      background: #ffffff;
       width: 100%;
-      max-width: 540px;
+      max-width: 560px;
       max-height: 92vh;
       overflow-y: auto;
-      border-radius: 16px;
-      padding: 20px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+      border-radius: 18px;
+      padding: 22px;
+      border: 1px solid var(--border);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.24);
     }
 
     .modal-header {
@@ -244,6 +313,8 @@
       justify-content: space-between;
       gap: 10px;
       margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #ffedd5;
     }
 
     .form-group {
@@ -253,9 +324,16 @@
       margin-bottom: 14px;
     }
 
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+    }
+
     label {
       font-size: 14px;
       font-weight: 700;
+      color: #292524;
     }
 
     .hint {
@@ -266,16 +344,17 @@
     input, select, textarea {
       width: 100%;
       padding: 10px 12px;
-      border: 1px solid #d1d5db;
-      border-radius: 8px;
+      border: 1.5px solid #e7e5e4;
+      border-radius: 9px;
       font-size: 14px;
       font-family: inherit;
-      background: #fff;
+      background: #ffffff;
+      color: #1c1917;
     }
 
     input:focus, select:focus, textarea:focus {
-      outline: 2px solid rgba(37, 99, 235, 0.25);
-      border-color: var(--primary);
+      outline: 3px solid rgba(234, 88, 12, 0.18);
+      border-color: var(--orange);
     }
 
     .distance-row {
@@ -293,10 +372,10 @@
     }
 
     .summary-box {
-      background: #f9fafb;
+      background: #fff7ed;
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
+      border-radius: 12px;
+      padding: 12px 14px;
       margin-bottom: 14px;
       font-size: 14px;
     }
@@ -312,12 +391,101 @@
       display: flex;
       justify-content: space-between;
       gap: 8px;
-      padding: 6px 0;
-      border-bottom: 1px dashed #e5e7eb;
+      padding: 7px 0;
+      border-bottom: 1px dashed #fed7aa;
     }
 
     .cart-item-row:last-child {
       border-bottom: none;
+    }
+
+    .seller-product-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .seller-item-card {
+      border: 1px solid var(--border);
+      background: #fffaf5;
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .tabs-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #fff7ed;
+      color: var(--orange-text);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--orange);
+      color: #ffffff;
+      border-color: var(--orange);
+    }
+
+    .status-banner {
+      background: #fef3c7;
+      border: 1px solid #fcd34d;
+      color: #78350f;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .media-edit-box {
+      background: #fffaf5;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .media-preview-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .mini-thumb-1x1 {
+      width: 76px;
+      height: 76px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff7ed;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .mini-thumb-1x1 img,
+    .mini-thumb-1x1 video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
     }
   </style>
 </head>
@@ -330,8 +498,9 @@
       </div>
       <div class="topbar-actions">
         <button type="button" id="openAddModalBtn" class="btn btn-primary">+ Tambah Produk</button>
+        <button type="button" id="openSellerModalBtn" class="btn btn-seller">Kelola Toko (PIN)</button>
         <button type="button" id="openCartModalBtn" class="btn btn-secondary">
-          Keranjang &amp; Pesan Langsung (<span id="cartBadge">0</span>)
+          Keranjang (<span id="cartBadge">0</span>)
         </button>
       </div>
     </header>
@@ -350,7 +519,7 @@
     </section>
   </div>
 
-  <!-- Modal Tambah Produk -->
+  <!-- Modal Tambah Produk Baru -->
   <div id="addProductModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
     <div class="modal-panel">
       <div class="modal-header">
@@ -359,24 +528,26 @@
       </div>
 
       <form id="productForm">
-        <div class="form-group">
-          <label for="categoryInput">Kategori</label>
-          <select id="categoryInput">
-            <option value="Kuliner" selected>Kuliner</option>
-            <option value="Kebersihan">Kebersihan</option>
-            <option value="Kebutuhan Pokok">Kebutuhan Pokok</option>
-            <option value="Jasa">Jasa</option>
-          </select>
-        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="categoryInput">Kategori</label>
+            <select id="categoryInput">
+              <option value="Kuliner" selected>Kuliner</option>
+              <option value="Kebersihan">Kebersihan</option>
+              <option value="Kebutuhan Pokok">Kebutuhan Pokok</option>
+              <option value="Jasa">Jasa</option>
+            </select>
+          </div>
 
-        <div class="form-group">
-          <label for="areaInput">Wilayah / Kelurahan</label>
-          <select id="areaInput">
-            <option value="Kel. Limo" selected>Kel. Limo</option>
-            <option value="Kel. Meruyung">Kel. Meruyung</option>
-            <option value="Kel. Grogol">Kel. Grogol</option>
-            <option value="Kel. Krukut">Kel. Krukut</option>
-          </select>
+          <div class="form-group">
+            <label for="areaInput">Wilayah / Kelurahan</label>
+            <select id="areaInput">
+              <option value="Kel. Limo" selected>Kel. Limo</option>
+              <option value="Kel. Meruyung">Kel. Meruyung</option>
+              <option value="Kel. Grogol">Kel. Grogol</option>
+              <option value="Kel. Krukut">Kel. Krukut</option>
+            </select>
+          </div>
         </div>
 
         <div class="form-group">
@@ -387,34 +558,58 @@
         <div class="form-group">
           <label for="sellerWaInput">Nomor WhatsApp Penjual *</label>
           <input type="tel" id="sellerWaInput" placeholder="0812xxxxxxxx atau 62812xxxxxxxxx" required />
+          <span class="hint">Kode reset PIN akan diarahkan ke nomor WhatsApp penjual ini jika lupa PIN.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="sellerPinInput">Buat PIN Khusus Penjual (4–8 karakter) *</label>
+          <input
+            type="password"
+            id="sellerPinInput"
+            minlength="4"
+            maxlength="8"
+            placeholder="Contoh: 1234"
+            required
+          />
         </div>
 
         <div class="form-group">
           <label for="productTitleInput">Nama Produk *</label>
-          <input type="text" id="productTitleInput" placeholder="Contoh: Sabun Cuci Piring Lerak" required />
+          <input type="text" id="productTitleInput" placeholder="Contoh: Sabun Lerak Jerigen 1 Liter" required />
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="productPriceInput">Harga (Rp) *</label>
+            <input type="number" id="productPriceInput" min="1" placeholder="Contoh: 31500" required />
+          </div>
+
+          <div class="form-group">
+            <label for="productStockInput">Stok Tersedia *</label>
+            <input type="number" id="productStockInput" min="0" value="20" required />
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="productUnitQtyInput">Jumlah Isi per Produk (pcs) *</label>
+            <input type="number" id="productUnitQtyInput" min="1" value="1" required />
+          </div>
+
+          <div class="form-group">
+            <label for="productWeightInput">Berat per Item (gram) *</label>
+            <input type="number" id="productWeightInput" min="1" value="1000" required />
+          </div>
         </div>
 
         <div class="form-group">
-          <label for="productPriceInput">Harga (Rp) *</label>
-          <input type="number" id="productPriceInput" min="1" placeholder="Contoh: 25000" required />
-        </div>
-
-        <div class="form-group">
-          <label for="productWeightInput">Ukuran Berat per Item (gram) *</label>
-          <input type="number" id="productWeightInput" min="1" value="500" placeholder="Contoh: 1000" required />
-          <span class="hint">Contoh: 250 = 0,25 kg · 500 = 0,5 kg · 1000 = 1 kg (berbeda tiap produk).</span>
-        </div>
-
-        <div class="form-group">
-          <label for="posterFileInput">Gambar Sampul / Poster Produk (1:1, Opsional)</label>
+          <label for="posterFileInput">Foto / Gambar Sampul Produk (1:1, Maks. 25 MB)</label>
           <input type="file" id="posterFileInput" accept="image/*" />
-          <span class="hint">Ditampilkan sebagai gambar produk sebelum video diputar (jika mengunggah video).</span>
         </div>
 
         <div class="form-group">
-          <label for="mediaFileInput">Upload Foto / Video (1:1, Maksimal 25 MB)</label>
+          <label for="mediaFileInput">Upload Foto atau Video Produk (1:1, Maks. 25 MB)</label>
           <input type="file" id="mediaFileInput" accept="image/*,video/*" />
-          <span class="hint">Pilih foto atau video langsung dari perangkat (maks. 25 MB), atau isi URL di bawah.</span>
         </div>
 
         <div class="form-group">
@@ -424,6 +619,172 @@
 
         <button type="submit" class="btn btn-primary" style="width: 100%;">Simpan Produk Baru</button>
       </form>
+    </div>
+  </div>
+
+  <!-- Modal Khusus Penjual (Kunci PIN + Edit Produk/Stok/Jumlah/Berat/Foto/Video + Reset PIN via WA) -->
+  <div id="sellerModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="sellerModalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="sellerModalTitle">Panel Khusus Penjual</h2>
+        <button type="button" class="btn btn-secondary" data-close-modal="sellerModal">Tutup</button>
+      </div>
+
+      <div id="sellerAuthBox">
+        <div class="tabs-row">
+          <button type="button" id="tabLoginPinBtn" class="tab-btn active">Masuk PIN Penjual</button>
+          <button type="button" id="tabResetPinBtn" class="tab-btn">Lupa PIN / Reset via WA</button>
+        </div>
+
+        <div id="loginPinPanel">
+          <form id="pinUnlockForm">
+            <div class="form-group">
+              <label for="unlockSellerSelect">Pilih Toko / Produk Milik Anda</label>
+              <select id="unlockSellerSelect"></select>
+            </div>
+
+            <div class="form-group">
+              <label for="unlockPinInput">Masukkan PIN Penjual *</label>
+              <input type="password" id="unlockPinInput" placeholder="Masukkan PIN penjual" required />
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Buka Kelola Produk</button>
+          </form>
+        </div>
+
+        <div id="resetPinPanel" style="display: none;">
+          <div class="status-banner">
+            Kode reset 6 digit hanya dikirimkan ke <strong>Nomor WhatsApp Penjual</strong> terdaftar untuk keamanan toko.
+          </div>
+
+          <div class="form-group">
+            <label for="resetTargetSelect">Pilih Toko / Produk yang Lupa PIN</label>
+            <select id="resetTargetSelect"></select>
+          </div>
+
+          <div class="form-group">
+            <button type="button" id="sendResetWaBtn" class="btn btn-wa">
+              Kirim Kode Reset ke Nomor WA Penjual
+            </button>
+            <span id="resetWaStatus" class="hint"></span>
+          </div>
+
+          <form id="confirmResetPinForm">
+            <div class="form-group">
+              <label for="resetOtpInput">Kode Verifikasi (6 Digit dari WA Penjual) *</label>
+              <input type="text" id="resetOtpInput" maxlength="6" placeholder="Contoh: 482910" required />
+            </div>
+
+            <div class="form-group">
+              <label for="newSellerPinInput">PIN Baru Penjual (4–8 karakter) *</label>
+              <input type="password" id="newSellerPinInput" minlength="4" maxlength="8" required />
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Simpan PIN Baru</button>
+          </form>
+        </div>
+      </div>
+
+      <div id="sellerDashboardBox" style="display: none;">
+        <div class="status-banner" style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+          <span>Akses Penjual Aktif: <strong id="activeSellerLabel"></strong></span>
+          <button type="button" id="lockSellerBtn" class="btn btn-secondary" style="padding: 6px 10px; font-size: 12px;">
+            Kunci PIN
+          </button>
+        </div>
+
+        <h3>Produk Milik Toko Anda</h3>
+        <div id="sellerProductList" class="seller-product-list"></div>
+
+        <form id="editProductForm" style="display: none; margin-top: 18px; padding-top: 16px; border-top: 2px solid #ffedd5;">
+          <h3 id="editFormHeading" style="margin-bottom: 12px;">Edit Detail Produk</h3>
+          <input type="hidden" id="editProductIdInput" />
+
+          <div class="form-group">
+            <label for="editNameInput">Nama Produk *</label>
+            <input type="text" id="editNameInput" required />
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="editPriceInput">Harga (Rp) *</label>
+              <input type="number" id="editPriceInput" min="1" required />
+            </div>
+
+            <div class="form-group">
+              <label for="editStockInput">Stok Produk *</label>
+              <input type="number" id="editStockInput" min="0" required />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="editUnitQtyInput">Jumlah Isi per Produk (pcs) *</label>
+              <input type="number" id="editUnitQtyInput" min="1" required />
+            </div>
+
+            <div class="form-group">
+              <label for="editWeightInput">Berat per Item (gram) *</label>
+              <input type="number" id="editWeightInput" min="1" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="editWaInput">Nomor WhatsApp Penjual *</label>
+            <input type="tel" id="editWaInput" required />
+          </div>
+
+          <!-- Menu Ubah Gambar / Poster & Ganti Video Produk -->
+          <div class="media-edit-box">
+            <label style="display: block; margin-bottom: 8px;">Ubah Gambar Produk &amp; Ganti Video (1:1, Maks. 25 MB)</label>
+
+            <div class="media-preview-row">
+              <div class="mini-thumb-1x1" id="editPhotoPreviewBox">
+                <span class="hint">Foto</span>
+              </div>
+              <div class="mini-thumb-1x1" id="editVideoPreviewBox">
+                <span class="hint">Video</span>
+              </div>
+              <div style="flex: 1; min-width: 180px;">
+                <div class="hint" id="editMediaStatusText">Belum ada perubahan media.</div>
+                <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px;">
+                  <button type="button" id="clearEditPhotoBtn" class="btn btn-secondary" style="padding: 5px 10px; font-size: 12px;">
+                    Hapus Foto
+                  </button>
+                  <button type="button" id="clearEditVideoBtn" class="btn btn-secondary" style="padding: 5px 10px; font-size: 12px;">
+                    Hapus Video
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="editPhotoFileInput">Upload Foto Produk Baru (1:1)</label>
+              <input type="file" id="editPhotoFileInput" accept="image/*" />
+            </div>
+
+            <div class="form-group">
+              <label for="editPhotoUrlInput">Atau URL Foto Produk</label>
+              <input type="text" id="editPhotoUrlInput" placeholder="https://... atau /uploads/foto.jpg" />
+            </div>
+
+            <div class="form-group">
+              <label for="editVideoFileInput">Ganti Video Produk Baru (1:1, Maks. 25 MB)</label>
+              <input type="file" id="editVideoFileInput" accept="video/*" />
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="editVideoUrlInput">Atau URL Video Produk</label>
+              <input type="text" id="editVideoUrlInput" placeholder="https://... atau /uploads/video.mp4" />
+            </div>
+          </div>
+
+          <div class="card-actions">
+            <button type="submit" class="btn btn-primary" style="flex: 1;">Simpan Perubahan</button>
+            <button type="button" id="deleteProductBtn" class="btn btn-danger">Hapus Produk</button>
+          </div>
+        </form>
+      </div>
     </div>
   </div>
 
@@ -498,10 +859,9 @@
 
   <script>
     const API_ENDPOINTS = ["/api/products", "/api/marketplace-products", "/api/items", "/api/umkm", "/products"];
-    const STORAGE_KEY = "pasar_warga_limo_v9_auto_distance";
-    const MAX_MEDIA_BYTES = 25 * 1024 * 1024; // Maksimal 25 MB
+    const STORAGE_KEY = "pasar_warga_limo_v11_photo_video_edit";
+    const MAX_MEDIA_BYTES = 25 * 1024 * 1024;
 
-    // Koordinat referensi kelurahan di Kecamatan Limo, Depok
     const AREA_COORDS = {
       "Kel. Limo": { lat: -6.3647, lon: 106.7746, query: "Kelurahan Limo, Limo, Depok, Jawa Barat" },
       "Kel. Meruyung": { lat: -6.3821, lon: 106.7688, query: "Kelurahan Meruyung, Limo, Depok, Jawa Barat" },
@@ -523,11 +883,14 @@
         area: "Kel. Grogol",
         sellerName: "SAPIR Cling",
         sellerWa: "6281234567890",
+        sellerPin: "1234",
         name: "Sabun Lerak Botol 500g",
         price: 25000,
+        stock: 30,
+        unitQty: 1,
         weightGrams: 500,
-        mediaType: "image",
-        mediaSrc: "",
+        photoSrc: "",
+        videoSrc: "",
         posterSrc: ""
       },
       {
@@ -536,11 +899,14 @@
         area: "Kel. Grogol",
         sellerName: "SAPIR Cling",
         sellerWa: "6281234567890",
+        sellerPin: "1234",
         name: "Sabun Lerak Jerigen 1000g",
         price: 45000,
+        stock: 20,
+        unitQty: 1,
         weightGrams: 1000,
-        mediaType: "image",
-        mediaSrc: "",
+        photoSrc: "",
+        videoSrc: "",
         posterSrc: ""
       }
     ];
@@ -548,10 +914,19 @@
     let activeApiBase = null;
     let products = loadLocalProducts();
     let cart = [];
+    let unlockedSellerKey = null;
+    let pendingResetCodes = {};
+    let cardMediaMode = {}; // { [productId]: "photo" | "video" }
+
+    // Draft media untuk form edit produk aktif
+    let editDraftPhoto = "";
+    let editDraftVideo = "";
+    let editDraftPoster = "";
 
     const productGrid = document.getElementById("productGrid");
     const searchInput = document.getElementById("searchInput");
     const openAddModalBtn = document.getElementById("openAddModalBtn");
+    const openSellerModalBtn = document.getElementById("openSellerModalBtn");
     const openCartModalBtn = document.getElementById("openCartModalBtn");
 
     const productForm = document.getElementById("productForm");
@@ -559,12 +934,54 @@
     const areaInput = document.getElementById("areaInput");
     const sellerNameInput = document.getElementById("sellerNameInput");
     const sellerWaInput = document.getElementById("sellerWaInput");
+    const sellerPinInput = document.getElementById("sellerPinInput");
     const productTitleInput = document.getElementById("productTitleInput");
     const productPriceInput = document.getElementById("productPriceInput");
+    const productStockInput = document.getElementById("productStockInput");
+    const productUnitQtyInput = document.getElementById("productUnitQtyInput");
     const productWeightInput = document.getElementById("productWeightInput");
     const posterFileInput = document.getElementById("posterFileInput");
     const mediaFileInput = document.getElementById("mediaFileInput");
     const mediaUrlInput = document.getElementById("mediaUrlInput");
+
+    const sellerAuthBox = document.getElementById("sellerAuthBox");
+    const sellerDashboardBox = document.getElementById("sellerDashboardBox");
+    const tabLoginPinBtn = document.getElementById("tabLoginPinBtn");
+    const tabResetPinBtn = document.getElementById("tabResetPinBtn");
+    const loginPinPanel = document.getElementById("loginPinPanel");
+    const resetPinPanel = document.getElementById("resetPinPanel");
+    const pinUnlockForm = document.getElementById("pinUnlockForm");
+    const unlockSellerSelect = document.getElementById("unlockSellerSelect");
+    const unlockPinInput = document.getElementById("unlockPinInput");
+    const resetTargetSelect = document.getElementById("resetTargetSelect");
+    const sendResetWaBtn = document.getElementById("sendResetWaBtn");
+    const resetWaStatus = document.getElementById("resetWaStatus");
+    const confirmResetPinForm = document.getElementById("confirmResetPinForm");
+    const resetOtpInput = document.getElementById("resetOtpInput");
+    const newSellerPinInput = document.getElementById("newSellerPinInput");
+    const activeSellerLabel = document.getElementById("activeSellerLabel");
+    const lockSellerBtn = document.getElementById("lockSellerBtn");
+    const sellerProductList = document.getElementById("sellerProductList");
+
+    const editProductForm = document.getElementById("editProductForm");
+    const editFormHeading = document.getElementById("editFormHeading");
+    const editProductIdInput = document.getElementById("editProductIdInput");
+    const editNameInput = document.getElementById("editNameInput");
+    const editPriceInput = document.getElementById("editPriceInput");
+    const editStockInput = document.getElementById("editStockInput");
+    const editUnitQtyInput = document.getElementById("editUnitQtyInput");
+    const editWeightInput = document.getElementById("editWeightInput");
+    const editWaInput = document.getElementById("editWaInput");
+    const editPhotoPreviewBox = document.getElementById("editPhotoPreviewBox");
+    const editVideoPreviewBox = document.getElementById("editVideoPreviewBox");
+    const editMediaStatusText = document.getElementById("editMediaStatusText");
+    const clearEditPhotoBtn = document.getElementById("clearEditPhotoBtn");
+    const clearEditVideoBtn = document.getElementById("clearEditVideoBtn");
+    const editPhotoFileInput = document.getElementById("editPhotoFileInput");
+    const editPhotoUrlInput = document.getElementById("editPhotoUrlInput");
+    const editVideoFileInput = document.getElementById("editVideoFileInput");
+    const editVideoUrlInput = document.getElementById("editVideoUrlInput");
+    const deleteProductBtn = document.getElementById("deleteProductBtn");
 
     const cartBadge = document.getElementById("cartBadge");
     const cartListBox = document.getElementById("cartListBox");
@@ -586,7 +1003,9 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return [...initialProducts];
         const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) && parsed.length ? parsed : [...initialProducts];
+        return Array.isArray(parsed) && parsed.length
+          ? parsed.map((p, i) => normalizeProductRecord(p, i))
+          : [...initialProducts];
       } catch {
         return [...initialProducts];
       }
@@ -604,14 +1023,23 @@
       return /\.(mp4|webm|ogg|mov|m4v)(\?.*)?$/i.test(src || "");
     }
 
+    function normalizeWaNumber(raw) {
+      const digits = String(raw || "").replace(/\D/g, "");
+      if (!digits) return "6281234567890";
+      if (digits.startsWith("0")) return "62" + digits.slice(1);
+      return digits;
+    }
+
     function normalizeProductRecord(raw, idx = 0) {
       if (!raw || typeof raw !== "object") return { ...initialProducts[0], id: Date.now() + idx };
 
       const weight = Number(
         raw.weightGrams ?? raw.weight_grams ?? raw.berat_gram ?? raw.berat_per_item ?? raw.berat ?? 500
       );
+      const stockVal = Number(raw.stock ?? raw.stok ?? 20);
+      const unitVal = Number(raw.unitQty ?? raw.unit_qty ?? raw.jumlah_pcs ?? raw.jumlah ?? 1);
 
-      const candidateMedia =
+      const rawMedia =
         raw.mediaSrc ??
         raw.media_src ??
         raw.mediaUrl ??
@@ -624,41 +1052,49 @@
         raw.image ??
         raw.foto ??
         raw.gambar ??
-        raw.fileUrl ??
-        raw.file_url ??
-        raw.url ??
         "";
 
-      const candidatePoster =
-        raw.posterSrc ??
-        raw.poster_src ??
-        raw.posterUrl ??
-        raw.poster_url ??
-        raw.poster ??
-        raw.thumbnail ??
-        raw.thumb ??
-        raw.cover ??
+      const rawVideo = raw.videoSrc ?? raw.video_src ?? raw.videoUrl ?? raw.video_url ?? raw.video ?? "";
+      const rawPhoto =
+        raw.photoSrc ??
+        raw.photo_src ??
         raw.imageUrl ??
         raw.image_url ??
+        raw.image ??
         raw.foto ??
         raw.gambar ??
         "";
 
-      const rawType = String(raw.mediaType ?? raw.media_type ?? raw.tipe_media ?? "").toLowerCase();
-      const mediaType = rawType === "video" || isVideoSource(candidateMedia) ? "video" : "image";
+      let videoSrc = typeof rawVideo === "string" ? rawVideo.trim() : "";
+      let photoSrc = typeof rawPhoto === "string" ? rawPhoto.trim() : "";
+
+      if (!videoSrc && isVideoSource(rawMedia)) {
+        videoSrc = String(rawMedia).trim();
+      }
+      if (!photoSrc && rawMedia && !isVideoSource(rawMedia)) {
+        photoSrc = String(rawMedia).trim();
+      }
+
+      const posterSrc =
+        (typeof (raw.posterSrc ?? raw.poster_src ?? raw.poster ?? raw.thumbnail) === "string"
+          ? (raw.posterSrc ?? raw.poster_src ?? raw.poster ?? raw.thumbnail).trim()
+          : "") || photoSrc;
 
       return {
         id: raw.id ?? raw._id ?? raw.product_id ?? Date.now() + idx,
         category: raw.category ?? raw.kategori ?? "Kuliner",
         area: raw.area ?? raw.wilayah ?? raw.kelurahan ?? "Kel. Limo",
         sellerName: raw.sellerName ?? raw.seller_name ?? raw.penjual ?? raw.nama_usaha ?? "UMKM Limo",
-        sellerWa: raw.sellerWa ?? raw.seller_wa ?? raw.wa ?? raw.whatsapp ?? "6281234567890",
+        sellerWa: normalizeWaNumber(raw.sellerWa ?? raw.seller_wa ?? raw.wa ?? raw.whatsapp ?? "6281234567890"),
+        sellerPin: String(raw.sellerPin ?? raw.seller_pin ?? raw.pin ?? "1234"),
         name: raw.name ?? raw.title ?? raw.nama_produk ?? raw.nama ?? "Produk UMKM",
         price: Number(raw.price ?? raw.harga ?? 0),
+        stock: Number.isFinite(stockVal) && stockVal >= 0 ? Math.round(stockVal) : 20,
+        unitQty: Number.isFinite(unitVal) && unitVal >= 1 ? Math.round(unitVal) : 1,
         weightGrams: Number.isFinite(weight) && weight > 0 ? Math.round(weight) : 500,
-        mediaType,
-        mediaSrc: typeof candidateMedia === "string" ? candidateMedia.trim() : "",
-        posterSrc: typeof candidatePoster === "string" ? candidatePoster.trim() : ""
+        photoSrc,
+        videoSrc,
+        posterSrc
       };
     }
 
@@ -687,7 +1123,18 @@
           ? json
           : (json.data ?? json.products ?? json.items ?? json.rows ?? []);
         if (Array.isArray(list) && list.length > 0) {
-          products = list.map((item, i) => normalizeProductRecord(item, i));
+          const localById = new Map(products.map((p) => [String(p.id), p]));
+          products = list.map((item, i) => {
+            const norm = normalizeProductRecord(item, i);
+            const prev = localById.get(String(norm.id));
+            if (prev) {
+              if (!item.sellerPin && prev.sellerPin) norm.sellerPin = prev.sellerPin;
+              if (!norm.photoSrc && prev.photoSrc) norm.photoSrc = prev.photoSrc;
+              if (!norm.videoSrc && prev.videoSrc) norm.videoSrc = prev.videoSrc;
+              if (!norm.posterSrc && prev.posterSrc) norm.posterSrc = prev.posterSrc;
+            }
+            return norm;
+          });
           saveLocalProducts();
           renderProducts();
           renderCart();
@@ -713,31 +1160,31 @@
       }
     }
 
-    async function updateProductWeightRequest(productId, weightGrams) {
+    async function updateProductRequest(product) {
       const base = await resolveApiBase();
       if (!base) return;
-      const body = JSON.stringify({ weightGrams, weight_grams: weightGrams, berat: weightGrams });
       try {
-        const patchRes = await fetch(`${base}/${encodeURIComponent(productId)}`, {
-          method: "PATCH",
+        const res = await fetch(`${base}/${encodeURIComponent(product.id)}`, {
+          method: "PUT",
           headers: { "Content-Type": "application/json" },
-          body
+          body: JSON.stringify(product)
         });
-        if (!patchRes.ok) {
-          await fetch(`${base}/${encodeURIComponent(productId)}`, {
-            method: "PUT",
+        if (!res.ok) {
+          await fetch(`${base}/${encodeURIComponent(product.id)}`, {
+            method: "PATCH",
             headers: { "Content-Type": "application/json" },
-            body
+            body: JSON.stringify(product)
           });
         }
       } catch {}
     }
 
-    function normalizeWaNumber(raw) {
-      const digits = String(raw || "").replace(/\D/g, "");
-      if (!digits) return "6281234567890";
-      if (digits.startsWith("0")) return "62" + digits.slice(1);
-      return digits;
+    async function deleteProductRequest(productId) {
+      const base = await resolveApiBase();
+      if (!base) return;
+      try {
+        await fetch(`${base}/${encodeURIComponent(productId)}`, { method: "DELETE" });
+      } catch {}
     }
 
     function formatRupiah(num) {
@@ -759,102 +1206,6 @@
         .replace(/"/g, "&quot;");
     }
 
-    // Menentukan lokasi asal penjual berdasarkan produk pertama di keranjang (atau produk pertama tersedia)
-    function getSellerOriginInfo() {
-      const firstCartItem = cart[0];
-      const prod =
-        (firstCartItem && products.find((p) => String(p.id) === String(firstCartItem.productId))) ||
-        products[0];
-      const areaName = (prod && prod.area) || "Kel. Limo";
-      const matched = AREA_COORDS[areaName] || AREA_COORDS["Kel. Limo"];
-      return {
-        area: areaName,
-        lat: matched.lat,
-        lon: matched.lon,
-        query: matched.query
-      };
-    }
-
-    // Haversine km + faktor rute jalan raya
-    function calcRoadDistanceKm(lat1, lon1, lat2, lon2) {
-      const toRad = (deg) => (deg * Math.PI) / 180;
-      const R = 6371;
-      const dLat = toRad(lat2 - lat1);
-      const dLon = toRad(lon2 - lon1);
-      const a =
-        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
-      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-      const straightKm = R * c;
-      const roadKm = Math.max(1, Math.round(straightKm * 1.25 * 10) / 10);
-      return roadKm;
-    }
-
-    async function geocodeAddress(rawAddress) {
-      const clean = String(rawAddress || "").trim();
-      if (!clean) return null;
-
-      // Cek apakah alamat pembeli menyebut nama kelurahan di Limo/Depok
-      const lower = clean.toLowerCase();
-      for (const [areaKey, coords] of Object.entries(AREA_COORDS)) {
-        const shortArea = areaKey.replace(/^kel\.\s*/i, "").toLowerCase();
-        if (lower === shortArea || lower === areaKey.toLowerCase()) {
-          return { lat: coords.lat, lon: coords.lon, label: areaKey };
-        }
-      }
-
-      const queryWithContext = /depok|limo|jakarta|bogor|tangerang|bekasi/i.test(clean)
-        ? clean
-        : `${clean}, Limo, Depok, Jawa Barat, Indonesia`;
-
-      const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(queryWithContext)}`;
-      const res = await fetch(url, { headers: { Accept: "application/json" } });
-      if (!res.ok) return null;
-      const data = await res.json();
-      if (!Array.isArray(data) || data.length === 0) return null;
-
-      const lat = Number(data[0].lat);
-      const lon = Number(data[0].lon);
-      if (!Number.isFinite(lat) || !Number.isFinite(lon)) return null;
-      return { lat, lon, label: data[0].display_name || clean };
-    }
-
-    function estimateOjekFee(distanceKm, totalWeightGrams) {
-      const km = Math.max(0.1, Number(distanceKm) || 0);
-      const weightKg = (Number(totalWeightGrams) || 0) / 1000;
-      const extraKg = Math.max(0, Math.ceil(weightKg - OJEK_CONFIG.freeWeightKg));
-      const raw = OJEK_CONFIG.baseFee + km * OJEK_CONFIG.perKmFee + extraKg * OJEK_CONFIG.extraPerKgFee;
-      return Math.round(raw / 500) * 500;
-    }
-
-    function getCartTotals() {
-      let totalWeight = 0;
-      let totalPrice = 0;
-
-      cart.forEach((c) => {
-        const p = products.find((item) => String(item.id) === String(c.productId));
-        if (!p) return;
-        totalWeight += Number(p.weightGrams) * c.qty;
-        totalPrice += Number(p.price) * c.qty;
-      });
-
-      const distance = Math.max(0.1, Number(distanceInput.value) || 0);
-      const estShipping = totalPrice > 0 ? estimateOjekFee(distance, totalWeight) : 0;
-      const estGrandTotal = totalPrice + estShipping;
-
-      return { totalWeight, totalPrice, distance, estShipping, estGrandTotal };
-    }
-
-    function updateShippingSummaryOnly() {
-      const { totalWeight, totalPrice, estShipping, estGrandTotal } = getCartTotals();
-      cartTotalWeight.textContent = formatWeight(totalWeight);
-      cartTotalPrice.textContent = formatRupiah(totalPrice);
-      cartEstShipping.textContent = totalPrice > 0 ? `~${formatRupiah(estShipping)}` : "Rp 0";
-      cartEstGrandTotal.textContent = totalPrice > 0 ? `~${formatRupiah(estGrandTotal)}` : "Rp 0";
-    }
-
-    distanceInput.addEventListener("input", updateShippingSummaryOnly);
-
     function readSquareImageFile(file) {
       return new Promise((resolve, reject) => {
         if (file.size > MAX_MEDIA_BYTES) {
@@ -870,7 +1221,7 @@
             canvas.width = size;
             canvas.height = size;
             const ctx = canvas.getContext("2d");
-            ctx.fillStyle = "#ffffff";
+            ctx.fillStyle = "#fff7ed";
             ctx.fillRect(0, 0, size, size);
 
             const scale = Math.min(size / img.width, size / img.height);
@@ -907,7 +1258,7 @@
             canvas.width = size;
             canvas.height = size;
             const ctx = canvas.getContext("2d");
-            ctx.fillStyle = "#f3f4f6";
+            ctx.fillStyle = "#fff7ed";
             ctx.fillRect(0, 0, size, size);
 
             const vw = tempVid.videoWidth || size;
@@ -937,7 +1288,7 @@
           canvas.width = size;
           canvas.height = size;
           const ctx = canvas.getContext("2d");
-          ctx.fillStyle = "#f3f4f6";
+          ctx.fillStyle = "#fff7ed";
           ctx.fillRect(0, 0, size, size);
           const scale = Math.min(size / videoEl.videoWidth, size / videoEl.videoHeight);
           const w = videoEl.videoWidth * scale;
@@ -948,27 +1299,43 @@
       } catch {}
     }
 
+    // Render media 1:1 dengan dukungan foto dan video sekaligus
     function renderMedia1x1(product) {
-      const src = (product.mediaSrc || "").trim();
-      const poster = (product.posterSrc || "").trim();
+      const hasPhoto = Boolean((product.photoSrc || product.posterSrc || "").trim());
+      const hasVideo = Boolean((product.videoSrc || "").trim());
+      const currentMode =
+        cardMediaMode[String(product.id)] || (hasPhoto ? "photo" : hasVideo ? "video" : "photo");
 
-      if (!src && !poster) {
-        return `<div class="media-box-1x1"><span class="meta-text">Media 1:1 (Maks. 25 MB)</span></div>`;
-      }
-
-      if (product.mediaType === "video" || isVideoSource(src)) {
-        const posterAttr = poster ? ` poster="${escapeHtml(poster)}"` : "";
-        return `
-          <div class="media-box-1x1">
-            <video src="${escapeHtml(src)}"${posterAttr} controls preload="metadata" playsinline></video>
+      let switcherHtml = "";
+      if (hasPhoto && hasVideo) {
+        switcherHtml = `
+          <div class="media-switcher">
+            <button type="button" class="media-switch-btn ${currentMode === "photo" ? "active" : ""}" data-media-tab="${escapeHtml(product.id)}" data-mode="photo">Foto</button>
+            <button type="button" class="media-switch-btn ${currentMode === "video" ? "active" : ""}" data-media-tab="${escapeHtml(product.id)}" data-mode="video">Video</button>
           </div>
         `;
       }
 
-      const displayImg = src || poster;
+      if (!hasPhoto && !hasVideo) {
+        return `<div class="media-box-1x1"><span class="meta-text">Foto / Video 1:1 (Maks. 25 MB)</span></div>`;
+      }
+
+      if (currentMode === "video" && hasVideo) {
+        const poster = (product.posterSrc || product.photoSrc || "").trim();
+        const posterAttr = poster ? ` poster="${escapeHtml(poster)}"` : "";
+        return `
+          <div class="media-box-1x1">
+            ${switcherHtml}
+            <video src="${escapeHtml(product.videoSrc)}"${posterAttr} controls preload="metadata" playsinline></video>
+          </div>
+        `;
+      }
+
+      const displayPhoto = (product.photoSrc || product.posterSrc || "").trim();
       return `
         <div class="media-box-1x1">
-          <img src="${escapeHtml(displayImg)}" alt="${escapeHtml(product.name)}" />
+          ${switcherHtml}
+          <img src="${escapeHtml(displayPhoto)}" alt="${escapeHtml(product.name)}" />
         </div>
       `;
     }
@@ -1004,12 +1371,14 @@
             </div>
             <h3>${escapeHtml(p.name)}</h3>
             <div class="meta-text">Penjual: <strong>${escapeHtml(p.sellerName)}</strong></div>
+            <div class="meta-text">Stok: <strong>${p.stock}</strong> · Isi: <strong>${p.unitQty} pcs</strong></div>
             <div class="meta-text">Berat / item: <strong>${formatWeight(p.weightGrams)}</strong></div>
             <div class="price-text">${formatRupiah(p.price)}</div>
           </div>
           <div class="card-actions">
-            <button type="button" class="btn btn-primary" data-add-cart="${p.id}">+ Keranjang</button>
-            <button type="button" class="btn btn-secondary" data-edit-weight="${p.id}">Edit Berat</button>
+            <button type="button" class="btn btn-primary" data-add-cart="${p.id}" ${p.stock <= 0 ? "disabled" : ""}>
+              ${p.stock > 0 ? "+ Keranjang" : "Stok Habis"}
+            </button>
           </div>
         `;
         productGrid.appendChild(card);
@@ -1021,6 +1390,22 @@
       });
     }
 
+    productGrid.addEventListener("click", (e) => {
+      const tabBtn = e.target.closest("[data-media-tab]");
+      if (tabBtn) {
+        const pid = tabBtn.getAttribute("data-media-tab");
+        const mode = tabBtn.getAttribute("data-mode");
+        cardMediaMode[String(pid)] = mode;
+        renderProducts();
+        return;
+      }
+
+      const addBtn = e.target.closest("[data-add-cart]");
+      if (addBtn) {
+        addToCart(addBtn.getAttribute("data-add-cart"));
+      }
+    });
+
     searchInput.addEventListener("input", renderProducts);
 
     productForm.addEventListener("submit", async (e) => {
@@ -1030,46 +1415,46 @@
       const area = areaInput.value;
       const sellerName = sellerNameInput.value.trim();
       const sellerWa = normalizeWaNumber(sellerWaInput.value);
+      const sellerPin = sellerPinInput.value.trim();
       const name = productTitleInput.value.trim();
       const price = Number(productPriceInput.value);
+      const stock = Math.max(0, Math.round(Number(productStockInput.value)));
+      const unitQty = Math.max(1, Math.round(Number(productUnitQtyInput.value)));
       const weightGrams = Math.round(Number(productWeightInput.value));
       const typedUrl = mediaUrlInput.value.trim();
       const posterFile = posterFileInput.files && posterFileInput.files[0];
       const mediaFile = mediaFileInput.files && mediaFileInput.files[0];
 
-      if (!sellerName || !name || price <= 0 || !Number.isFinite(weightGrams) || weightGrams <= 0) {
-        alert("Lengkapi nama penjual, nama produk, harga, dan ukuran berat (> 0 gram).");
+      if (!sellerName || !name || sellerPin.length < 4 || price <= 0 || !Number.isFinite(weightGrams) || weightGrams <= 0) {
+        alert("Lengkapi data produk dan buat PIN penjual minimal 4 karakter.");
         return;
       }
 
+      let photoSrc = "";
       let posterSrc = "";
+      let videoSrc = "";
+
       if (posterFile) {
         try {
-          posterSrc = await readSquareImageFile(posterFile);
+          photoSrc = await readSquareImageFile(posterFile);
+          posterSrc = photoSrc;
         } catch (err) {
           alert(err.message || "Gambar sampul melebihi batas 25 MB.");
           return;
         }
       }
 
-      let mediaSrc = typedUrl;
-      let mediaType = isVideoSource(typedUrl) ? "video" : "image";
-
       if (mediaFile) {
         try {
           if (mediaFile.type.startsWith("video/")) {
-            mediaType = "video";
             const vidData = await readVideoWithPoster1x1(mediaFile);
-            mediaSrc = vidData.mediaSrc;
-            if (!posterSrc && vidData.posterSrc) {
-              posterSrc = vidData.posterSrc;
-            }
+            videoSrc = vidData.mediaSrc;
+            if (!posterSrc && vidData.posterSrc) posterSrc = vidData.posterSrc;
+            if (!photoSrc && vidData.posterSrc) photoSrc = vidData.posterSrc;
           } else {
-            mediaType = "image";
-            mediaSrc = await readSquareImageFile(mediaFile);
-            if (!posterSrc) {
-              posterSrc = mediaSrc;
-            }
+            const imgData = await readSquareImageFile(mediaFile);
+            if (!photoSrc) photoSrc = imgData;
+            if (!posterSrc) posterSrc = imgData;
           }
         } catch (err) {
           alert(err.message || "File melebihi batas 25 MB atau tidak didukung.");
@@ -1077,68 +1462,422 @@
         }
       }
 
-      const draftProduct = {
+      if (typedUrl) {
+        if (isVideoSource(typedUrl)) {
+          if (!videoSrc) videoSrc = typedUrl;
+        } else {
+          if (!photoSrc) photoSrc = typedUrl;
+          if (!posterSrc) posterSrc = typedUrl;
+        }
+      }
+
+      const draft = {
         id: Date.now() + Math.floor(Math.random() * 1000),
         category,
         area,
         sellerName,
         sellerWa,
+        sellerPin,
         name,
         price,
+        stock,
+        unitQty,
         weightGrams,
-        mediaType,
-        mediaSrc,
+        photoSrc,
+        videoSrc,
         posterSrc
       };
 
-      const savedProduct = await createProductRequest(draftProduct);
-      products.unshift(savedProduct);
+      const saved = await createProductRequest(draft);
+      products.unshift(saved);
       saveLocalProducts();
       renderProducts();
       productForm.reset();
-      productWeightInput.value = "500";
+      productStockInput.value = "20";
+      productUnitQtyInput.value = "1";
+      productWeightInput.value = "1000";
       closeModal("addProductModal");
     });
 
-    productGrid.addEventListener("click", (e) => {
-      const addBtn = e.target.closest("[data-add-cart]");
-      if (addBtn) {
-        addToCart(addBtn.getAttribute("data-add-cart"));
-        return;
+    // --- PANEL KHUSUS PENJUAL, PIN & EDIT FOTO/VIDEO ---
+    function renderEditMediaPreviews() {
+      const effectivePhoto = editDraftPhoto || editDraftPoster;
+      editPhotoPreviewBox.innerHTML = effectivePhoto
+        ? `<img src="${escapeHtml(effectivePhoto)}" alt="Preview Foto" />`
+        : `<span class="hint">Tanpa Foto</span>`;
+
+      if (editDraftVideo) {
+        const posterAttr = effectivePhoto ? ` poster="${escapeHtml(effectivePhoto)}"` : "";
+        editVideoPreviewBox.innerHTML = `<video src="${escapeHtml(editDraftVideo)}"${posterAttr} muted playsinline></video>`;
+      } else {
+        editVideoPreviewBox.innerHTML = `<span class="hint">Tanpa Video</span>`;
       }
 
-      const editBtn = e.target.closest("[data-edit-weight]");
-      if (editBtn) {
-        editProductWeight(editBtn.getAttribute("data-edit-weight"));
+      const labels = [];
+      if (effectivePhoto) labels.push("Foto siap");
+      if (editDraftVideo) labels.push("Video siap");
+      editMediaStatusText.textContent = labels.length ? `Status: ${labels.join(" · ")}` : "Belum ada foto atau video.";
+    }
+
+    clearEditPhotoBtn.addEventListener("click", () => {
+      editDraftPhoto = "";
+      editDraftPoster = "";
+      editPhotoUrlInput.value = "";
+      editPhotoFileInput.value = "";
+      renderEditMediaPreviews();
+    });
+
+    clearEditVideoBtn.addEventListener("click", () => {
+      editDraftVideo = "";
+      editVideoUrlInput.value = "";
+      editVideoFileInput.value = "";
+      renderEditMediaPreviews();
+    });
+
+    editPhotoFileInput.addEventListener("change", async () => {
+      const file = editPhotoFileInput.files && editPhotoFileInput.files[0];
+      if (!file) return;
+      try {
+        const imgData = await readSquareImageFile(file);
+        editDraftPhoto = imgData;
+        editDraftPoster = imgData;
+        editPhotoUrlInput.value = "";
+        renderEditMediaPreviews();
+      } catch (err) {
+        alert(err.message || "Gagal memuat foto baru.");
+        editPhotoFileInput.value = "";
       }
     });
 
-    async function editProductWeight(productId) {
-      const target = products.find((p) => String(p.id) === String(productId));
-      if (!target) return;
+    editPhotoUrlInput.addEventListener("input", () => {
+      const val = editPhotoUrlInput.value.trim();
+      if (val) {
+        editDraftPhoto = val;
+        if (!editDraftPoster) editDraftPoster = val;
+        renderEditMediaPreviews();
+      }
+    });
 
-      const input = prompt(
-        `Ubah ukuran berat per item untuk "${target.name}" (dalam gram):`,
-        String(target.weightGrams)
-      );
-      if (input === null) return;
+    editVideoFileInput.addEventListener("change", async () => {
+      const file = editVideoFileInput.files && editVideoFileInput.files[0];
+      if (!file) return;
+      try {
+        const vidData = await readVideoWithPoster1x1(file);
+        editDraftVideo = vidData.mediaSrc;
+        if (!editDraftPoster && vidData.posterSrc) editDraftPoster = vidData.posterSrc;
+        if (!editDraftPhoto && vidData.posterSrc) editDraftPhoto = vidData.posterSrc;
+        editVideoUrlInput.value = "";
+        renderEditMediaPreviews();
+      } catch (err) {
+        alert(err.message || "Gagal memuat video baru.");
+        editVideoFileInput.value = "";
+      }
+    });
 
-      const parsed = Number(String(input).replace(",", "."));
-      if (!Number.isFinite(parsed) || parsed <= 0) {
-        alert("Masukkan angka berat yang valid (lebih dari 0 gram).");
+    editVideoUrlInput.addEventListener("input", () => {
+      const val = editVideoUrlInput.value.trim();
+      if (val) {
+        editDraftVideo = val;
+        renderEditMediaPreviews();
+      }
+    });
+
+    function populateSellerSelectors() {
+      const optionsHtml = products
+        .map(
+          (p) =>
+            `<option value="${escapeHtml(p.id)}">${escapeHtml(p.sellerName)} — ${escapeHtml(p.name)} (WA: ${escapeHtml(p.sellerWa)})</option>`
+        )
+        .join("");
+
+      unlockSellerSelect.innerHTML = optionsHtml || `<option value="">Belum ada produk</option>`;
+      resetTargetSelect.innerHTML = optionsHtml || `<option value="">Belum ada produk</option>`;
+    }
+
+    function setSellerAuthTab(mode) {
+      const isLogin = mode === "login";
+      tabLoginPinBtn.classList.toggle("active", isLogin);
+      tabResetPinBtn.classList.toggle("active", !isLogin);
+      loginPinPanel.style.display = isLogin ? "block" : "none";
+      resetPinPanel.style.display = isLogin ? "none" : "block";
+    }
+
+    tabLoginPinBtn.addEventListener("click", () => setSellerAuthTab("login"));
+    tabResetPinBtn.addEventListener("click", () => setSellerAuthTab("reset"));
+
+    function renderSellerDashboard() {
+      if (!unlockedSellerKey) {
+        sellerAuthBox.style.display = "block";
+        sellerDashboardBox.style.display = "none";
+        editProductForm.style.display = "none";
+        populateSellerSelectors();
         return;
       }
 
-      const nextGrams = Math.round(parsed);
-      target.weightGrams = nextGrams;
-      saveLocalProducts();
-      renderProducts();
-      renderCart();
-      await updateProductWeightRequest(target.id, nextGrams);
+      const ownedProducts = products.filter(
+        (p) => `${p.sellerName.trim().toLowerCase()}|${normalizeWaNumber(p.sellerWa)}` === unlockedSellerKey
+      );
+
+      sellerAuthBox.style.display = "none";
+      sellerDashboardBox.style.display = "block";
+      activeSellerLabel.textContent = ownedProducts[0]
+        ? `${ownedProducts[0].sellerName} (${ownedProducts[0].sellerWa})`
+        : unlockedSellerKey;
+
+      sellerProductList.innerHTML =
+        ownedProducts
+          .map(
+            (p) => `
+          <div class="seller-item-card">
+            <div>
+              <strong>${escapeHtml(p.name)}</strong><br />
+              <span class="meta-text">${formatRupiah(p.price)} · Stok: ${p.stock} · Isi: ${p.unitQty} pcs · Berat: ${formatWeight(p.weightGrams)}</span>
+            </div>
+            <button type="button" class="btn btn-primary" data-pick-edit="${escapeHtml(p.id)}">Edit</button>
+          </div>
+        `
+          )
+          .join("") || `<div class="meta-text">Tidak ada produk pada akun penjual ini.</div>`;
     }
 
+    pinUnlockForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const selectedId = unlockSellerSelect.value;
+      const enteredPin = unlockPinInput.value.trim();
+      const target = products.find((p) => String(p.id) === String(selectedId));
+
+      if (!target) {
+        alert("Produk/toko tidak ditemukan.");
+        return;
+      }
+
+      if (enteredPin !== String(target.sellerPin || "1234")) {
+        alert("PIN penjual salah. Gunakan menu 'Lupa PIN / Reset via WA' bila lupa.");
+        return;
+      }
+
+      unlockedSellerKey = `${target.sellerName.trim().toLowerCase()}|${normalizeWaNumber(target.sellerWa)}`;
+      unlockPinInput.value = "";
+      renderSellerDashboard();
+    });
+
+    sendResetWaBtn.addEventListener("click", () => {
+      const targetId = resetTargetSelect.value;
+      const target = products.find((p) => String(p.id) === String(targetId));
+      if (!target) {
+        alert("Pilih toko/produk terlebih dahulu.");
+        return;
+      }
+
+      const code = String(Math.floor(100000 + Math.random() * 900000));
+      pendingResetCodes[String(target.id)] = {
+        code,
+        expiresAt: Date.now() + 10 * 60 * 1000
+      };
+
+      const sellerWa = normalizeWaNumber(target.sellerWa);
+      const waMsg = [
+        `Kode Reset PIN Toko Pasar Warga Limo (${target.sellerName}):`,
+        `Kode OTP: ${code}`,
+        `Produk: ${target.name}`,
+        `Berlaku 10 menit. Jangan bagikan kode ini kepada orang lain.`
+      ].join("\n");
+
+      resetWaStatus.textContent = `Kode reset telah dibuat dan diarahkan ke WA penjual (${sellerWa}).`;
+      window.open(`https://wa.me/${sellerWa}?text=${encodeURIComponent(waMsg)}`, "_blank", "noopener,noreferrer");
+    });
+
+    confirmResetPinForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const targetId = String(resetTargetSelect.value);
+      const codeInput = resetOtpInput.value.trim();
+      const nextPin = newSellerPinInput.value.trim();
+
+      const record = pendingResetCodes[targetId];
+      if (!record || Date.now() > record.expiresAt || codeInput !== record.code) {
+        alert("Kode reset tidak valid atau sudah kedaluwarsa. Klik kirim kode ke WA penjual terlebih dahulu.");
+        return;
+      }
+
+      if (nextPin.length < 4 || nextPin.length > 8) {
+        alert("PIN baru harus 4–8 karakter.");
+        return;
+      }
+
+      const target = products.find((p) => String(p.id) === targetId);
+      if (!target) return;
+
+      const sellerGroupKey = `${target.sellerName.trim().toLowerCase()}|${normalizeWaNumber(target.sellerWa)}`;
+      products.forEach((p) => {
+        const k = `${p.sellerName.trim().toLowerCase()}|${normalizeWaNumber(p.sellerWa)}`;
+        if (k === sellerGroupKey) {
+          p.sellerPin = nextPin;
+        }
+      });
+
+      delete pendingResetCodes[targetId];
+      saveLocalProducts();
+      await updateProductRequest(target);
+
+      resetOtpInput.value = "";
+      newSellerPinInput.value = "";
+      resetWaStatus.textContent = "";
+      alert("PIN penjual berhasil diperbarui. Silakan masuk menggunakan PIN baru.");
+      setSellerAuthTab("login");
+    });
+
+    lockSellerBtn.addEventListener("click", () => {
+      unlockedSellerKey = null;
+      editProductForm.reset();
+      editProductForm.style.display = "none";
+      renderSellerDashboard();
+    });
+
+    sellerProductList.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-pick-edit]");
+      if (!btn) return;
+      const id = btn.getAttribute("data-pick-edit");
+      const item = products.find((p) => String(p.id) === String(id));
+      if (!item) return;
+
+      editProductIdInput.value = String(item.id);
+      editFormHeading.textContent = `Edit: ${item.name}`;
+      editNameInput.value = item.name;
+      editPriceInput.value = String(item.price);
+      editStockInput.value = String(item.stock);
+      editUnitQtyInput.value = String(item.unitQty);
+      editWeightInput.value = String(item.weightGrams);
+      editWaInput.value = item.sellerWa;
+
+      editDraftPhoto = item.photoSrc || "";
+      editDraftVideo = item.videoSrc || "";
+      editDraftPoster = item.posterSrc || item.photoSrc || "";
+
+      editPhotoFileInput.value = "";
+      editVideoFileInput.value = "";
+      editPhotoUrlInput.value = item.photoSrc && !item.photoSrc.startsWith("data:") ? item.photoSrc : "";
+      editVideoUrlInput.value = item.videoSrc && !item.videoSrc.startsWith("data:") && !item.videoSrc.startsWith("blob:") ? item.videoSrc : "";
+
+      renderEditMediaPreviews();
+      editProductForm.style.display = "block";
+    });
+
+    editProductForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = editProductIdInput.value;
+      const target = products.find((p) => String(p.id) === String(id));
+      if (!target) return;
+
+      const newName = editNameInput.value.trim();
+      const newPrice = Number(editPriceInput.value);
+      const newStock = Math.max(0, Math.round(Number(editStockInput.value)));
+      const newUnitQty = Math.max(1, Math.round(Number(editUnitQtyInput.value)));
+      const newWeight = Math.round(Number(editWeightInput.value));
+      const newWa = normalizeWaNumber(editWaInput.value);
+
+      if (!newName || newPrice <= 0 || !Number.isFinite(newWeight) || newWeight <= 0) {
+        alert("Periksa kembali nama, harga, dan berat produk.");
+        return;
+      }
+
+      const typedPhotoUrl = editPhotoUrlInput.value.trim();
+      const typedVideoUrl = editVideoUrlInput.value.trim();
+
+      const finalPhoto = typedPhotoUrl || editDraftPhoto || "";
+      const finalVideo = typedVideoUrl || editDraftVideo || "";
+      const finalPoster = editDraftPoster || finalPhoto || "";
+
+      target.name = newName;
+      target.price = newPrice;
+      target.stock = newStock;
+      target.unitQty = newUnitQty;
+      target.weightGrams = newWeight;
+      target.sellerWa = newWa;
+      target.photoSrc = finalPhoto;
+      target.videoSrc = finalVideo;
+      target.posterSrc = finalPoster;
+
+      if (finalVideo && !finalPhoto) {
+        cardMediaMode[String(target.id)] = "video";
+      } else if (finalPhoto) {
+        cardMediaMode[String(target.id)] = "photo";
+      }
+
+      saveLocalProducts();
+      renderProducts();
+      renderSellerDashboard();
+      renderCart();
+      await updateProductRequest(target);
+      alert("Perubahan produk, foto, dan video berhasil disimpan.");
+    });
+
+    deleteProductBtn.addEventListener("click", async () => {
+      const id = editProductIdInput.value;
+      if (!id) return;
+      const target = products.find((p) => String(p.id) === String(id));
+      if (!target) return;
+
+      if (!confirm(`Hapus produk "${target.name}" secara permanen?`)) return;
+
+      products = products.filter((p) => String(p.id) !== String(id));
+      cart = cart.filter((c) => String(c.productId) !== String(id));
+      saveLocalProducts();
+      renderProducts();
+      renderSellerDashboard();
+      renderCart();
+      editProductForm.reset();
+      editProductForm.style.display = "none";
+      await deleteProductRequest(id);
+    });
+
+    // --- KERANJANG, JARAK OTOMATIS & ONGKIR OJOL ---
+    function estimateOjekFee(distanceKm, totalWeightGrams) {
+      const km = Math.max(0.1, Number(distanceKm) || 0);
+      const weightKg = (Number(totalWeightGrams) || 0) / 1000;
+      const extraKg = Math.max(0, Math.ceil(weightKg - OJEK_CONFIG.freeWeightKg));
+      const raw = OJEK_CONFIG.baseFee + km * OJEK_CONFIG.perKmFee + extraKg * OJEK_CONFIG.extraPerKgFee;
+      return Math.round(raw / 500) * 500;
+    }
+
+    function getCartTotals() {
+      let totalWeight = 0;
+      let totalPrice = 0;
+
+      cart.forEach((c) => {
+        const p = products.find((item) => String(item.id) === String(c.productId));
+        if (!p) return;
+        totalWeight += Number(p.weightGrams) * c.qty;
+        totalPrice += Number(p.price) * c.qty;
+      });
+
+      const distance = Math.max(0.1, Number(distanceInput.value) || 0);
+      const estShipping = totalPrice > 0 ? estimateOjekFee(distance, totalWeight) : 0;
+      const estGrandTotal = totalPrice + estShipping;
+
+      return { totalWeight, totalPrice, distance, estShipping, estGrandTotal };
+    }
+
+    function updateShippingSummaryOnly() {
+      const { totalWeight, totalPrice, estShipping, estGrandTotal } = getCartTotals();
+      cartTotalWeight.textContent = formatWeight(totalWeight);
+      cartTotalPrice.textContent = formatRupiah(totalPrice);
+      cartEstShipping.textContent = totalPrice > 0 ? `~${formatRupiah(estShipping)}` : "Rp 0";
+      cartEstGrandTotal.textContent = totalPrice > 0 ? `~${formatRupiah(estGrandTotal)}` : "Rp 0";
+    }
+
+    distanceInput.addEventListener("input", updateShippingSummaryOnly);
+
     function addToCart(productId) {
+      const prod = products.find((p) => String(p.id) === String(productId));
+      if (!prod || prod.stock <= 0) return;
+
       const existing = cart.find((c) => String(c.productId) === String(productId));
+      const currentQty = existing ? existing.qty : 0;
+      if (currentQty + 1 > prod.stock) {
+        alert(`Stok "${prod.name}" hanya tersisa ${prod.stock}.`);
+        return;
+      }
+
       if (existing) {
         existing.qty += 1;
       } else {
@@ -1179,50 +1918,63 @@
       updateShippingSummaryOnly();
     }
 
-    function openModal(id) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      if (id === "cartModal") renderCart();
-      el.classList.add("is-open");
+    function getSellerOriginInfo() {
+      const firstCartItem = cart[0];
+      const prod =
+        (firstCartItem && products.find((p) => String(p.id) === String(firstCartItem.productId))) ||
+        products[0];
+      const areaName = (prod && prod.area) || "Kel. Limo";
+      const matched = AREA_COORDS[areaName] || AREA_COORDS["Kel. Limo"];
+      return { area: areaName, lat: matched.lat, lon: matched.lon, query: matched.query };
     }
 
-    function closeModal(id) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.classList.remove("is-open");
+    function calcRoadDistanceKm(lat1, lon1, lat2, lon2) {
+      const toRad = (deg) => (deg * Math.PI) / 180;
+      const R = 6371;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      return Math.max(1, Math.round(R * c * 1.25 * 10) / 10);
     }
 
-    openAddModalBtn.addEventListener("click", () => openModal("addProductModal"));
-    openCartModalBtn.addEventListener("click", () => openModal("cartModal"));
+    async function geocodeAddress(rawAddress) {
+      const clean = String(rawAddress || "").trim();
+      if (!clean) return null;
 
-    document.querySelectorAll("[data-close-modal]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        closeModal(btn.getAttribute("data-close-modal"));
-      });
-    });
-
-    document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
-      backdrop.addEventListener("click", (e) => {
-        if (e.target === backdrop) {
-          backdrop.classList.remove("is-open");
+      const lower = clean.toLowerCase();
+      for (const [areaKey, coords] of Object.entries(AREA_COORDS)) {
+        const shortArea = areaKey.replace(/^kel\.\s*/i, "").toLowerCase();
+        if (lower === shortArea || lower === areaKey.toLowerCase()) {
+          return { lat: coords.lat, lon: coords.lon, label: areaKey };
         }
-      });
-    });
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        document.querySelectorAll(".modal-backdrop.is-open").forEach((m) => m.classList.remove("is-open"));
       }
-    });
 
-    // Klik "Cek di Maps": hitung jarak otomatis dari lokasi penjual ke alamat pembeli & buka rute Google Maps
+      const queryWithContext = /depok|limo|jakarta|bogor|tangerang|bekasi/i.test(clean)
+        ? clean
+        : `${clean}, Limo, Depok, Jawa Barat, Indonesia`;
+
+      const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(queryWithContext)}`;
+      const res = await fetch(url, { headers: { Accept: "application/json" } });
+      if (!res.ok) return null;
+      const data = await res.json();
+      if (!Array.isArray(data) || data.length === 0) return null;
+
+      const lat = Number(data[0].lat);
+      const lon = Number(data[0].lon);
+      if (!Number.isFinite(lat) || !Number.isFinite(lon)) return null;
+      return { lat, lon, label: data[0].display_name || clean };
+    }
+
     checkMapsBtn.addEventListener("click", async (e) => {
       e.preventDefault();
       const buyerAddr = buyerAddressInput.value.trim();
       const origin = getSellerOriginInfo();
 
       if (!buyerAddr) {
-        alert("Isi Alamat Lengkap pembeli terlebih dahulu agar jarak bisa dihitung otomatis.");
+        alert("Isi Alamat Lengkap pembeli terlebih dahulu.");
         buyerAddressInput.focus();
         return;
       }
@@ -1239,9 +1991,9 @@
         if (dest) {
           computedKm = calcRoadDistanceKm(origin.lat, origin.lon, dest.lat, dest.lon);
           destQuery = dest.label;
-          routeInfoHint.textContent = `Jarak otomatis dari ${origin.area} ke alamat tujuan: ${computedKm} km.`;
+          routeInfoHint.textContent = `Jarak otomatis dari ${origin.area} ke tujuan: ${computedKm} km.`;
         } else {
-          routeInfoHint.textContent = `Alamat spesifik belum terdeteksi otomatis; memakai estimasi awal ${computedKm} km. Anda dapat menyesuaikan angka km bila perlu.`;
+          routeInfoHint.textContent = `Memakai estimasi awal ${computedKm} km; Anda bisa menyesuaikan angka km bila perlu.`;
         }
       } catch {
         routeInfoHint.textContent = `Jaringan peta lambat; memakai estimasi awal ${computedKm} km.`;
@@ -1284,7 +2036,7 @@
           targetWa = normalizeWaNumber(p.sellerWa || targetWa);
           const w = Number(p.weightGrams) * c.qty;
           const pr = Number(p.price) * c.qty;
-          return `- ${p.name} (${c.qty}x) | Berat: ${w} g | ${formatRupiah(pr)}`;
+          return `- ${p.name} (${c.qty}x · ${p.unitQty} pcs/item) | Berat: ${w} g | ${formatRupiah(pr)}`;
         })
         .filter(Boolean);
 
@@ -1303,8 +2055,44 @@
         `Alamat: ${buyerAddress}`
       ].join("\n");
 
-      const waUrl = `https://wa.me/${targetWa}?text=${encodeURIComponent(text)}`;
-      window.open(waUrl, "_blank", "noopener,noreferrer");
+      window.open(`https://wa.me/${targetWa}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+    });
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (id === "cartModal") renderCart();
+      if (id === "sellerModal") {
+        populateSellerSelectors();
+        renderSellerDashboard();
+      }
+      el.classList.add("is-open");
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove("is-open");
+    }
+
+    openAddModalBtn.addEventListener("click", () => openModal("addProductModal"));
+    openSellerModalBtn.addEventListener("click", () => openModal("sellerModal"));
+    openCartModalBtn.addEventListener("click", () => openModal("cartModal"));
+
+    document.querySelectorAll("[data-close-modal]").forEach((btn) => {
+      btn.addEventListener("click", () => closeModal(btn.getAttribute("data-close-modal")));
+    });
+
+    document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) backdrop.classList.remove("is-open");
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        document.querySelectorAll(".modal-backdrop.is-open").forEach((m) => m.classList.remove("is-open"));
+      }
     });
 
     renderProducts();
