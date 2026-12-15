@@ -871,9 +871,10 @@
 
   <script>
     const API_ENDPOINTS = ["/api/products", "/api/marketplace-products", "/api/items", "/api/umkm", "/products"];
-    const STORAGE_KEY = "pasar_warga_limo_v12_device_only_edit_delete";
-    const MAX_MEDIA_BYTES = 25 * 1024 * 1024;
+    const STORAGE_KEY = "pasar_warga_limo_v13_complete_clean";
     const DELETED_KEY = "pasar_warga_limo_deleted_ids_v1";
+    const MAX_MEDIA_BYTES = 25 * 1024 * 1024;
+
     const AREA_COORDS = {
       "Kel. Limo": { lat: -6.3647, lon: 106.7746, query: "Kelurahan Limo, Limo, Depok, Jawa Barat" },
       "Kel. Meruyung": { lat: -6.3821, lon: 106.7688, query: "Kelurahan Meruyung, Limo, Depok, Jawa Barat" },
@@ -924,24 +925,8 @@
     ];
 
     let activeApiBase = null;
-    let products = loadLocalProducts();
     let deletedIds = loadDeletedIds();
-
-function loadDeletedIds() {
-  try {
-    const raw = localStorage.getItem(DELETED_KEY);
-    const arr = raw ? JSON.parse(raw) : [];
-    return Array.isArray(arr) ? arr.map(String) : [];
-  } catch {
-    return [];
-  }
-}
-
-function saveDeletedIds() {
-  try {
-    localStorage.setItem(DELETED_KEY, JSON.stringify(deletedIds));
-  } catch {}
-}
+    let products = loadLocalProducts();
     let cart = [];
     let unlockedSellerKey = null;
     let pendingResetCodes = {};
@@ -1027,16 +1012,37 @@ function saveDeletedIds() {
     const routeInfoHint = document.getElementById("routeInfoHint");
     const orderForm = document.getElementById("orderForm");
 
+    function loadDeletedIds() {
+      try {
+        const raw = localStorage.getItem(DELETED_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr.map(String) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveDeletedIds() {
+      try {
+        localStorage.setItem(DELETED_KEY, JSON.stringify(deletedIds));
+      } catch {}
+    }
+
     function loadLocalProducts() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return [...initialProducts];
+        if (!raw) {
+          return initialProducts.filter((p) => !deletedIds.includes(String(p.id)));
+        }
         const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) && parsed.length
-          ? parsed.map((p, i) => normalizeProductRecord(p, i))
-          : [...initialProducts];
+        if (!Array.isArray(parsed) || parsed.length === 0) {
+          return initialProducts.filter((p) => !deletedIds.includes(String(p.id)));
+        }
+        return parsed
+          .map((p, i) => normalizeProductRecord(p, i))
+          .filter((p) => !deletedIds.includes(String(p.id)));
       } catch {
-        return [...initialProducts];
+        return initialProducts.filter((p) => !deletedIds.includes(String(p.id)));
       }
     }
 
@@ -1154,17 +1160,20 @@ function saveDeletedIds() {
           : (json.data ?? json.products ?? json.items ?? json.rows ?? []);
         if (Array.isArray(list) && list.length > 0) {
           const localById = new Map(products.map((p) => [String(p.id), p]));
-          products = list.map((item, i) => {
-            const norm = normalizeProductRecord(item, i);
-            const prev = localById.get(String(norm.id));
-            if (prev) {
-              if (!item.sellerPin && prev.sellerPin) norm.sellerPin = prev.sellerPin;
-              if (!norm.photoSrc && prev.photoSrc) norm.photoSrc = prev.photoSrc;
-              if (!norm.videoSrc && prev.videoSrc) norm.videoSrc = prev.videoSrc;
-              if (!norm.posterSrc && prev.posterSrc) norm.posterSrc = prev.posterSrc;
-            }
-            return norm;
-          });
+          products = list
+            .map((item, i) => {
+              const norm = normalizeProductRecord(item, i);
+              const prev = localById.get(String(norm.id));
+              if (prev) {
+                if (!item.sellerPin && prev.sellerPin) norm.sellerPin = prev.sellerPin;
+                if (!norm.photoSrc && prev.photoSrc) norm.photoSrc = prev.photoSrc;
+                if (!norm.videoSrc && prev.videoSrc) norm.videoSrc = prev.videoSrc;
+                if (!norm.posterSrc && prev.posterSrc) norm.posterSrc = prev.posterSrc;
+              }
+              return norm;
+            })
+            .filter((p) => !deletedIds.includes(String(p.id)));
+
           saveLocalProducts();
           renderProducts();
           renderCart();
@@ -1512,7 +1521,6 @@ function saveDeletedIds() {
       closeModal("addProductModal");
     });
 
-    // --- PANEL KHUSUS PENJUAL, PIN, EDIT HARGA/MEDIA & HAPUS PRODUK ---
     function renderEditMediaPreviews() {
       const effectivePhoto = editDraftPhoto || editDraftPoster;
       editPhotoPreviewBox.innerHTML = effectivePhoto
@@ -1822,6 +1830,11 @@ function saveDeletedIds() {
         return;
       }
 
+      if (!deletedIds.includes(id)) {
+        deletedIds.push(id);
+        saveDeletedIds();
+      }
+
       saveLocalProducts();
       confirmDeleteBox.classList.remove("is-open");
       editProductForm.reset();
@@ -1834,7 +1847,6 @@ function saveDeletedIds() {
       alert("Produk berhasil dihapus.");
     });
 
-    // --- KERANJANG, JARAK OTOMATIS & ONGKIR OJOL ---
     function estimateOjekFee(distanceKm, totalWeightGrams) {
       const km = Math.max(0.1, Number(distanceKm) || 0);
       const weightKg = (Number(totalWeightGrams) || 0) / 1000;
