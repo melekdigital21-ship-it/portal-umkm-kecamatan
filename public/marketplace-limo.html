@@ -183,7 +183,6 @@
       box-shadow: 0 4px 14px rgba(234, 88, 12, 0.05);
     }
 
-    /* Bingkai 1:1 penuh tanpa terpotong untuk foto & video */
     .media-box-1x1 {
       width: 100%;
       aspect-ratio: 1 / 1;
@@ -274,6 +273,7 @@
       display: flex;
       gap: 8px;
       margin-top: 4px;
+      flex-wrap: wrap;
     }
 
     .card-actions .btn-primary {
@@ -487,6 +487,19 @@
       height: 100%;
       object-fit: contain;
     }
+
+    .confirm-delete-box {
+      margin-top: 10px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: none;
+    }
+
+    .confirm-delete-box.is-open {
+      display: block;
+    }
   </style>
 </head>
 <body>
@@ -519,7 +532,7 @@
     </section>
   </div>
 
-  <!-- Modal Tambah Produk Baru -->
+  <!-- Modal Tambah Produk Baru (Hanya Upload File Foto & Video dari Perangkat) -->
   <div id="addProductModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
     <div class="modal-panel">
       <div class="modal-header">
@@ -603,18 +616,13 @@
         </div>
 
         <div class="form-group">
-          <label for="posterFileInput">Foto / Gambar Sampul Produk (1:1, Maks. 25 MB)</label>
-          <input type="file" id="posterFileInput" accept="image/*" />
+          <label for="addPhotoFileInput">Upload Foto Produk dari Perangkat (1:1, Maks. 25 MB)</label>
+          <input type="file" id="addPhotoFileInput" accept="image/*" />
         </div>
 
         <div class="form-group">
-          <label for="mediaFileInput">Upload Foto atau Video Produk (1:1, Maks. 25 MB)</label>
-          <input type="file" id="mediaFileInput" accept="image/*,video/*" />
-        </div>
-
-        <div class="form-group">
-          <label for="mediaUrlInput">URL Foto / Video (Opsional)</label>
-          <input type="text" id="mediaUrlInput" placeholder="https://... atau /uploads/produk.mp4" />
+          <label for="addVideoFileInput">Upload Video Produk dari Perangkat (1:1, Maks. 25 MB)</label>
+          <input type="file" id="addVideoFileInput" accept="video/*" />
         </div>
 
         <button type="submit" class="btn btn-primary" style="width: 100%;">Simpan Produk Baru</button>
@@ -622,7 +630,7 @@
     </div>
   </div>
 
-  <!-- Modal Khusus Penjual (Kunci PIN + Edit Produk/Stok/Jumlah/Berat/Foto/Video + Reset PIN via WA) -->
+  <!-- Modal Khusus Penjual -->
   <div id="sellerModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="sellerModalTitle">
     <div class="modal-panel">
       <div class="modal-header">
@@ -708,24 +716,24 @@
           <div class="form-row-2">
             <div class="form-group">
               <label for="editPriceInput">Harga (Rp) *</label>
-              <input type="number" id="editPriceInput" min="1" required />
+              <input type="number" id="editPriceInput" min="1" step="1" required />
             </div>
 
             <div class="form-group">
               <label for="editStockInput">Stok Produk *</label>
-              <input type="number" id="editStockInput" min="0" required />
+              <input type="number" id="editStockInput" min="0" step="1" required />
             </div>
           </div>
 
           <div class="form-row-2">
             <div class="form-group">
               <label for="editUnitQtyInput">Jumlah Isi per Produk (pcs) *</label>
-              <input type="number" id="editUnitQtyInput" min="1" required />
+              <input type="number" id="editUnitQtyInput" min="1" step="1" required />
             </div>
 
             <div class="form-group">
               <label for="editWeightInput">Berat per Item (gram) *</label>
-              <input type="number" id="editWeightInput" min="1" required />
+              <input type="number" id="editWeightInput" min="1" step="1" required />
             </div>
           </div>
 
@@ -734,9 +742,9 @@
             <input type="tel" id="editWaInput" required />
           </div>
 
-          <!-- Menu Ubah Gambar / Poster & Ganti Video Produk -->
+          <!-- Hanya Upload Foto & Video dari Perangkat -->
           <div class="media-edit-box">
-            <label style="display: block; margin-bottom: 8px;">Ubah Gambar Produk &amp; Ganti Video (1:1, Maks. 25 MB)</label>
+            <label style="display: block; margin-bottom: 8px;">Ubah Foto &amp; Ganti Video dari Perangkat (1:1, Maks. 25 MB)</label>
 
             <div class="media-preview-row">
               <div class="mini-thumb-1x1" id="editPhotoPreviewBox">
@@ -759,29 +767,33 @@
             </div>
 
             <div class="form-group">
-              <label for="editPhotoFileInput">Upload Foto Produk Baru (1:1)</label>
+              <label for="editPhotoFileInput">Upload Foto Produk Baru dari Perangkat (1:1)</label>
               <input type="file" id="editPhotoFileInput" accept="image/*" />
             </div>
 
-            <div class="form-group">
-              <label for="editPhotoUrlInput">Atau URL Foto Produk</label>
-              <input type="text" id="editPhotoUrlInput" placeholder="https://... atau /uploads/foto.jpg" />
-            </div>
-
-            <div class="form-group">
-              <label for="editVideoFileInput">Ganti Video Produk Baru (1:1, Maks. 25 MB)</label>
-              <input type="file" id="editVideoFileInput" accept="video/*" />
-            </div>
-
             <div class="form-group" style="margin-bottom: 0;">
-              <label for="editVideoUrlInput">Atau URL Video Produk</label>
-              <input type="text" id="editVideoUrlInput" placeholder="https://... atau /uploads/video.mp4" />
+              <label for="editVideoFileInput">Ganti Video Produk Baru dari Perangkat (1:1, Maks. 25 MB)</label>
+              <input type="file" id="editVideoFileInput" accept="video/*" />
             </div>
           </div>
 
           <div class="card-actions">
             <button type="submit" class="btn btn-primary" style="flex: 1;">Simpan Perubahan</button>
-            <button type="button" id="deleteProductBtn" class="btn btn-danger">Hapus Produk</button>
+            <button type="button" id="askDeleteProductBtn" class="btn btn-danger">Hapus Produk</button>
+          </div>
+
+          <div id="confirmDeleteBox" class="confirm-delete-box">
+            <div style="font-size: 13px; font-weight: 700; color: #991b1b; margin-bottom: 8px;">
+              Yakin ingin menghapus produk ini? Tindakan ini tidak bisa dibatalkan.
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <button type="button" id="confirmDeleteProductBtn" class="btn btn-danger" style="padding: 7px 12px; font-size: 13px;">
+                Ya, Hapus Permanen
+              </button>
+              <button type="button" id="cancelDeleteProductBtn" class="btn btn-secondary" style="padding: 7px 12px; font-size: 13px;">
+                Batal
+              </button>
+            </div>
           </div>
         </form>
       </div>
@@ -859,7 +871,7 @@
 
   <script>
     const API_ENDPOINTS = ["/api/products", "/api/marketplace-products", "/api/items", "/api/umkm", "/products"];
-    const STORAGE_KEY = "pasar_warga_limo_v11_photo_video_edit";
+    const STORAGE_KEY = "pasar_warga_limo_v12_device_only_edit_delete";
     const MAX_MEDIA_BYTES = 25 * 1024 * 1024;
 
     const AREA_COORDS = {
@@ -916,9 +928,8 @@
     let cart = [];
     let unlockedSellerKey = null;
     let pendingResetCodes = {};
-    let cardMediaMode = {}; // { [productId]: "photo" | "video" }
+    let cardMediaMode = {};
 
-    // Draft media untuk form edit produk aktif
     let editDraftPhoto = "";
     let editDraftVideo = "";
     let editDraftPoster = "";
@@ -940,9 +951,8 @@
     const productStockInput = document.getElementById("productStockInput");
     const productUnitQtyInput = document.getElementById("productUnitQtyInput");
     const productWeightInput = document.getElementById("productWeightInput");
-    const posterFileInput = document.getElementById("posterFileInput");
-    const mediaFileInput = document.getElementById("mediaFileInput");
-    const mediaUrlInput = document.getElementById("mediaUrlInput");
+    const addPhotoFileInput = document.getElementById("addPhotoFileInput");
+    const addVideoFileInput = document.getElementById("addVideoFileInput");
 
     const sellerAuthBox = document.getElementById("sellerAuthBox");
     const sellerDashboardBox = document.getElementById("sellerDashboardBox");
@@ -978,10 +988,12 @@
     const clearEditPhotoBtn = document.getElementById("clearEditPhotoBtn");
     const clearEditVideoBtn = document.getElementById("clearEditVideoBtn");
     const editPhotoFileInput = document.getElementById("editPhotoFileInput");
-    const editPhotoUrlInput = document.getElementById("editPhotoUrlInput");
     const editVideoFileInput = document.getElementById("editVideoFileInput");
-    const editVideoUrlInput = document.getElementById("editVideoUrlInput");
-    const deleteProductBtn = document.getElementById("deleteProductBtn");
+
+    const askDeleteProductBtn = document.getElementById("askDeleteProductBtn");
+    const confirmDeleteBox = document.getElementById("confirmDeleteBox");
+    const confirmDeleteProductBtn = document.getElementById("confirmDeleteProductBtn");
+    const cancelDeleteProductBtn = document.getElementById("cancelDeleteProductBtn");
 
     const cartBadge = document.getElementById("cartBadge");
     const cartListBox = document.getElementById("cartListBox");
@@ -1038,6 +1050,7 @@
       );
       const stockVal = Number(raw.stock ?? raw.stok ?? 20);
       const unitVal = Number(raw.unitQty ?? raw.unit_qty ?? raw.jumlah_pcs ?? raw.jumlah ?? 1);
+      const priceVal = Number(raw.price ?? raw.harga ?? 0);
 
       const rawMedia =
         raw.mediaSrc ??
@@ -1088,7 +1101,7 @@
         sellerWa: normalizeWaNumber(raw.sellerWa ?? raw.seller_wa ?? raw.wa ?? raw.whatsapp ?? "6281234567890"),
         sellerPin: String(raw.sellerPin ?? raw.seller_pin ?? raw.pin ?? "1234"),
         name: raw.name ?? raw.title ?? raw.nama_produk ?? raw.nama ?? "Produk UMKM",
-        price: Number(raw.price ?? raw.harga ?? 0),
+        price: Number.isFinite(priceVal) && priceVal > 0 ? Math.round(priceVal) : 0,
         stock: Number.isFinite(stockVal) && stockVal >= 0 ? Math.round(stockVal) : 20,
         unitQty: Number.isFinite(unitVal) && unitVal >= 1 ? Math.round(unitVal) : 1,
         weightGrams: Number.isFinite(weight) && weight > 0 ? Math.round(weight) : 500,
@@ -1299,7 +1312,6 @@
       } catch {}
     }
 
-    // Render media 1:1 dengan dukungan foto dan video sekaligus
     function renderMedia1x1(product) {
       const hasPhoto = Boolean((product.photoSrc || product.posterSrc || "").trim());
       const hasVideo = Boolean((product.videoSrc || "").trim());
@@ -1421,12 +1433,11 @@
       const stock = Math.max(0, Math.round(Number(productStockInput.value)));
       const unitQty = Math.max(1, Math.round(Number(productUnitQtyInput.value)));
       const weightGrams = Math.round(Number(productWeightInput.value));
-      const typedUrl = mediaUrlInput.value.trim();
-      const posterFile = posterFileInput.files && posterFileInput.files[0];
-      const mediaFile = mediaFileInput.files && mediaFileInput.files[0];
+      const photoFile = addPhotoFileInput.files && addPhotoFileInput.files[0];
+      const videoFile = addVideoFileInput.files && addVideoFileInput.files[0];
 
-      if (!sellerName || !name || sellerPin.length < 4 || price <= 0 || !Number.isFinite(weightGrams) || weightGrams <= 0) {
-        alert("Lengkapi data produk dan buat PIN penjual minimal 4 karakter.");
+      if (!sellerName || !name || sellerPin.length < 4 || !Number.isFinite(price) || price <= 0 || !Number.isFinite(weightGrams) || weightGrams <= 0) {
+        alert("Lengkapi data produk, harga (> 0), dan buat PIN penjual minimal 4 karakter.");
         return;
       }
 
@@ -1434,40 +1445,25 @@
       let posterSrc = "";
       let videoSrc = "";
 
-      if (posterFile) {
+      if (photoFile) {
         try {
-          photoSrc = await readSquareImageFile(posterFile);
+          photoSrc = await readSquareImageFile(photoFile);
           posterSrc = photoSrc;
         } catch (err) {
-          alert(err.message || "Gambar sampul melebihi batas 25 MB.");
+          alert(err.message || "Foto melebihi batas 25 MB.");
           return;
         }
       }
 
-      if (mediaFile) {
+      if (videoFile) {
         try {
-          if (mediaFile.type.startsWith("video/")) {
-            const vidData = await readVideoWithPoster1x1(mediaFile);
-            videoSrc = vidData.mediaSrc;
-            if (!posterSrc && vidData.posterSrc) posterSrc = vidData.posterSrc;
-            if (!photoSrc && vidData.posterSrc) photoSrc = vidData.posterSrc;
-          } else {
-            const imgData = await readSquareImageFile(mediaFile);
-            if (!photoSrc) photoSrc = imgData;
-            if (!posterSrc) posterSrc = imgData;
-          }
+          const vidData = await readVideoWithPoster1x1(videoFile);
+          videoSrc = vidData.mediaSrc;
+          if (!posterSrc && vidData.posterSrc) posterSrc = vidData.posterSrc;
+          if (!photoSrc && vidData.posterSrc) photoSrc = vidData.posterSrc;
         } catch (err) {
-          alert(err.message || "File melebihi batas 25 MB atau tidak didukung.");
+          alert(err.message || "Video melebihi batas 25 MB atau tidak didukung.");
           return;
-        }
-      }
-
-      if (typedUrl) {
-        if (isVideoSource(typedUrl)) {
-          if (!videoSrc) videoSrc = typedUrl;
-        } else {
-          if (!photoSrc) photoSrc = typedUrl;
-          if (!posterSrc) posterSrc = typedUrl;
         }
       }
 
@@ -1479,7 +1475,7 @@
         sellerWa,
         sellerPin,
         name,
-        price,
+        price: Math.round(price),
         stock,
         unitQty,
         weightGrams,
@@ -1499,7 +1495,7 @@
       closeModal("addProductModal");
     });
 
-    // --- PANEL KHUSUS PENJUAL, PIN & EDIT FOTO/VIDEO ---
+    // --- PANEL KHUSUS PENJUAL, PIN, EDIT HARGA/MEDIA & HAPUS PRODUK ---
     function renderEditMediaPreviews() {
       const effectivePhoto = editDraftPhoto || editDraftPoster;
       editPhotoPreviewBox.innerHTML = effectivePhoto
@@ -1522,14 +1518,12 @@
     clearEditPhotoBtn.addEventListener("click", () => {
       editDraftPhoto = "";
       editDraftPoster = "";
-      editPhotoUrlInput.value = "";
       editPhotoFileInput.value = "";
       renderEditMediaPreviews();
     });
 
     clearEditVideoBtn.addEventListener("click", () => {
       editDraftVideo = "";
-      editVideoUrlInput.value = "";
       editVideoFileInput.value = "";
       renderEditMediaPreviews();
     });
@@ -1541,20 +1535,10 @@
         const imgData = await readSquareImageFile(file);
         editDraftPhoto = imgData;
         editDraftPoster = imgData;
-        editPhotoUrlInput.value = "";
         renderEditMediaPreviews();
       } catch (err) {
         alert(err.message || "Gagal memuat foto baru.");
         editPhotoFileInput.value = "";
-      }
-    });
-
-    editPhotoUrlInput.addEventListener("input", () => {
-      const val = editPhotoUrlInput.value.trim();
-      if (val) {
-        editDraftPhoto = val;
-        if (!editDraftPoster) editDraftPoster = val;
-        renderEditMediaPreviews();
       }
     });
 
@@ -1566,19 +1550,10 @@
         editDraftVideo = vidData.mediaSrc;
         if (!editDraftPoster && vidData.posterSrc) editDraftPoster = vidData.posterSrc;
         if (!editDraftPhoto && vidData.posterSrc) editDraftPhoto = vidData.posterSrc;
-        editVideoUrlInput.value = "";
         renderEditMediaPreviews();
       } catch (err) {
         alert(err.message || "Gagal memuat video baru.");
         editVideoFileInput.value = "";
-      }
-    });
-
-    editVideoUrlInput.addEventListener("input", () => {
-      const val = editVideoUrlInput.value.trim();
-      if (val) {
-        editDraftVideo = val;
-        renderEditMediaPreviews();
       }
     });
 
@@ -1610,6 +1585,7 @@
         sellerAuthBox.style.display = "block";
         sellerDashboardBox.style.display = "none";
         editProductForm.style.display = "none";
+        confirmDeleteBox.classList.remove("is-open");
         populateSellerSelectors();
         return;
       }
@@ -1730,6 +1706,7 @@
       unlockedSellerKey = null;
       editProductForm.reset();
       editProductForm.style.display = "none";
+      confirmDeleteBox.classList.remove("is-open");
       renderSellerDashboard();
     });
 
@@ -1755,8 +1732,7 @@
 
       editPhotoFileInput.value = "";
       editVideoFileInput.value = "";
-      editPhotoUrlInput.value = item.photoSrc && !item.photoSrc.startsWith("data:") ? item.photoSrc : "";
-      editVideoUrlInput.value = item.videoSrc && !item.videoSrc.startsWith("data:") && !item.videoSrc.startsWith("blob:") ? item.videoSrc : "";
+      confirmDeleteBox.classList.remove("is-open");
 
       renderEditMediaPreviews();
       editProductForm.style.display = "block";
@@ -1769,26 +1745,23 @@
       if (!target) return;
 
       const newName = editNameInput.value.trim();
-      const newPrice = Number(editPriceInput.value);
+      const newPrice = Number(String(editPriceInput.value).replace(/[^\d.]/g, ""));
       const newStock = Math.max(0, Math.round(Number(editStockInput.value)));
       const newUnitQty = Math.max(1, Math.round(Number(editUnitQtyInput.value)));
       const newWeight = Math.round(Number(editWeightInput.value));
       const newWa = normalizeWaNumber(editWaInput.value);
 
-      if (!newName || newPrice <= 0 || !Number.isFinite(newWeight) || newWeight <= 0) {
-        alert("Periksa kembali nama, harga, dan berat produk.");
+      if (!newName || !Number.isFinite(newPrice) || newPrice <= 0 || !Number.isFinite(newWeight) || newWeight <= 0) {
+        alert("Periksa kembali nama, harga (> 0), dan berat produk.");
         return;
       }
 
-      const typedPhotoUrl = editPhotoUrlInput.value.trim();
-      const typedVideoUrl = editVideoUrlInput.value.trim();
-
-      const finalPhoto = typedPhotoUrl || editDraftPhoto || "";
-      const finalVideo = typedVideoUrl || editDraftVideo || "";
+      const finalPhoto = editDraftPhoto || "";
+      const finalVideo = editDraftVideo || "";
       const finalPoster = editDraftPoster || finalPhoto || "";
 
       target.name = newName;
-      target.price = newPrice;
+      target.price = Math.round(newPrice);
       target.stock = newStock;
       target.unitQty = newUnitQty;
       target.weightGrams = newWeight;
@@ -1808,26 +1781,40 @@
       renderSellerDashboard();
       renderCart();
       await updateProductRequest(target);
-      alert("Perubahan produk, foto, dan video berhasil disimpan.");
+      alert("Perubahan produk berhasil disimpan.");
     });
 
-    deleteProductBtn.addEventListener("click", async () => {
-      const id = editProductIdInput.value;
+    askDeleteProductBtn.addEventListener("click", () => {
+      confirmDeleteBox.classList.toggle("is-open");
+    });
+
+    cancelDeleteProductBtn.addEventListener("click", () => {
+      confirmDeleteBox.classList.remove("is-open");
+    });
+
+    confirmDeleteProductBtn.addEventListener("click", async () => {
+      const id = String(editProductIdInput.value || "");
       if (!id) return;
-      const target = products.find((p) => String(p.id) === String(id));
-      if (!target) return;
 
-      if (!confirm(`Hapus produk "${target.name}" secara permanen?`)) return;
+      const beforeLen = products.length;
+      products = products.filter((p) => String(p.id) !== id);
+      cart = cart.filter((c) => String(c.productId) !== id);
 
-      products = products.filter((p) => String(p.id) !== String(id));
-      cart = cart.filter((c) => String(c.productId) !== String(id));
+      if (products.length === beforeLen) {
+        alert("Produk tidak ditemukan untuk dihapus.");
+        return;
+      }
+
       saveLocalProducts();
+      confirmDeleteBox.classList.remove("is-open");
+      editProductForm.reset();
+      editProductForm.style.display = "none";
+
       renderProducts();
       renderSellerDashboard();
       renderCart();
-      editProductForm.reset();
-      editProductForm.style.display = "none";
       await deleteProductRequest(id);
+      alert("Produk berhasil dihapus.");
     });
 
     // --- KERANJANG, JARAK OTOMATIS & ONGKIR OJOL ---
