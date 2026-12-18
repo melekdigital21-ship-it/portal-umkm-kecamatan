@@ -488,7 +488,7 @@ async function panggilGeminiPromo(promptText) {
 
 async function panggilOllamaPromo(promptText) {
   const baseUrl = process.env.OLLAMA_URL || "http://127.0.0.1:11434";
-  const model = process.env.OLLAMA_MODEL || "llama3.2";
+  const model = process.env.OLLAMA_MODEL || "llama3.2:3b";
 
   const res = await fetch(`${baseUrl}/api/generate`, {
     method: "POST",
@@ -512,55 +512,38 @@ async function panggilOllamaPromo(promptText) {
   return teks;
 }
 
-app.post("/api/kreasi/naskah-promo", async (req, res) => {
+app.post("/api/muhyi-chat", async (req, res) => {
   try {
-    const nama = String(req.body?.nama || "").trim();
-    const target = String(req.body?.target || "").trim();
-    const keunggulan = String(req.body?.keunggulan || "").trim();
-    const gaya = String(req.body?.gaya || "ramah & akrab").trim();
-    const provider = String(req.body?.provider || "auto").trim();
-
-    if (!nama) {
-      return res.status(400).json({ ok: false, message: "Nama produk wajib diisi." });
+    const message = String(req.body?.message || "").trim();
+    if (!message) {
+      return res.status(400).json({ error: "Pesan kosong" });
     }
 
-    const inputData = { nama, target, keunggulan, gaya };
-    const promptText = susunPromptNaskahPromo(inputData);
+    const promptText = `Kamu adalah Abang Muhyi, asisten warga & UMKM Kecamatan Limo, Depok. Jawab singkat, ramah, dan relevan:\n${message}`;
 
-    if (provider === "gemini") {
-      const hasil = await panggilGeminiPromo(promptText);
-      return res.json({ ok: true, sumber: "Gemini API", hasil });
-    }
-
-    if (provider === "ollama") {
-      const hasil = await panggilOllamaPromo(promptText);
-      return res.json({ ok: true, sumber: "Ollama Lokal", hasil });
-    }
+    let replyText = "";
+    let provider = "gemini";
 
     try {
-      const hasil = await panggilGeminiPromo(promptText);
-      return res.json({ ok: true, sumber: "Gemini API", hasil });
-    } catch (errGemini) {
-      try {
-        const hasil = await panggilOllamaPromo(promptText);
-        return res.json({
-          ok: true,
-          sumber: "Ollama Lokal (fallback)",
-          hasil
-        });
-      } catch (errOllama) {
-        return res.json({
-          ok: true,
-          sumber: "Draft Lokal (Gemini & Ollama belum aktif)",
-          hasil: susunDraftLokal(inputData)
-        });
-      }
+      const geminiRes = await panggilGeminiPromo(promptText);
+      replyText = typeof geminiRes === "string" ? geminiRes : (geminiRes?.text || "");
+      provider = "gemini";
+    } catch (geminiErr) {
+      console.warn(
+        "[/api/muhyi-chat] Gemini gagal, fallback Ollama:",
+        geminiErr?.message || geminiErr
+      );
+      const ollamaRes = await panggilOllamaPromo(promptText);
+      replyText = typeof ollamaRes === "string" ? ollamaRes : (ollamaRes?.text || "");
+      provider = "ollama-local";
     }
+
+    return res.json({ reply: replyText, provider });
   } catch (err) {
-    console.error("POST /api/kreasi/naskah-promo error:", err);
-    return res.status(500).json({
-      ok: false,
-      message: err.message || "Gagal membuat naskah promo."
+    console.error("[/api/muhyi-chat] Error:", err?.message || err);
+    return res.status(502).json({
+      error: "Semua provider LLM gagal merespons",
+      detail: err?.message || String(err),
     });
   }
 });
